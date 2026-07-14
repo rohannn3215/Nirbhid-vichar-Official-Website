@@ -1,0 +1,221 @@
+import { useEffect, useState, useRef } from 'react';
+import { Save, ArrowLeft, Upload, X, Star, Zap, Image } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
+import { navigate } from '../../lib/router';
+import { RichTextEditor } from '../../components/RichTextEditor';
+import type { Category } from '../../types/database';
+
+interface ArticleEditorProps { articleId?: string; }
+
+interface FormData {
+  title: string; excerpt: string; content: string; image_url: string;
+  category_id: string; is_featured: boolean; is_breaking: boolean;
+  author: string; tags: string; published_at: string;
+}
+
+const EMPTY_FORM: FormData = {
+  title: '', excerpt: '', content: '', image_url: '', category_id: '',
+  is_featured: false, is_breaking: false, author: 'संपादक',
+  tags: '', published_at: new Date().toISOString().slice(0, 16),
+};
+
+const inputClass = "w-full px-4 py-3 rounded-xl bg-white/60 dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all text-sm";
+const labelClass = "block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2";
+const cardClass = "rounded-2xl p-5 bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10";
+
+export function ArticleEditor({ articleId }: ArticleEditorProps) {
+  const [form, setForm] = useState<FormData>(EMPTY_FORM);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [loading, setLoading] = useState(!!articleId);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    supabase.from('categories').select('*').order('display_order').then(({ data }) => {
+      if (data) setCategories(data);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!articleId) { setLoading(false); return; }
+    supabase.from('articles').select('*').eq('id', articleId).maybeSingle().then(({ data }) => {
+      if (data) {
+        setForm({
+          title: data.title || '', excerpt: data.excerpt || '', content: data.content || '',
+          image_url: data.image_url || '', category_id: data.category_id || '',
+          is_featured: data.is_featured, is_breaking: data.is_breaking,
+          author: data.author || 'संपादक', tags: (data.tags || []).join(', '),
+          published_at: data.published_at ? new Date(data.published_at).toISOString().slice(0, 16) : EMPTY_FORM.published_at,
+        });
+      }
+      setLoading(false);
+    });
+  }, [articleId]);
+
+  const handleImageUpload = async (file: File) => {
+    if (!file) return;
+    setUploading(true); setError('');
+    try {
+      const ext = file.name.split('.').pop();
+      const filename = `${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage.from('news-images').upload(filename, file, { upsert: true });
+      if (uploadError) throw uploadError;
+      const { data: urlData } = supabase.storage.from('news-images').getPublicUrl(filename);
+      setForm(prev => ({ ...prev, image_url: urlData.publicUrl }));
+    } catch (err: unknown) {
+      setError('इमेज अपलोड अयशस्वी: ' + (err instanceof Error ? err.message : 'अज्ञात त्रुटी'));
+    } finally { setUploading(false); }
+  };
+
+  const handleSave = async () => {
+    if (!form.title.trim()) { setError('शीर्षक आवश्यक आहे'); return; }
+    setSaving(true); setError(''); setSuccess('');
+    const payload = {
+      title: form.title.trim(), excerpt: form.excerpt.trim() || null, content: form.content || null,
+      image_url: form.image_url.trim() || null, category_id: form.category_id || null,
+      is_featured: form.is_featured, is_breaking: form.is_breaking, author: form.author.trim() || 'संपादक',
+      tags: form.tags.split(',').map(t => t.trim()).filter(Boolean),
+      published_at: new Date(form.published_at).toISOString(), updated_at: new Date().toISOString(),
+    };
+    try {
+      if (articleId) {
+        const { error: err } = await supabase.from('articles').update(payload).eq('id', articleId);
+        if (err) throw err;
+        setSuccess('बातमी यशस्वीरित्या अद्यतनित झाली!');
+      } else {
+        const { data, error: err } = await supabase.from('articles').insert(payload).select().maybeSingle();
+        if (err) throw err;
+        setSuccess('बातमी यशस्वीरित्या जोडली!');
+        if (data) setTimeout(() => navigate(`#/admin/articles/${data.id}/edit`), 1000);
+      }
+    } catch (err: unknown) {
+      setError('जतन करताना त्रुटी: ' + (err instanceof Error ? err.message : 'अज्ञात त्रुटी'));
+    } finally { setSaving(false); }
+  };
+
+  if (loading) {
+    return <div className="p-8 text-center text-gray-400 dark:text-gray-500">लोड होत आहे...</div>;
+  }
+
+  return (
+    <div className="max-w-5xl space-y-5">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-3">
+          <button onClick={() => navigate('#/admin/articles')}
+            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+            <ArrowLeft className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+          </button>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">{articleId ? 'बातमी संपादित करा' : 'नवीन बातमी'}</h2>
+        </div>
+        <button onClick={handleSave} disabled={saving}
+          className="flex items-center gap-2 px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
+          {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Save className="w-4 h-4" />}
+          जतन करा
+        </button>
+      </div>
+
+      {error && <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 text-sm">{error}</div>}
+      {success && <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl px-4 py-3 text-sm">{success}</div>}
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="lg:col-span-2 space-y-5">
+          <div className={cardClass}>
+            <label className={labelClass}>बातमीचे शीर्षक *</label>
+            <input type="text" value={form.title} onChange={e => setForm(prev => ({ ...prev, title: e.target.value }))}
+              placeholder="बातमीचे शीर्षक मराठीत लिहा..." className={inputClass + " text-lg font-bold"} />
+          </div>
+          <div className={cardClass}>
+            <label className={labelClass + " mb-3"}>बातमीचा मजकूर</label>
+            <RichTextEditor value={form.content} onChange={content => setForm(prev => ({ ...prev, content }))} placeholder="संपूर्ण बातमी येथे लिहा..." />
+          </div>
+        </div>
+
+        <div className="space-y-5">
+          <div className={cardClass}>
+            <h3 className="font-bold text-gray-900 dark:text-white mb-4">प्रकाशन सेटिंग्ज</h3>
+            <div className="space-y-3 mb-4">
+              <label className="flex items-center justify-between cursor-pointer p-3 bg-gray-50 dark:bg-white/5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+                <div className="flex items-center gap-2">
+                  <Star className="w-4 h-4 text-yellow-500" />
+                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">मुख्य बातमी (Featured)</span>
+                </div>
+                <div className={`relative w-10 h-6 rounded-full transition-colors ${form.is_featured ? 'bg-yellow-400' : 'bg-gray-300 dark:bg-gray-700'}`}
+                  onClick={() => setForm(prev => ({ ...prev, is_featured: !prev.is_featured }))}>
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${form.is_featured ? 'translate-x-5' : 'translate-x-1'}`}></div>
+                </div>
+              </label>
+              <label className="flex items-center justify-between cursor-pointer p-3 bg-gray-50 dark:bg-white/5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+                <div className="flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-brand-red" />
+                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">ब्रेकिंग बातमी</span>
+                </div>
+                <div className={`relative w-10 h-6 rounded-full transition-colors ${form.is_breaking ? 'bg-brand-red' : 'bg-gray-300 dark:bg-gray-700'}`}
+                  onClick={() => setForm(prev => ({ ...prev, is_breaking: !prev.is_breaking }))}>
+                  <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${form.is_breaking ? 'translate-x-5' : 'translate-x-1'}`}></div>
+                </div>
+              </label>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">प्रकाशन तारीख</label>
+              <input type="datetime-local" value={form.published_at} onChange={e => setForm(prev => ({ ...prev, published_at: e.target.value }))}
+                className={inputClass} />
+            </div>
+          </div>
+
+          <div className={cardClass}>
+            <label className={labelClass}>विभाग *</label>
+            <select value={form.category_id} onChange={e => setForm(prev => ({ ...prev, category_id: e.target.value }))} className={inputClass}>
+              <option value="">-- विभाग निवडा --</option>
+              {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+            </select>
+          </div>
+
+          <div className={cardClass}>
+            <label className={labelClass + " mb-3"}>मुख्य इमेज</label>
+            {form.image_url && (
+              <div className="relative mb-3 rounded-xl overflow-hidden">
+                <img src={form.image_url} alt="Preview" className="w-full h-36 object-cover" />
+                <button onClick={() => setForm(prev => ({ ...prev, image_url: '' }))}
+                  className="absolute top-2 right-2 w-7 h-7 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-black/80 transition-colors">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+            <input ref={imageInputRef} type="file" accept="image/*" className="hidden"
+              onChange={e => { if (e.target.files?.[0]) handleImageUpload(e.target.files[0]); }} />
+            <button onClick={() => imageInputRef.current?.click()} disabled={uploading}
+              className="w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed border-gray-300 dark:border-white/10 rounded-xl text-gray-500 dark:text-gray-400 hover:border-brand-red hover:text-brand-red transition-colors text-sm font-medium disabled:opacity-60">
+              {uploading ? <span className="w-4 h-4 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span> : <Upload className="w-4 h-4" />}
+              {uploading ? 'अपलोड होत आहे...' : 'इमेज अपलोड करा'}
+            </button>
+            <div className="mt-3">
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">किंवा URL टाका</label>
+              <div className="flex gap-2">
+                <input type="url" value={form.image_url} onChange={e => setForm(prev => ({ ...prev, image_url: e.target.value }))}
+                  placeholder="https://..." className={inputClass + " text-xs"} />
+                <button type="button" className="p-2 bg-gray-100 dark:bg-white/10 rounded-xl hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
+                  <Image className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className={cardClass + " space-y-4"}>
+            <div>
+              <label className={labelClass}>लेखक</label>
+              <input type="text" value={form.author} onChange={e => setForm(prev => ({ ...prev, author: e.target.value }))} className={inputClass} />
+            </div>
+            <div>
+              <label className={labelClass}>टॅग (स्वल्पविरामाने विभाजित)</label>
+              <input type="text" value={form.tags} onChange={e => setForm(prev => ({ ...prev, tags: e.target.value }))}
+                placeholder="राजकारण, निवडणूक, मुंबई" className={inputClass} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
