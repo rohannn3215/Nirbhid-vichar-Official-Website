@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Bell, Menu, X, Sun, Moon, Phone, ChevronRight, TrendingUp, Clock } from 'lucide-react';
+import { Search, Bell, X, Sun, Moon, Phone, ChevronRight, Clock } from 'lucide-react';
 import { navigate } from '../lib/router';
 import { useTheme } from '../context/ThemeContext';
 import type { Category } from '../types/database';
@@ -155,7 +155,7 @@ export function Header({ currentSlug }: HeaderProps) {
                       ) : notifications.length === 0 ? (
                         <p className="text-center text-gray-400 py-8 text-sm">कोणत्याही सूचना नाहीत</p>
                       ) : (
-                        notifications.map((n, i) => (
+                        notifications.map((n) => (
                           <button
                             key={n.id}
                             onClick={() => { setNotifOpen(false); navigate(`#/article/${n.id}`); }}

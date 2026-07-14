@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { Save, ArrowLeft, Upload, X, Star, Zap, Image } from 'lucide-react';
+import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import { RichTextEditor } from '../../components/RichTextEditor';
@@ -27,10 +27,26 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
   const [categories, setCategories] = useState<Category[]>([]);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(!!articleId);
+
+  const handleDelete = async () => {
+    if (!articleId) return;
+    if (!confirm('ही बातमी कायमची हटवायची आहे का?')) return;
+    setDeleting(true); setError(''); setSuccess('');
+    try {
+      const { error: err } = await supabase.from('articles').delete().eq('id', articleId);
+      if (err) throw err;
+      setSuccess('बातमी यशस्वीरित्या हटवली गेली!');
+      setTimeout(() => navigate('#/admin/articles'), 1000);
+    } catch (err: unknown) {
+      setError('हटवताना त्रुटी: ' + (err instanceof Error ? err.message : 'अज्ञात त्रुटी'));
+      setDeleting(false);
+    }
+  };
   const imageInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -110,11 +126,20 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           </button>
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">{articleId ? 'बातमी संपादित करा' : 'नवीन बातमी'}</h2>
         </div>
-        <button onClick={handleSave} disabled={saving}
-          className="flex items-center gap-2 px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
-          {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Save className="w-4 h-4" />}
-          जतन करा
-        </button>
+        <div className="flex items-center gap-3">
+          {articleId && (
+            <button onClick={handleDelete} disabled={saving || deleting}
+              className="flex items-center gap-2 px-6 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors disabled:opacity-60 shadow-lg shadow-red-600/20">
+              {deleting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Trash2 className="w-4 h-4" />}
+              हटवा
+            </button>
+          )}
+          <button onClick={handleSave} disabled={saving || deleting}
+            className="flex items-center gap-2 px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
+            {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Save className="w-4 h-4" />}
+            जतन करा
+          </button>
+        </div>
       </div>
 
       {error && <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 text-sm">{error}</div>}

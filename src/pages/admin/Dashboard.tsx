@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileText, Radio, Eye, Plus, TrendingUp, BarChart3, Users, MousePointerClick, Award, Globe } from 'lucide-react';
+import { FileText, Radio, Eye, TrendingUp, BarChart3, Users, MousePointerClick, Award, Globe } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
