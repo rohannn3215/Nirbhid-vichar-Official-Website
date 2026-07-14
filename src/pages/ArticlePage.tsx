@@ -51,6 +51,24 @@ export function ArticlePage({ id }: { id: string }) {
     else copyLink();
   };
 
+  // Split article content after the 3rd paragraph to inject an in-article ad
+  const articleContentWithAd = useMemo(() => {
+    const html = article?.content || '';
+    const paragraphs = html.split(/(<\/p>\s*)/i);
+    if (paragraphs.length <= 6) {
+      return <div className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />;
+    }
+    const before = paragraphs.slice(0, 6).join('');
+    const after = paragraphs.slice(6).join('');
+    return (
+      <>
+        <div className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: before }} />
+        <AdSlot format="rectangle" />
+        <div className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: after }} />
+      </>
+    );
+  }, [article?.content]);
+
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-4">
@@ -71,24 +89,6 @@ export function ArticlePage({ id }: { id: string }) {
   }
 
   const fullText = [article.title, article.excerpt, stripHtml(article.content || '')].filter(Boolean).join('. ');
-
-  // Split article content after the 3rd paragraph to inject an in-article ad
-  const articleContentWithAd = useMemo(() => {
-    const html = article.content || '';
-    const paragraphs = html.split(/(<\/p>\s*)/i);
-    if (paragraphs.length <= 6) {
-      return <div className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />;
-    }
-    const before = paragraphs.slice(0, 6).join('');
-    const after = paragraphs.slice(6).join('');
-    return (
-      <>
-        <div className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: before }} />
-        <AdSlot format="rectangle" />
-        <div className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: after }} />
-      </>
-    );
-  }, [article.content]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
