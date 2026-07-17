@@ -305,3 +305,60 @@ body {
 .dark .rich-content th, .dark .rich-content td { border-color: #1f1f1f; color: #d1d5db; }
 .rich-content th { background: #f8fafc; font-weight: 700; }
 .dark .rich-content th { background: #111111; }
+
+/* ─── Splash Loader Animations ──────────────────────────── */
+@keyframes splashFadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes splashLogoGlow {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(232,25,44,0.4)) drop-shadow(0 0 30px rgba(232,25,44,0.15)); }
+  50%       { filter: drop-shadow(0 0 24px rgba(232,25,44,0.7)) drop-shadow(0 0 60px rgba(232,25,44,0.3)); }
+}
+
+@keyframes splashBarProgress {
+  0%   { width: 0%; }
+  20%  { width: 18%; }
+  50%  { width: 55%; }
+  80%  { width: 82%; }
+  100% { width: 100%; }
+}
+
+@keyframes splashPulseRing {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  70%  { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes splashShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+@keyframes splashParticleFloat {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes splashFadeOut {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+@keyframes splashDotBounce {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40%            { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes splashTextReveal {
+  0%   { opacity: 0; transform: translateY(10px) letterSpacing 8px; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.splash-fade-in  { animation: splashFadeIn 1.2s ease-out forwards; }
+.splash-logo-glow { animation: splashLogoGlow 2s ease-in-out infinite; }
+.splash-fade-out { animation: splashFadeOut 0.6s ease-in forwards; }
+.splash-progress { animation: splashBarProgress 5s cubic-bezier(0.4,0,0.2,1) forwards; }
+

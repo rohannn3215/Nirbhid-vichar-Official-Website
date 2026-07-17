@@ -238,17 +238,23 @@ export function Header({ currentSlug }: HeaderProps) {
         <div className="sticky top-0 z-50 bg-white/90 dark:bg-black/90 backdrop-blur-xl border-b border-gray-200 dark:border-gray-800 shadow-sm">
           <div className="max-w-7xl mx-auto px-4">
             <nav className="hidden md:flex items-center gap-0.5 overflow-x-auto no-scrollbar">
-              {navItems.map((item) => (
-                <button key={item.slug}
-                  onClick={item.action}
-                  className={`px-4 py-3 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
-                    (item.slug === 'mukhyaprastha' && !currentSlug) || item.slug === currentSlug
-                      ? 'border-brand-red text-brand-red'
-                      : 'border-transparent text-gray-700 dark:text-gray-300 hover:text-brand-red dark:hover:text-brand-red'
-                  }`}>
-                  {item.label}
-                </button>
-              ))}
+              {navItems.map((item) => {
+                const isActive = (item.slug === 'mukhyaprastha' && !currentSlug) || item.slug === currentSlug;
+                return (
+                  <button key={item.slug}
+                    onClick={item.action}
+                    className={`relative px-4 py-3 text-sm font-semibold whitespace-nowrap transition-colors ${
+                      isActive
+                        ? 'text-brand-red'
+                        : 'text-gray-700 dark:text-gray-300 hover:text-brand-red dark:hover:text-brand-red'
+                    }`}>
+                    {item.label}
+                    {isActive && (
+                      <span className="absolute bottom-1 left-2 right-2 h-0.5 bg-brand-red rounded-full" />
+                    )}
+                  </button>
+                );
+              })}
             </nav>
           </div>
         </div>
