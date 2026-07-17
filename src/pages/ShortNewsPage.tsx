@@ -163,7 +163,6 @@ export function ShortNewsPage() {
           <div key={item.id} className="snap-start h-full flex items-center justify-center relative overflow-hidden" style={{ height: '100%' }}>
             <div className="absolute inset-0">
               <img
-                loading="lazy"
                 src={item.image_url || 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800'}
                 alt={item.headline}
                 className="w-full h-full object-cover"

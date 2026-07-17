@@ -111,7 +111,7 @@ export function Home() {
               </div>
 
               {/* Side panel (Inshort Promo Poster) */}
-              <div className="flex flex-col h-full bg-transparent px-4 py-3 lg:px-6 lg:py-4">
+              <div className="flex flex-col h-full bg-transparent px-0 py-3 lg:px-6 lg:py-4">
                 {/* Panel Header */}
                 <div className="flex items-center justify-between flex-shrink-0 mb-4">
                   <h3 className="font-black text-gray-900 dark:text-white flex items-center gap-2 text-base">
@@ -131,7 +131,7 @@ export function Home() {
                   <img
                     src="/images/inshort_promo.jpg"
                     alt="Inshort Promo"
-                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                   />
                   {/* Invisible perfectly overlaid clickable button overlaying 'INSHORT पहा' */}
                   <button
@@ -174,7 +174,6 @@ export function Home() {
                     <img
                       src={poster.image_url}
                       alt={poster.headline}
-                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-3">

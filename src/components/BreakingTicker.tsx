@@ -39,7 +39,7 @@ export function BreakingTicker() {
   return (
     <div className="bg-brand-red flex items-stretch overflow-hidden" style={{ minHeight: 40 }}>
       {/* Label */}
-      <div className="flex items-center gap-2 bg-black text-white px-4 py-2 whitespace-nowrap flex-shrink-0 z-10">
+      <div className="flex items-center gap-2 bg-black text-white px-3 sm:px-4 py-2 whitespace-nowrap flex-shrink-0 z-10">
         <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse"></span>
         <span className="text-sm font-bold tracking-wide">Breaking News</span>
         <ChevronRight className="w-4 h-4" />
@@ -52,15 +52,15 @@ export function BreakingTicker() {
         onMouseLeave={() => setIsPaused(false)}
       >
         <div
-          className="flex items-center h-full whitespace-nowrap text-white text-sm font-medium"
+          className="flex items-center h-full whitespace-nowrap text-white text-[13px] sm:text-sm font-medium will-change-transform"
           style={{
-            animation: isPaused ? 'none' : 'tickerScroll 22s linear infinite',
+            animation: isPaused ? 'none' : 'tickerScroll 12s linear infinite',
           }}
         >
           {repeated.map((item, i) => (
             <span
               key={`${item.id}-${i}`}
-              className="mr-16 cursor-pointer hover:text-yellow-200 transition-colors"
+              className="mr-10 sm:mr-16 cursor-pointer hover:text-yellow-200 transition-colors"
               onClick={() => item.articleId ? navigate(`#/article/${item.articleId}`) : undefined}
             >
               <span className="inline-block w-1.5 h-1.5 bg-white/70 rounded-full mr-3 align-middle"></span>

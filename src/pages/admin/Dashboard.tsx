@@ -91,12 +91,12 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Stat cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {statCards.map((card) => (
           <button
             key={card.label}
             onClick={card.action}
-            className="group relative overflow-hidden rounded-2xl p-5 text-left
+            className="group relative overflow-hidden rounded-2xl p-3 sm:p-5 text-left
               bg-white/60 dark:bg-white/5 backdrop-blur-xl
               border border-white/40 dark:border-white/10
               hover:border-brand-red/30 dark:hover:border-brand-red/40
@@ -104,11 +104,11 @@ export function Dashboard() {
               hover:-translate-y-1 transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center backdrop-blur-md"
+              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center backdrop-blur-md"
                 style={{ backgroundColor: `${card.color}20` }}>
                 <card.icon className="w-6 h-6" style={{ color: card.color }} />
               </div>
-              <span className="text-3xl font-black text-gray-900 dark:text-white">
+              <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">
                 {loading ? '—' : card.value.toLocaleString('en-IN')}
               </span>
             </div>

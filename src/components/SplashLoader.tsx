@@ -105,11 +105,18 @@ export function SplashLoader({ onComplete }: SplashLoaderProps) {
         <div className="flex flex-col items-center gap-1" style={{ animation: 'splashTextReveal 0.7s 0.6s ease-out both' }}>
           <span
             className="font-black text-white tracking-widest"
-            style={{ fontSize: 22, textShadow: '0 2px 20px rgba(232,25,44,0.4)' }}
+            style={{
+              fontSize: 22,
+              textShadow: '0 2px 20px rgba(232,25,44,0.4)',
+              fontFamily: 'Noto Sans Devanagari, Tiro Devanagari Marathi, sans-serif',
+            }}
           >
             निर्भीड विचार
           </span>
-          <span className="text-xs font-bold tracking-[3px] text-red-400/80 whitespace-nowrap">बातमीला सत्याचा आधार, निर्भीड विचार</span>
+          <span
+            className="text-xs font-bold tracking-[3px] text-red-400/80 whitespace-nowrap"
+            style={{ fontFamily: 'Noto Sans Devanagari, Tiro Devanagari Marathi, sans-serif' }}
+          >बातमीला सत्याचा आधार, निर्भीड विचार</span>
         </div>
 
         {/* Divider shimmer */}

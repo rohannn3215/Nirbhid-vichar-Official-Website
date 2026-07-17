@@ -63,7 +63,6 @@ export function Header({ currentSlug }: HeaderProps) {
         setNotifLoading(false);
       });
   }, [notifOpen]);
-
   // Close notif on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -95,7 +94,7 @@ export function Header({ currentSlug }: HeaderProps) {
         {/* ── Utility bar ── */}
         <div className="bg-white dark:bg-black border-b border-gray-100 dark:border-gray-900 py-2 px-4">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 text-xs">
-            <span className="font-medium hidden sm:block text-gray-600 dark:text-gray-400">{today}</span>
+            <span className="font-medium block text-gray-600 dark:text-gray-400">{today}</span>
 
             <div className="flex items-center gap-1 ml-auto">
               {/* Search */}
@@ -200,14 +199,7 @@ export function Header({ currentSlug }: HeaderProps) {
                 {theme === 'dark' ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-gray-500" />}
               </button>
 
-              {/* Mobile E-Paper Shortcut */}
-              <button
-                onClick={() => navigate('#/epaper')}
-                className="md:hidden flex items-center gap-1 px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs font-black hover:bg-brand-red-dark transition-all duration-200 active:scale-95 shadow-md shadow-brand-red/20 mr-1"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                E-Paper
-              </button>
+
 
               {/* Hamburger — mobile only */}
               <button
@@ -224,7 +216,24 @@ export function Header({ currentSlug }: HeaderProps) {
         </div>
 
         {/* ── Banner ── */}
-        <div className="w-full cursor-pointer overflow-hidden bg-black" onClick={() => navigate('#/')}>
+        {/* Mobile banner */}
+        <div
+          className="w-full cursor-pointer overflow-hidden bg-black md:hidden"
+          onClick={() => navigate('#/')}
+        >
+          <img
+            src="/images/bg2.png"
+            alt="निर्भीड विचार न्यूज"
+            className="w-full object-cover object-center"
+            style={{ maxHeight: 240 }}
+          />
+        </div>
+
+        {/* Desktop banner */}
+        <div
+          className="w-full cursor-pointer overflow-hidden bg-black hidden md:block"
+          onClick={() => navigate('#/')}
+        >
           <img
             loading="lazy"
             src="/images/ChatGPT_Image_Jul_13,_2026,_10_52_53_PM.png"
