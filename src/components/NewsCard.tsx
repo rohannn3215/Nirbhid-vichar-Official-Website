@@ -40,7 +40,7 @@ export function NewsCard({ article, variant = 'vertical' }: NewsCardProps) {
           {article.excerpt && <p className="text-gray-300 text-sm line-clamp-2 mb-3">{article.excerpt}</p>}
           <div className="flex items-center gap-4 text-gray-400 text-xs">
             <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{formatDate(article.published_at)}</span>
-            <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{article.views} वाचन</span>
+            <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{article.views} Views</span>
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@ export function NewsCard({ article, variant = 'vertical' }: NewsCardProps) {
         )}
         <div className="flex items-center gap-3 text-xs text-gray-400">
           <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{formatDate(article.published_at)}</span>
-          <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{article.views} वाचन</span>
+          <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{article.views} Views</span>
         </div>
       </div>
     </div>

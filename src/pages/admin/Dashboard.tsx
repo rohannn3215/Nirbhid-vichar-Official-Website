@@ -58,7 +58,7 @@ export function Dashboard() {
         // Compute category stats
         const catMap = new Map<string, CategoryStat>();
         (allArtRes.data as ArticleWithCategory[]).forEach(a => {
-          const name = a.categories?.name || 'इतर';
+          const name = a.categories?.name || 'Other';
           const existing = catMap.get(name) || { name, count: 0, views: 0 };
           existing.count += 1;
           existing.views += a.views || 0;
@@ -82,10 +82,10 @@ export function Dashboard() {
   const maxTrend = Math.max(...trendData.map(t => t.views), 1);
 
   const statCards = [
-    { label: 'एकूण बातम्या', value: stats.articles, icon: FileText, color: '#e8192c', action: () => navigate('#/admin/articles') },
-    { label: 'ताजे बातमी', value: stats.breaking, icon: Radio, color: '#dc2626', action: () => navigate('#/admin/breaking') },
-    { label: 'ई-पेपर PDF', value: stats.pdfs, icon: PdfIcon, color: '#059669', action: () => navigate('#/admin/pdfs') },
-    { label: 'एकूण वाचन', value: stats.totalViews, icon: Eye, color: '#7c3aed', action: () => {} },
+    { label: 'Total Articles', value: stats.articles, icon: FileText, color: '#e8192c', action: () => navigate('#/admin/articles') },
+    { label: 'Breaking News', value: stats.breaking, icon: Radio, color: '#dc2626', action: () => navigate('#/admin/breaking') },
+    { label: 'E-Paper PDF', value: stats.pdfs, icon: PdfIcon, color: '#059669', action: () => navigate('#/admin/pdfs') },
+    { label: 'Total Views', value: stats.totalViews, icon: Eye, color: '#7c3aed', action: () => {} },
   ];
 
   return (
@@ -129,14 +129,14 @@ export function Dashboard() {
         >
           <div className="flex items-center gap-2 mb-5">
             <BarChart3 className="w-5 h-5 text-brand-red" />
-            <h3 className="font-black text-gray-900 dark:text-white text-base">अलीकडील बातम्यांचे वाचन ट्रेंड</h3>
+            <h3 className="font-black text-gray-900 dark:text-white text-base">Recent Articles View Trend</h3>
           </div>
           {loading ? (
             <div className="h-48 flex items-center justify-center">
               <div className="w-8 h-8 border-4 border-brand-red/30 border-t-brand-red rounded-full animate-spin"></div>
             </div>
           ) : trendData.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-12">कोणताही डेटा नाही</p>
+            <p className="text-gray-400 text-sm text-center py-12">No data available</p>
           ) : (
             <div className="flex items-end gap-2 h-48">
               {trendData.map((t, i) => (
@@ -165,21 +165,21 @@ export function Dashboard() {
         >
           <div className="flex items-center gap-2 mb-5">
             <TrendingUp className="w-5 h-5 text-brand-red" />
-            <h3 className="font-black text-gray-900 dark:text-white text-base">विभागानुसार वाचन</h3>
+            <h3 className="font-black text-gray-900 dark:text-white text-base">Category Views</h3>
           </div>
           {loading ? (
             <div className="h-48 flex items-center justify-center">
               <div className="w-8 h-8 border-4 border-brand-red/30 border-t-brand-red rounded-full animate-spin"></div>
             </div>
           ) : categoryStats.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-12">कोणताही डेटा नाही</p>
+            <p className="text-gray-400 text-sm text-center py-12">No data available</p>
           ) : (
             <div className="space-y-3">
               {categoryStats.map((cat, i) => (
                 <div key={cat.name}>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">{cat.name}</span>
-                    <span className="text-xs text-gray-400">{cat.views.toLocaleString('en-IN')} वाचन · {cat.count} बातम्या</span>
+                    <span className="text-xs text-gray-400">{cat.views.toLocaleString('en-IN')} views · {cat.count} articles</span>
                   </div>
                   <div className="h-2.5 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
                     <div
@@ -210,7 +210,7 @@ export function Dashboard() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-brand-red" />
-              <h3 className="font-black text-gray-900 dark:text-white text-base">टॉप बातम्या (वाचनानुसार)</h3>
+              <h3 className="font-black text-gray-900 dark:text-white text-base">Top Articles (by Views)</h3>
             </div>
           </div>
           {loading ? (
@@ -218,7 +218,7 @@ export function Dashboard() {
               {[1,2,3,4,5].map(i => <div key={i} className="bg-gray-200 dark:bg-gray-800 animate-pulse h-12 rounded-xl"></div>)}
             </div>
           ) : topArticles.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-8">कोणत्याही बातम्या नाहीत</p>
+            <p className="text-gray-400 text-sm text-center py-8">No articles available</p>
           ) : (
             <div className="space-y-2">
               {topArticles.slice(0, 5).map((article, i) => (
@@ -234,7 +234,7 @@ export function Dashboard() {
                     <p className="font-semibold text-gray-900 dark:text-white text-sm line-clamp-1 group-hover:text-brand-red transition-colors">
                       {article.title}
                     </p>
-                    <span className="text-xs text-gray-400">{article.categories?.name || 'इतर'}</span>
+                    <span className="text-xs text-gray-400">{article.categories?.name || 'Other'}</span>
                   </div>
                   <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                     <Eye className="w-3.5 h-3.5" />
@@ -256,9 +256,9 @@ export function Dashboard() {
           border border-white/40 dark:border-white/10"
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-black text-gray-900 dark:text-white text-base">अलीकडील बातम्या</h3>
+            <h3 className="font-black text-gray-900 dark:text-white text-base">Recent Articles</h3>
             <button onClick={() => navigate('#/admin/articles')} className="text-brand-red text-sm font-semibold hover:underline">
-              सर्व पहा
+              View All
             </button>
           </div>
           {loading ? (
@@ -266,7 +266,7 @@ export function Dashboard() {
               {[1,2,3].map(i => <div key={i} className="bg-gray-200 dark:bg-gray-800 animate-pulse h-12 rounded-xl"></div>)}
             </div>
           ) : recent.length === 0 ? (
-            <p className="text-gray-400 text-sm text-center py-8">कोणत्याही बातम्या नाहीत</p>
+            <p className="text-gray-400 text-sm text-center py-8">No articles available</p>
           ) : (
             <div className="space-y-2">
               {recent.map(article => (
@@ -299,30 +299,30 @@ export function Dashboard() {
       >
         <div className="flex items-center gap-2 mb-4">
           <Users className="w-5 h-5 text-brand-red" />
-          <h3 className="font-black text-gray-900 dark:text-white text-base">लोकांची पसंती</h3>
+          <h3 className="font-black text-gray-900 dark:text-white text-base">Audience Overview</h3>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="text-center p-4 rounded-xl bg-white/50 dark:bg-white/5">
             <MousePointerClick className="w-6 h-6 text-brand-red mx-auto mb-2" />
             <p className="text-2xl font-black text-gray-900 dark:text-white">{stats.totalViews.toLocaleString('en-IN')}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">एकूण वाचन (Impressions)</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Total Reads (Impressions)</p>
           </div>
           <div className="text-center p-4 rounded-xl bg-white/50 dark:bg-white/5">
             <FileText className="w-6 h-6 text-brand-red mx-auto mb-2" />
             <p className="text-2xl font-black text-gray-900 dark:text-white">{stats.articles.toLocaleString('en-IN')}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">प्रकाशित बातम्या</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Published Articles</p>
           </div>
           <div className="text-center p-4 rounded-xl bg-white/50 dark:bg-white/5">
             <Radio className="w-6 h-6 text-brand-red mx-auto mb-2" />
             <p className="text-2xl font-black text-gray-900 dark:text-white">{stats.breaking.toLocaleString('en-IN')}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">सक्रिय ताजे बातमी</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Active Breaking News</p>
           </div>
           <div className="text-center p-4 rounded-xl bg-white/50 dark:bg-white/5">
             <TrendingUp className="w-6 h-6 text-brand-red mx-auto mb-2" />
             <p className="text-2xl font-black text-gray-900 dark:text-white">
               {stats.articles > 0 ? Math.round(stats.totalViews / stats.articles).toLocaleString('en-IN') : 0}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">प्रति बातमी सरासरी वाचन</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Average Reads per Article</p>
           </div>
         </div>
       </div>
@@ -380,8 +380,8 @@ function CountryPieChart() {
     <div className="rounded-2xl p-6 bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10">
       <div className="flex items-center gap-2 mb-5">
         <Globe className="w-5 h-5 text-brand-red" />
-        <h3 className="font-black text-gray-900 dark:text-white text-base">देशांनुसार वाचन</h3>
-        <span className="ml-auto text-xs text-gray-500 dark:text-gray-400">एकूण: {total.toLocaleString('en-IN')}</span>
+        <h3 className="font-black text-gray-900 dark:text-white text-base">Views by Country</h3>
+        <span className="ml-auto text-xs text-gray-500 dark:text-gray-400">Total: {total.toLocaleString('en-IN')}</span>
       </div>
       {loading ? (
         <div className="h-40 flex items-center justify-center">
@@ -409,7 +409,7 @@ function CountryPieChart() {
               {/* Center hole */}
               <circle cx={110} cy={110} r={42} fill="transparent" className="dark:fill-transparent" style={{ fill: hovered !== null ? 'transparent' : 'transparent' }} />
               <text x={110} y={105} textAnchor="middle" className="fill-gray-700 dark:fill-white" fontSize={11} fontWeight="700">
-                {hovered !== null ? slices[hovered]?.country_name : 'एकूण'}
+                {hovered !== null ? slices[hovered]?.country_name : 'Total'}
               </text>
               <text x={110} y={122} textAnchor="middle" fill="#e8192c" fontSize={14} fontWeight="900">
                 {hovered !== null ? `${(slices[hovered]?.pct * 100).toFixed(1)}%` : `${total.toLocaleString('en-IN')}`}

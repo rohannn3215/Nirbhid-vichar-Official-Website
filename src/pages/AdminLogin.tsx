@@ -29,9 +29,9 @@ export function AdminLogin() {
       if (err) throw err;
       navigate('#/admin');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'त्रुटी आली';
+      const message = err instanceof Error ? err.message : 'An error occurred';
       if (message.includes('Invalid login credentials')) {
-        setError('चुकीचा ईमेल किंवा पासवर्ड');
+        setError('Invalid email or password');
       } else {
         setError(message);
       }
@@ -56,7 +56,7 @@ export function AdminLogin() {
           {/* Header */}
           <div className="bg-brand-red px-8 py-6">
             <h1 className="text-white text-2xl font-black">Admin Login</h1>
-            <p className="text-gray-300 text-sm mt-1">निर्भीड विचार Admin Panel</p>
+            <p className="text-gray-300 text-sm mt-1">Nirbhid Vichar Admin Panel</p>
           </div>
 
           {/* Form */}
@@ -72,7 +72,7 @@ export function AdminLogin() {
               <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="text-amber-800 dark:text-amber-300 text-xs font-semibold">
-                  केवळ अधिकृत व्यवस्थापक लॉगिन करू शकतात
+                  Only authorized administrators can log in
                 </p>
                 <p className="text-amber-600 dark:text-amber-400/70 text-xs mt-0.5">
                   {AUTHORIZED_ADMIN_EMAILS.join(', ')}
@@ -81,7 +81,7 @@ export function AdminLogin() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">ईमेल पत्ता</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
               <input
                 type="email"
                 required
@@ -93,7 +93,7 @@ export function AdminLogin() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">पासवर्ड</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
               <div className="relative">
                 <input
                   type={showPw ? 'text' : 'password'}
@@ -122,7 +122,7 @@ export function AdminLogin() {
               {loading ? (
                 <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
               ) : (
-                <><LogIn className="w-5 h-5" /> लॉगिन करा</>
+                <><LogIn className="w-5 h-5" /> Login</>
               )}
             </button>
 
@@ -131,7 +131,7 @@ export function AdminLogin() {
               onClick={() => navigate('#/')}
               className="w-full py-2 text-gray-500 hover:text-gray-700 text-sm transition-colors"
             >
-              ← वेबसाइटवर परत जा
+              ← Back to Website
             </button>
           </form>
         </div>

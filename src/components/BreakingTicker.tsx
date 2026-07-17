@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { navigate } from '../lib/router';
-import type { ArticleWithCategory } from '../types/database';
 
 interface TickerItem {
   id: string;
@@ -16,26 +15,17 @@ export function BreakingTicker() {
 
   useEffect(() => {
     const load = async () => {
-      const [breakingRes, articlesRes] = await Promise.all([
-        supabase.from('breaking_news').select('*').eq('is_active', true).order('display_order'),
-        supabase.from('articles').select('*, categories(*)').order('published_at', { ascending: false }).limit(5),
-      ]);
+      const articlesRes = await supabase
+        .from('articles')
+        .select('*, categories(*)')
+        .order('published_at', { ascending: false })
+        .limit(10);
 
-      const tickerItems: TickerItem[] = [];
-
-      if (breakingRes.data && breakingRes.data.length > 0) {
-        breakingRes.data.forEach((b: { id: string; text: string }) => {
-          tickerItems.push({ id: `b-${b.id}`, text: b.text });
-        });
-      }
-
-      if (articlesRes.data && articlesRes.data.length > 0) {
-        (articlesRes.data as ArticleWithCategory[]).forEach((a) => {
-          if (!tickerItems.some(t => t.articleId === a.id)) {
-            tickerItems.push({ id: `a-${a.id}`, text: a.title, articleId: a.id });
-          }
-        });
-      }
+      const tickerItems: TickerItem[] = (articlesRes.data || []).map((a: any) => ({
+        id: `a-${a.id}`,
+        text: a.title,
+        articleId: a.id
+      }));
 
       setItems(tickerItems);
     };
@@ -51,7 +41,7 @@ export function BreakingTicker() {
       {/* Label */}
       <div className="flex items-center gap-2 bg-black text-white px-4 py-2 whitespace-nowrap flex-shrink-0 z-10">
         <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse"></span>
-        <span className="text-sm font-bold tracking-wide">ताजेजाजे</span>
+        <span className="text-sm font-bold tracking-wide">Breaking News</span>
         <ChevronRight className="w-4 h-4" />
       </div>
 

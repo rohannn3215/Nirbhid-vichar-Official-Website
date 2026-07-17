@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, AlertCircle, Shield, Eye } from 'lucide-react';
+import { Phone, Mail, MapPin, AlertCircle, Shield, Eye, MessageCircle, Facebook, Instagram, Youtube } from 'lucide-react';
 import { Logo } from './Logo';
 import { navigate } from '../lib/router';
 import { useVisitCounter } from '../hooks/useVisitCounter';
@@ -8,24 +8,22 @@ const SECTIONS = [
   { name: 'राजकारण',       slug: 'rajkaran' },
   { name: 'व्यवसाय',       slug: 'vyavsay' },
   { name: 'क्रीडा',         slug: 'krida' },
-  { name: 'खान्देश',        slug: 'khandesh' },
   { name: 'मनोरंजन',       slug: 'manoranjan' },
-  { name: 'जग',             slug: 'jag' },
-  { name: 'संपादकीय',      slug: 'sampadkiya' },
+  { name: 'गुन्हेगारी',       slug: 'gunehgari' },
 ];
 
 const USEFUL_LINKS = [
-  { label: 'साप्ताहिक ई-पेपर', onClick: () => navigate('#/epaper') },
-  { label: 'छोट्या बातम्या',   onClick: () => navigate('#/short-news') },
+  { label: 'साप्ताहिक E-Paper', onClick: () => navigate('#/epaper') },
+  { label: 'Inshort',          onClick: () => navigate('#/short-news') },
   { label: 'आमच्याबद्दल',     onClick: () => navigate('#/about-us') },
   { label: 'संपर्क',           onClick: () => navigate('#/contact-us') },
 ];
 
 const SOCIAL = [
-  { label: 'f',  title: 'Facebook',  href: '#' },
-  { label: 't',  title: 'Twitter',   href: '#' },
-  { label: 'in', title: 'Instagram', href: '#' },
-  { label: 'yt', title: 'YouTube',   href: '#' },
+  { icon: MessageCircle, title: 'WhatsApp',  href: 'https://chat.whatsapp.com/DR0oVN0onHy2YueldR1OPJ' },
+  { icon: Facebook,      title: 'Facebook',  href: 'https://www.facebook.com/share/1DS7SM18z9/' },
+  { icon: Instagram,     title: 'Instagram', href: 'https://www.instagram.com/nirbhid_vichar__news?igsh=MWlqaTY5ajBscTFqcg==' },
+  { icon: Youtube,       title: 'YouTube',   href: 'https://www.youtube.com/@nirbhidvichar7346' },
 ];
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
@@ -47,12 +45,15 @@ export function Footer() {
             <p className="text-gray-400 text-sm leading-relaxed mb-1">Reg. No.: MAH/MAR/2014/55604</p>
             <p className="text-gray-400 text-sm mb-5">संपादक: <strong className="text-white font-bold">महेंद्रसिंह राजपूत</strong></p>
             <div className="flex gap-3">
-              {SOCIAL.map((s) => (
-                <a key={s.title} href={s.href} title={s.title}
-                  className="w-9 h-9 rounded-full bg-gray-900 flex items-center justify-center text-sm text-gray-300 hover:bg-brand-red hover:text-white transition-colors">
-                  {s.label}
-                </a>
-              ))}
+              {SOCIAL.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <a key={s.title} href={s.href} title={s.title} target="_blank" rel="noopener noreferrer"
+                    className="w-9 h-9 rounded-full bg-gray-900 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-colors">
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
           <div>

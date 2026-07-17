@@ -13,8 +13,8 @@ function formatDate(iso: string) {
 
 export function PosterNewsPage() {
   useDocumentMetadata(
-    'पोस्टर बातम्या',
-    'निर्भीड विचार वर महत्त्वाच्या घडामोडींचे दैनिक बातमी पोस्टर्स वाचा आणि पहा.',
+    'Poster News',
+    'निर्भीड विचार वर महत्त्वाच्या घडामोडींचे दैनिक बातमी Poster News वाचा आणि पहा.',
     '#/poster-news'
   );
 
@@ -33,7 +33,27 @@ export function PosterNewsPage() {
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .then(({ data }) => {
-        if (data) setPosters(data as PosterNewsItem[]);
+        if (data) {
+          const loadedPosters = data as PosterNewsItem[];
+          setPosters(loadedPosters);
+
+          const query = window.location.hash.split('?')[1] || '';
+          const params = new URLSearchParams(query);
+          const targetId = params.get('id');
+          if (targetId) {
+            const idx = loadedPosters.findIndex(p => p.id === targetId);
+            if (idx !== -1) {
+              setCurrentIndex(idx);
+              setTimeout(() => {
+                const track = trackRef.current;
+                if (track) {
+                  const card = track.children[idx] as HTMLElement;
+                  if (card) card.scrollIntoView({ inline: 'center', block: 'nearest' });
+                }
+              }, 200);
+            }
+          }
+        }
         setLoading(false);
       });
   }, []);
@@ -121,11 +141,11 @@ export function PosterNewsPage() {
       {/* Glassmorphism top bar */}
       <div className="glass-bar flex items-center justify-between px-4 py-3 z-30 flex-shrink-0">
         <button onClick={() => navigate('#/')} className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
-          <ArrowLeft className="w-5 h-5" /><span className="text-sm font-semibold hidden sm:inline">परत</span>
+          <ArrowLeft className="w-5 h-5" /><span className="text-sm font-semibold hidden sm:inline">Back</span>
         </button>
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse"></span>
-          <h1 className="text-white font-black text-base sm:text-lg">पोस्टर बातम्या</h1>
+          <h1 className="text-white font-black text-base sm:text-lg">Poster News</h1>
         </div>
         <div className="glass-pill text-gray-200 text-sm font-medium tabular-nums px-3 py-1">
           {currentIndex + 1} / {posters.length}

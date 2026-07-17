@@ -97,12 +97,12 @@ export function PDFManager() {
     if (data) setPdfs(prev => [data, ...prev]);
     setForm({ title: '', description: '', file_url: '', cover_image_url: '', page_images: [], published_date: new Date().toISOString().slice(0, 10), is_active: true });
     setShowForm(false);
-    setMessage('ई-पेपर यशस्वीरित्या जोडला!');
+    setMessage('E-Paper यशस्वीरित्या जोडला!');
     setTimeout(() => setMessage(''), 3000);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('हा ई-पेपर कायमचा हटवायचा आहे का?')) return;
+    if (!confirm('हा E-Paper कायमचा हटवायचा आहे का?')) return;
     await supabase.from('news_pdfs').delete().eq('id', id);
     setPdfs(prev => prev.filter(p => p.id !== id));
   };
@@ -116,13 +116,13 @@ export function PDFManager() {
     <div className="max-w-4xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">ई-पेपर व्यवस्थापन</h2>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">E-Paper व्यवस्थापन</h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm">साप्ताहिक अंक अपलोड करा — PDF किंवा पृष्ठ इमेजेस</p>
         </div>
         <button onClick={() => setShowForm(!showForm)}
           className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          {showForm ? 'रद्द करा' : 'नवीन ई-पेपर जोडा'}
+          {showForm ? 'रद्द करा' : 'नवीन E-Paper जोडा'}
         </button>
       </div>
 
@@ -131,7 +131,7 @@ export function PDFManager() {
 
       {showForm && (
         <div className={`${cardClass} space-y-4`}>
-          <h3 className="font-bold text-gray-900 dark:text-white text-base">नवीन ई-पेपर जोडा</h3>
+          <h3 className="font-bold text-gray-900 dark:text-white text-base">नवीन E-Paper जोडा</h3>
 
           {/* Title + Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -229,7 +229,7 @@ export function PDFManager() {
       ) : pdfs.length === 0 ? (
         <div className="text-center py-16 rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10">
           <FileText className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <p className="text-gray-400 dark:text-gray-500 text-lg">अजून कोणतेही ई-पेपर नाहीत</p>
+          <p className="text-gray-400 dark:text-gray-500 text-lg">अजून कोणतेही E-Paper नाहीत</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -23,7 +23,8 @@ export type Route =
   | { page: 'contact-us' };
 
 export function parseHash(hash: string): Route {
-  const path = hash.replace(/^#\/?/, '') || '';
+  const cleanHash = hash.split('?')[0];
+  const path = cleanHash.replace(/^#\/?/, '') || '';
   const parts = path.split('/').filter(Boolean);
 
   if (parts[0] === 'admin') {

@@ -19,25 +19,25 @@ function PdfIcon({ className }: { className?: string }) {
 }
 
 const NAV_ITEMS = [
-  { icon: LayoutDashboard, label: 'डॅशबोर्ड',      hash: '#/admin',              pages: ['admin-dashboard'] as Route['page'][] },
-  { icon: FileText,        label: 'बातम्या',         hash: '#/admin/articles',     pages: ['admin-articles', 'admin-article-new', 'admin-article-edit'] as Route['page'][] },
-  { icon: Zap,             label: 'थोडक्यात',        hash: '#/admin/short-news',   pages: ['admin-short-news'] as Route['page'][] },
-  { icon: Image,           label: 'पोस्टर बातम्या', hash: '#/admin/poster-news',  pages: ['admin-poster-news'] as Route['page'][] },
-  { icon: Radio,           label: 'ताजे बातमी',     hash: '#/admin/breaking',     pages: ['admin-breaking'] as Route['page'][] },
-  { icon: PdfIcon,         label: 'ई-पेपर PDF',     hash: '#/admin/pdfs',         pages: ['admin-pdfs'] as Route['page'][] },
-  { icon: Tag,             label: 'विभाग',           hash: '#/admin/categories',   pages: ['admin-categories'] as Route['page'][] },
+  { icon: LayoutDashboard, label: 'Dashboard',      hash: '#/admin',              pages: ['admin-dashboard'] as Route['page'][] },
+  { icon: FileText,        label: 'Articles',       hash: '#/admin/articles',     pages: ['admin-articles', 'admin-article-new', 'admin-article-edit'] as Route['page'][] },
+  { icon: Zap,             label: 'Inshort',        hash: '#/admin/short-news',   pages: ['admin-short-news'] as Route['page'][] },
+  { icon: Image,           label: 'Poster News',    hash: '#/admin/poster-news',  pages: ['admin-poster-news'] as Route['page'][] },
+  { icon: Radio,           label: 'Breaking News',  hash: '#/admin/breaking',     pages: ['admin-breaking'] as Route['page'][] },
+  { icon: PdfIcon,         label: 'E-Paper PDF',    hash: '#/admin/pdfs',         pages: ['admin-pdfs'] as Route['page'][] },
+  { icon: Tag,             label: 'Categories',     hash: '#/admin/categories',   pages: ['admin-categories'] as Route['page'][] },
 ];
 
 const PAGE_LABELS: Partial<Record<Route['page'], string>> = {
-  'admin-dashboard':    'डॅशबोर्ड',
-  'admin-articles':     'बातम्या',
-  'admin-article-new':  'नवीन बातमी',
-  'admin-article-edit': 'बातमी संपादित करा',
-  'admin-breaking':     'ताजे बातमी',
-  'admin-short-news':   'थोडक्यात — छोट्या बातम्या',
-  'admin-poster-news':  'पोस्टर बातम्या',
-  'admin-pdfs':         'ई-पेपर PDF',
-  'admin-categories':   'विभाग',
+  'admin-dashboard':    'Dashboard',
+  'admin-articles':     'Articles',
+  'admin-article-new':  'Upload News',
+  'admin-article-edit': 'Edit News',
+  'admin-breaking':     'Breaking News',
+  'admin-short-news':   'Inshort',
+  'admin-poster-news':  'Poster News',
+  'admin-pdfs':         'E-Paper PDF',
+  'admin-categories':   'Categories',
 };
 
 interface AdminLayoutProps {
@@ -85,10 +85,10 @@ export function AdminLayout({ children, route }: AdminLayoutProps) {
           {/* New article CTA */}
           <button
             onClick={() => { navigate('#/admin/articles/new'); setSidebarOpen(false); }}
-            className="mx-4 mb-3 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-black bg-brand-red text-white shadow-lg shadow-brand-red/30 hover:bg-brand-red-dark transition-colors"
+            className="mx-4 mt-4 mb-3 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-black bg-brand-red text-white shadow-lg shadow-brand-red/30 hover:bg-brand-red-dark transition-colors"
           >
             <Plus className="w-5 h-5" />
-            नवीन बातमी
+            Upload News
           </button>
 
           {/* Nav */}
@@ -123,14 +123,14 @@ export function AdminLayout({ children, route }: AdminLayoutProps) {
               className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10 transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
-              वेबसाइट पहा
+              Go to Website
             </button>
             <button
               onClick={handleLogout}
               className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm text-red-500 hover:text-white hover:bg-brand-red transition-colors"
             >
               <LogOut className="w-4 h-4" />
-              लॉगआउट
+              Logout
             </button>
           </div>
         </div>

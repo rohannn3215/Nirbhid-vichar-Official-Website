@@ -35,13 +35,13 @@ export function PosterNewsManager() {
       if (uploadErr) throw uploadErr;
       const url = supabase.storage.from('news-images').getPublicUrl(filename).data.publicUrl;
       setForm(prev => ({ ...prev, image_url: url }));
-    } catch { setError('इमेज अपलोड अयशस्वी'); }
+    } catch { setError('Image upload failed'); }
     finally { setUploading(false); }
   };
 
   const handleSubmit = async () => {
-    if (!form.headline.trim()) { setError('शीर्षक आवश्यक आहे'); return; }
-    if (!form.image_url) { setError('पोस्टर इमेज आवश्यक आहे'); return; }
+    if (!form.headline.trim()) { setError('Headline is required'); return; }
+    if (!form.image_url) { setError('Poster image is required'); return; }
     setError('');
     const { data, error: err } = await supabase.from('poster_news').insert({
       headline: form.headline.trim(),
@@ -50,16 +50,16 @@ export function PosterNewsManager() {
       is_active: true,
       display_order: items.length,
     }).select().maybeSingle();
-    if (err) { setError('जतन करताना त्रुटी'); return; }
+    if (err) { setError('Error while saving'); return; }
     if (data) setItems(prev => [data as PosterNewsItem, ...prev]);
     setForm({ headline: '', summary: '', image_url: '' });
     setShowForm(false);
-    setMessage('पोस्टर बातमी जोडली!');
+    setMessage('Poster news added!');
     setTimeout(() => setMessage(''), 3000);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('हे पोस्टर हटवायचे आहे का?')) return;
+    if (!confirm('Are you sure you want to delete this poster?')) return;
     await supabase.from('poster_news').delete().eq('id', id);
     setItems(prev => prev.filter(i => i.id !== id));
   };
@@ -73,13 +73,13 @@ export function PosterNewsManager() {
     <div className="max-w-4xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">पोस्टर बातम्या</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">इमेजवर ताज्या हेडलाइन्ससह पोस्टर बातम्या</p>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">Poster News</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Create visual posters with custom headlines</p>
         </div>
         <button onClick={() => setShowForm(!showForm)}
           className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          {showForm ? 'रद्द करा' : 'नवीन पोस्टर जोडा'}
+          {showForm ? 'Cancel' : 'Add Poster'}
         </button>
       </div>
 
@@ -88,21 +88,21 @@ export function PosterNewsManager() {
 
       {showForm && (
         <div className={`${cardClass} space-y-4`}>
-          <h3 className="font-bold text-gray-900 dark:text-white">नवीन पोस्टर बातमी</h3>
+          <h3 className="font-bold text-gray-900 dark:text-white">New Poster News</h3>
           <div>
-            <label className={labelClass}>शीर्षक / हेडलाइन *</label>
+            <label className={labelClass}>Headline *</label>
             <input type="text" value={form.headline}
               onChange={e => setForm(prev => ({ ...prev, headline: e.target.value }))}
-              placeholder="मुख्य शीर्षक लिहा..." className={`${inputClass} font-bold`} />
+              placeholder="Enter poster headline..." className={`${inputClass} font-bold`} />
           </div>
           <div>
-            <label className={labelClass}>सारांश (पर्यायी)</label>
+            <label className={labelClass}>Summary (Optional)</label>
             <textarea value={form.summary} rows={2}
               onChange={e => setForm(prev => ({ ...prev, summary: e.target.value }))}
-              placeholder="बातमीचा थोडका..." className={inputClass} />
+              placeholder="Brief description..." className={inputClass} />
           </div>
           <div>
-            <label className={labelClass}>पोस्टर इमेज *</label>
+            <label className={labelClass}>Poster Image *</label>
             <input ref={imgRef} type="file" accept="image/*" className="hidden"
               onChange={e => e.target.files?.[0] && handleImageUpload(e.target.files[0])} />
             {form.image_url ? (
@@ -118,11 +118,11 @@ export function PosterNewsManager() {
                 className="w-full flex flex-col items-center justify-center gap-2 py-8 border-2 border-dashed border-gray-300 dark:border-white/10 rounded-xl text-gray-500 dark:text-gray-400 hover:border-brand-red hover:text-brand-red transition-colors disabled:opacity-60">
                 {uploading
                   ? <span className="w-6 h-6 border-2 border-gray-300 border-t-brand-red rounded-full animate-spin"></span>
-                  : <><Upload className="w-8 h-8" /><span className="font-semibold">पोस्टर इमेज अपलोड करा</span></>}
+                  : <><Upload className="w-8 h-8" /><span className="font-semibold">Upload Poster Image</span></>}
               </button>
             )}
             <div className="mt-2">
-              <label className={labelClass}>किंवा इमेज URL</label>
+              <label className={labelClass}>Or Image URL</label>
               <input type="url" value={form.image_url} onChange={e => setForm(prev => ({ ...prev, image_url: e.target.value }))}
                 placeholder="https://..." className={inputClass} />
             </div>
@@ -130,11 +130,11 @@ export function PosterNewsManager() {
           <div className="flex gap-3">
             <button onClick={handleSubmit} disabled={uploading || !form.headline || !form.image_url}
               className="px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold text-sm hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
-              जोडा
+              Add
             </button>
             <button onClick={() => setShowForm(false)}
               className="px-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">
-              रद्द करा
+              Cancel
             </button>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function PosterNewsManager() {
       ) : items.length === 0 ? (
         <div className="text-center py-16 rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10">
           <Image className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <p className="text-gray-400 dark:text-gray-500 text-lg">अजून कोणतेही पोस्टर नाहीत</p>
+          <p className="text-gray-400 dark:text-gray-500 text-lg">No posters available</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -167,7 +167,7 @@ export function PosterNewsManager() {
                   <button onClick={() => toggleActive(item.id, item.is_active)}
                     className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${item.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-gray-400'}`}>
                     {item.is_active ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                    {item.is_active ? 'सक्रिय' : 'निष्क्रिय'}
+                    {item.is_active ? 'Active' : 'Inactive'}
                   </button>
                   <button onClick={() => handleDelete(item.id)}
                     className="ml-auto p-1.5 text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors">

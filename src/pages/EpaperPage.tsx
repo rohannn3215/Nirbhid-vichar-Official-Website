@@ -14,8 +14,8 @@ function formatDate(iso: string) {
 
 export function EpaperPage() {
   useDocumentMetadata(
-    'साप्ताहिक ई-पेपर',
-    'निर्भीड विचार चे साप्ताहिक ई-पेपर डिजिटल स्वरूपात वाचा आणि PDF डाउनलोड करा.',
+    'साप्ताहिक E-Paper',
+    'निर्भीड विचार चे साप्ताहिक E-Paper डिजिटल स्वरूपात वाचा आणि PDF डाउनलोड करा.',
     '#/epaper'
   );
 
@@ -56,7 +56,7 @@ export function EpaperPage() {
               <Newspaper className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-white">साप्ताहिक ई-पेपर</h1>
+              <h1 className="text-3xl font-black text-white">साप्ताहिक E-Paper</h1>
               <p className="text-gray-400 text-sm mt-0.5">निर्भीड विचारचे डिजिटल अंक — पृष्ठानुसार वाचा</p>
             </div>
           </div>
@@ -74,8 +74,8 @@ export function EpaperPage() {
         {!loading && pdfs.length === 0 && (
           <div className="text-center py-20 rounded-3xl border border-gray-800 bg-gray-900/50">
             <FileText className="w-16 h-16 text-gray-700 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-gray-400">अजून कोणतेही ई-पेपर नाहीत</h3>
-            <p className="text-gray-600 mt-2">Admin Panel मधून ई-पेपर अपलोड करा</p>
+            <h3 className="text-xl font-bold text-gray-400">अजून कोणतेही E-Paper नाहीत</h3>
+            <p className="text-gray-600 mt-2">Admin Panel मधून E-Paper अपलोड करा</p>
           </div>
         )}
 

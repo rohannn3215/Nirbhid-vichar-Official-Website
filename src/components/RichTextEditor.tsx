@@ -21,32 +21,32 @@ interface ToolbarButton {
 
 const EMOJI_CATEGORIES: { name: string; emojis: string[] }[] = [
   {
-    name: 'हसवणारे',
+    name: 'Smilies',
     emojis: ['😀','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥳','😏','😒','😞','😔','😟','😕','🙁','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','🤑','🤠'],
   },
   {
-    name: 'इशारे',
-    emojis: ['👍','👎','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','👇','☝️','✋','🤚','🖐️','🖖','👋','🤝','👏','🙌','👐','🤲','🙏','✍️','💪','🦾','🦿','🦵','🦶','👂','🦻','👃','🧠','🦷','🦴','👀','👁️','👅','👄','💋'],
+    name: 'Gestures',
+    emojis: ['👍','👎','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','👇','☝️','✋','🤚','🖐️','🖖','👋','🤝','👏','🙌','👐','🤲','🙏','✍️','💪','🦾','🦿','🦵','🦶','👂','🦻','👁️','👁️‍🗨️','🧠','🦷','🦴','👀','👁️','👅','👄','💋'],
   },
   {
-    name: 'वस्तू',
+    name: 'Objects',
     emojis: ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❣️','💕','💞','💓','💗','💖','💘','💝','💟','🔥','✨','⭐','🌟','💫','💥','💢','💦','💨','🕳️','💣','💬','👁️‍🗨️','🗨️','🗯️','💭','💤','✅','❌','❓','❗','⚠️','🔔','🎵','🎶','💯','🔱','⚜️','🔱','♻️','➕','➖','➗','✖️','♾️'],
   },
   {
-    name: 'निसर्ग',
+    name: 'Nature',
     emojis: ['🌸','🌺','🌻','🌹','🌷','🌼','🍀','🌿','🌱','🌳','🌲','🌴','🌵','🌾','🍃','🍂','🍁','🌍','🌎','🌏','🌕','🌙','🌑','🌒','🌓','🌔','🌖','🌗','🌘','🌚','🌝','🌞','⭐','🌟','✨','⚡','☁️','⛅','🌤️','🌧️','⛈️','🌩️','🌨️','❄️','☃️','⛄','🌬️','💨','🌪️','🌈','☀️'],
   },
   {
-    name: 'खाद्य',
+    name: 'Food',
     emojis: ['🍎','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🍅','🍆','🥑','🥦','🥬','🥒','🌶️','🌽','🥕','🧄','🧅','🥔','🍠','🥐','🥯','🍞','🥖','🧀','🥚','🍳','🧇','🥞','🧆','🥓','🥩','🍗','🍖','🌭','🍔','🍟','🍕','🥪','🌮','🌯','🥙','☕','🍵','🥤','🧋','🍺','🍷','🍸','🍹','🍾'],
   },
   {
-    name: 'क्रीडा',
+    name: 'Sports',
     emojis: ['⚽','🏀','🏈','⚾','🥎','🎾','🏐','🏉','🥏','🎱','🪀','🏓','🏸','🏒','🏑','🥍','🏏','🥅','⛳','🏹','🎣','🥊','🥋','🎽','🛹','🛷','⛸️','🥌','🎿','⛷️','🏂','🪂','🏆','🥇','🥈','🥉','🏅','🎖️','🏵️','🎗️'],
   },
 ];
 
-export function RichTextEditor({ value, onChange, placeholder = 'लेख लिहा...' }: RichTextEditorProps) {
+export function RichTextEditor({ value, onChange, placeholder = 'Write content here...' }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
   const isInternalUpdate = useRef(false);
   const [showEmoji, setShowEmoji] = useState(false);
@@ -95,7 +95,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'लेख ल�
   };
 
   const insertLink = () => {
-    const url = window.prompt('URL टाका:');
+    const url = window.prompt('Enter URL:');
     if (url) exec('createLink', url);
   };
 
@@ -115,7 +115,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'लेख ल�
     editorRef.current?.focus();
     const selection = window.getSelection();
     const selectedText = selection?.toString() || '';
-    const html = `<pre><code>${selectedText || 'कोड येथे लिहा'}</code></pre>`;
+    const html = `<pre><code>${selectedText || 'Write code here'}</code></pre>`;
     document.execCommand('insertHTML', false, html);
     handleInput();
   };
@@ -228,18 +228,18 @@ export function RichTextEditor({ value, onChange, placeholder = 'लेख ल�
           onChange={(e) => exec('fontSize', e.target.value)}
           defaultValue=""
         >
-          <option value="" disabled>आकार</option>
-          <option value="2">लहान</option>
-          <option value="3">सामान्य</option>
-          <option value="4">मोठा</option>
-          <option value="5">मोठा+</option>
-          <option value="6">मोठा++</option>
-          <option value="7">सर्वात मोठा</option>
+          <option value="" disabled>Size</option>
+          <option value="2">Small</option>
+          <option value="3">Normal</option>
+          <option value="4">Large</option>
+          <option value="5">Large+</option>
+          <option value="6">Large++</option>
+          <option value="7">Extra Large</option>
         </select>
 
         {/* Font color */}
         <label className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400 cursor-pointer" title="Text Color">
-          <span className="text-xs">रंग</span>
+          <span className="text-xs">Color</span>
           <input
             type="color"
             className="w-5 h-5 border-0 rounded cursor-pointer"
@@ -253,7 +253,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'लेख ल�
           <button
             type="button"
             data-emoji-trigger
-            title="इमोजी"
+            title="Emoji"
             onMouseDown={(e) => {
               e.preventDefault();
               setShowEmoji(!showEmoji);
@@ -267,7 +267,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'लेख ल�
             <div className="absolute top-full mt-2 right-0 z-50 bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-white/10 w-80 animate-fade-in">
               {/* Header */}
               <div className="flex items-center justify-between px-3 py-2 border-b border-gray-100 dark:border-white/10">
-                <span className="text-sm font-bold text-gray-700 dark:text-gray-300">इमोजी निवडा</span>
+                <span className="text-sm font-bold text-gray-700 dark:text-gray-300">Select Emoji</span>
                 <button
                   type="button"
                   onMouseDown={(e) => { e.preventDefault(); setShowEmoji(false); }}

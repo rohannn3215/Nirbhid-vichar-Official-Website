@@ -27,7 +27,7 @@ export function ArticleList() {
   useEffect(() => { loadArticles(); }, []);
 
   const handleDelete = async (id: string) => {
-    if (!confirm('ही बातमी कायमची हटवायची आहे का?')) return;
+    if (!confirm('Are you sure you want to permanently delete this news?')) return;
     setDeleting(id);
     await supabase.from('articles').delete().eq('id', id);
     setArticles(prev => prev.filter(a => a.id !== id));
@@ -54,14 +54,14 @@ export function ArticleList() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">सर्व बातम्या</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">{articles.length} बातम्या</p>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">All News</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">{articles.length} articles</p>
         </div>
         <button
           onClick={() => navigate('#/admin/articles/new')}
           className="flex items-center gap-2 px-5 py-2.5 bg-brand-red text-white rounded-xl font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20"
         >
-          <Plus className="w-4 h-4" />नवीन बातमी
+          <Plus className="w-4 h-4" />Upload News
         </button>
       </div>
 
@@ -69,7 +69,7 @@ export function ArticleList() {
       <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
         <input
-          type="text" placeholder="बातम्या शोधा..." value={search} onChange={e => setSearch(e.target.value)}
+          type="text" placeholder="Search news..." value={search} onChange={e => setSearch(e.target.value)}
           className="w-full pl-10 pr-4 py-2.5 rounded-xl
             bg-white/60 dark:bg-white/5 backdrop-blur-md
             border border-white/40 dark:border-white/10
@@ -87,10 +87,10 @@ export function ArticleList() {
           <div className="p-8 text-center text-gray-400">लोड होत आहे...</div>
         ) : filtered.length === 0 ? (
           <div className="p-8 text-center">
-            <p className="text-gray-400 mb-3">कोणत्याही बातम्या आढळल्या नाहीत</p>
+            <p className="text-gray-400 mb-3">No articles found</p>
             <button onClick={() => navigate('#/admin/articles/new')}
               className="px-4 py-2 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors">
-              पहिली बातमी जोडा
+              Upload first news
             </button>
           </div>
         ) : (
@@ -98,13 +98,13 @@ export function ArticleList() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200/50 dark:border-white/10 bg-gray-50/50 dark:bg-white/5">
-                  <th className="text-left px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">बातमी</th>
-                  <th className="text-left px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">विभाग</th>
-                  <th className="text-center px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">वाचन</th>
+                  <th className="text-left px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">News</th>
+                  <th className="text-left px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Category</th>
+                  <th className="text-center px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Views</th>
                   <th className="text-center px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Featured</th>
                   <th className="text-center px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Breaking</th>
-                  <th className="text-left px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">तारीख</th>
-                  <th className="text-center px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">क्रिया</th>
+                  <th className="text-left px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Date</th>
+                  <th className="text-center px-4 py-3 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100/50 dark:divide-white/5">
@@ -142,15 +142,15 @@ export function ArticleList() {
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
                         <button onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}
-                          className="p-1.5 rounded-lg hover:bg-brand-red/10 text-brand-red transition-colors" title="संपादित करा">
+                          className="p-1.5 rounded-lg hover:bg-brand-red/10 text-brand-red transition-colors" title="Edit">
                           <Edit className="w-4 h-4" />
                         </button>
                         <button onClick={() => navigate(`#/article/${article.id}`)}
-                          className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500 dark:text-gray-400 transition-colors" title="पहा">
+                          className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 text-gray-500 dark:text-gray-400 transition-colors" title="View">
                           <Eye className="w-4 h-4" />
                         </button>
                         <button onClick={() => handleDelete(article.id)} disabled={deleting === article.id}
-                          className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-500 transition-colors disabled:opacity-50" title="हटवा">
+                          className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-500 transition-colors disabled:opacity-50" title="Delete">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>

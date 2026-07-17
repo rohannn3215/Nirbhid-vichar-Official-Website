@@ -4,19 +4,11 @@ type AdFormat = 'leaderboard' | 'rectangle' | 'sidebar' | 'mobile-banner' | 'flu
 
 interface AdSlotProps {
   format?: AdFormat;
-  label?: string;
+  label?: string; // Kept for backward compatibility with Layout calls
   className?: string;
   /** Desktop-only slots are hidden on mobile to avoid clutter */
   desktopOnly?: boolean;
 }
-
-const SIZE_HINTS: Record<AdFormat, string> = {
-  'leaderboard': '728 × 90',
-  'rectangle': '300 × 250',
-  'sidebar': '300 × 600',
-  'mobile-banner': '320 × 50',
-  'fluid': 'Responsive',
-};
 
 const HEIGHT_CLASSES: Record<AdFormat, string> = {
   'leaderboard': 'min-h-[90px] h-[90px]',
@@ -26,15 +18,16 @@ const HEIGHT_CLASSES: Record<AdFormat, string> = {
   'fluid': 'min-h-[120px]',
 };
 
-export function AdSlot({ format = 'fluid', label = 'जाहिरात', className = '', desktopOnly = false }: AdSlotProps) {
+export function AdSlot({ format = 'fluid', className = '', desktopOnly = false }: AdSlotProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const insRef = useRef<HTMLModElement>(null);
   const [visible, setVisible] = useState(false);
   const [adLoaded, setAdLoaded] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
-  const clientId = import.meta.env.VITE_ADSENSE_CLIENT_ID || 'ca-pub-XXXXXXXXXXXXXXXX';
-  const isDemo = clientId.includes('XXXXXXXXXXXXXXXX') || clientId.includes('ca-pub-XXX') || import.meta.env.DEV;
+  const clientId = import.meta.env.VITE_ADSENSE_CLIENT_ID || 'ca-pub-5531386982807286';
 
-  // Intersection observer for lazy loading to improve Core Web Vitals (LCP/INP)
+  // Intersection observer for lazy loading to improve LCP/INP
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -51,9 +44,9 @@ export function AdSlot({ format = 'fluid', label = 'जाहिरात', clas
     return () => observer.disconnect();
   }, []);
 
-  // Initialize adsbygoogle when slot is visible and not in demo mode
+  // Initialize adsbygoogle when slot is visible
   useEffect(() => {
-    if (visible && !isDemo && !adLoaded) {
+    if (visible && !adLoaded && !collapsed) {
       try {
         const adsbygoogle = (window as any).adsbygoogle || [];
         adsbygoogle.push({});
@@ -62,46 +55,66 @@ export function AdSlot({ format = 'fluid', label = 'जाहिरात', clas
         console.warn('AdSense initialization skipped or blocked:', err);
       }
     }
-  }, [visible, isDemo, adLoaded]);
+  }, [visible, adLoaded, collapsed]);
+
+  // Monitor AdSense loading status & handle collapses
+  useEffect(() => {
+    const insEl = insRef.current;
+    if (!insEl) return;
+
+    // MutationObserver to watch data-ad-status attribute added by AdSense
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'data-ad-status') {
+          const status = insEl.getAttribute('data-ad-status');
+          if (status === 'unfilled') {
+            setCollapsed(true);
+          }
+        }
+      });
+    });
+
+    observer.observe(insEl, { attributes: true });
+
+    // Fallback: Collapse slot if ad-blocker blocks script or if load doesn't trigger in 4 seconds
+    const timeout = setTimeout(() => {
+      const isAdSenseBlocked = !(window as any).adsbygoogle || ((window as any).adsbygoogle && Array.isArray((window as any).adsbygoogle));
+      if (!insEl.hasAttribute('data-ad-status') && isAdSenseBlocked) {
+        setCollapsed(true);
+      }
+    }, 4000);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(timeout);
+    };
+  }, [visible]);
+
+  if (collapsed) {
+    return null; // Entirely collapse the container and remove from DOM to save page space
+  }
 
   const wrapperHeight = HEIGHT_CLASSES[format];
 
   return (
     <div
       ref={ref}
-      className={`ad-slot relative w-full overflow-hidden my-4 mx-auto rounded-xl transition-all duration-300 ${
+      className={`ad-slot relative w-full overflow-hidden my-4 mx-auto transition-all duration-300 ${
         desktopOnly ? 'hidden lg:block' : ''
       } ${className}`}
       data-ad-format={format}
       style={{ contentVisibility: 'auto' }}
     >
-      <div
-        className={`ad-slot-inner ${wrapperHeight} flex flex-col items-center justify-center border border-dashed border-gray-300 dark:border-gray-800 bg-gray-50/50 dark:bg-white/[0.02] rounded-xl`}
-      >
-        {isDemo ? (
-          // Visual Placeholder for Dev/Demo
-          <div className="flex flex-col items-center justify-center p-4 text-center">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-red dark:text-brand-red/80 px-2 py-0.5 bg-brand-red/10 dark:bg-brand-red/20 rounded-full mb-1">
-              {label}
-            </span>
-            <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
-              Google AdSense - {SIZE_HINTS[format]}
-            </span>
-            <span className="text-[9px] text-gray-400 dark:text-gray-600 mt-1">
-              (मसुदा मोड: {clientId})
-            </span>
-          </div>
-        ) : (
-          // Real Google AdSense Tag
-          visible && (
-            <ins
-              className="adsbygoogle"
-              style={{ display: 'block', width: '100%', height: '100%' }}
-              data-ad-client={clientId}
-              data-ad-format={format === 'fluid' ? 'fluid' : 'auto'}
-              data-full-width-responsive="true"
-            />
-          )
+      <div className={`ad-slot-inner ${wrapperHeight} w-full flex items-center justify-center bg-transparent`}>
+        {visible && (
+          <ins
+            ref={insRef}
+            className="adsbygoogle"
+            style={{ display: 'block', width: '100%', height: '100%' }}
+            data-ad-client={clientId}
+            data-ad-format={format === 'fluid' ? 'fluid' : 'auto'}
+            data-full-width-responsive="true"
+          />
         )}
       </div>
     </div>

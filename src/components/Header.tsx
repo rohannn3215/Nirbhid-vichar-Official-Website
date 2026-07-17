@@ -84,9 +84,9 @@ export function Header({ currentSlug }: HeaderProps) {
 
   const navItems = [
     ...categories.map(c => ({ label: c.name, slug: c.slug, action: () => c.slug === 'mukhyaprastha' ? navigate('#/') : navigate(`#/category/${c.slug}`) })),
-    { label: 'ई-पेपर', slug: 'epaper', action: () => navigate('#/epaper') },
-    { label: 'थोडक्यात', slug: 'short-news', action: () => navigate('#/short-news') },
-    { label: 'पोस्टर बातम्या', slug: 'poster-news', action: () => navigate('#/poster-news') },
+    { label: 'E-Paper', slug: 'epaper', action: () => navigate('#/epaper') },
+    { label: 'Inshort', slug: 'short-news', action: () => navigate('#/short-news') },
+    { label: 'Poster News', slug: 'poster-news', action: () => navigate('#/poster-news') },
   ];
 
   return (
@@ -206,7 +206,7 @@ export function Header({ currentSlug }: HeaderProps) {
                 className="md:hidden flex items-center gap-1 px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs font-black hover:bg-brand-red-dark transition-all duration-200 active:scale-95 shadow-md shadow-brand-red/20 mr-1"
               >
                 <FileText className="w-3.5 h-3.5" />
-                ई-पेपर
+                E-Paper
               </button>
 
               {/* Hamburger — mobile only */}

@@ -2,8 +2,6 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { ChevronUp, ChevronDown, Clock, Eye, Share2, ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { navigate } from '../lib/router';
-import { ReadAloud } from '../components/ReadAloud';
-import type { ArticleWithCategory } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
@@ -27,8 +25,8 @@ interface FeedItem {
 
 export function ShortNewsPage() {
   useDocumentMetadata(
-    'थोडक्यात बातम्या',
-    'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी थोडक्यात वाचा.',
+    'Inshort',
+    'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी Inshort वाचा.',
     '#/short-news'
   );
 
@@ -38,34 +36,53 @@ export function ShortNewsPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [viewedIds, setViewedIds] = useState<Set<string>>(new Set());
 
+  const scrollToIndex = useCallback((index: number) => {
+    const container = containerRef.current;
+    if (!container) return;
+    const clamped = Math.max(0, Math.min(index, feed.length - 1));
+    const target = container.children[clamped] as HTMLElement;
+    if (target) container.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+  }, [feed.length]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     const load = async () => {
-      const [artRes, snRes] = await Promise.all([
-        supabase.from('articles').select('*, categories(*)').order('published_at', { ascending: false }).limit(50),
-        supabase.from('short_news').select('*').eq('is_active', true).order('display_order'),
-      ]);
+      const { data: snData } = await supabase
+        .from('short_news')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
 
-      const articleFeed: FeedItem[] = (artRes.data as ArticleWithCategory[] || []).map(a => ({
-        id: `art-${a.id}`, type: 'article' as const,
-        headline: a.title, summary: a.excerpt, image_url: a.image_url,
-        source: a.categories?.name || null, views: a.views || 0,
-        date: a.published_at, articleId: a.id,
+      const shortFeed: FeedItem[] = (snData || []).map((s: any) => ({
+        id: `sn-${s.id}`, type: 'short' as const,
+        headline: s.headline, summary: s.summary,
+        image_url: s.image_url, source: s.source || 'Inshort',
+        views: s.views || 0, date: s.created_at,
       }));
 
-      const shortFeed: FeedItem[] = (snRes.data || []).map((s: Record<string, unknown>) => ({
-        id: `sn-${s.id as string}`, type: 'short' as const,
-        headline: s.headline as string, summary: s.summary as string,
-        image_url: s.image_url as string | null, source: s.source as string | null,
-        views: s.views as number || 0, date: s.created_at as string,
-      }));
+      const newFeed = shortFeed;
+      
+      const query = window.location.hash.split('?')[1] || '';
+      const params = new URLSearchParams(query);
+      const targetId = params.get('id');
+      let targetIndex = 0;
+      if (targetId) {
+        const foundIndex = newFeed.findIndex(item => item.id === targetId);
+        if (foundIndex !== -1) {
+          targetIndex = foundIndex;
+        }
+      }
 
-      // Interleave: short news first, then articles
-      setFeed([...shortFeed, ...articleFeed]);
+      setFeed(newFeed);
+      setCurrentIndex(targetIndex);
       setLoading(false);
+
+      if (targetIndex > 0) {
+        setTimeout(() => scrollToIndex(targetIndex), 200);
+      }
     };
     load();
-  }, []);
+  }, [scrollToIndex]);
 
   // Increment view on card view
   useEffect(() => {
@@ -80,14 +97,6 @@ export function ShortNewsPage() {
       supabase.from('short_news').update({ views: item.views + 1 }).eq('id', snId).then();
     }
   }, [currentIndex, feed, viewedIds]);
-
-  const scrollToIndex = useCallback((index: number) => {
-    const container = containerRef.current;
-    if (!container) return;
-    const clamped = Math.max(0, Math.min(index, feed.length - 1));
-    const target = container.children[clamped] as HTMLElement;
-    if (target) container.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
-  }, [feed.length]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -139,11 +148,11 @@ export function ShortNewsPage() {
       {/* Top bar */}
       <div className="flex items-center justify-between px-4 py-3 bg-black border-b border-gray-900 z-30">
         <button onClick={() => navigate('#/')} className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
-          <ArrowLeft className="w-5 h-5" /><span className="text-sm font-semibold">परत</span>
+          <ArrowLeft className="w-5 h-5" /><span className="text-sm font-semibold">Back</span>
         </button>
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse"></span>
-          <h1 className="text-white font-black text-base">थोडक्यात बातम्या</h1>
+          <h1 className="text-white font-black text-base">Inshort</h1>
         </div>
         <div className="text-gray-500 text-sm font-medium tabular-nums">{currentIndex + 1} / {feed.length}</div>
       </div>
@@ -162,9 +171,9 @@ export function ShortNewsPage() {
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/95" />
             </div>
 
-            <div className="relative z-10 max-w-lg w-full mx-4 px-6 py-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
+            <div className="relative z-10 max-w-lg w-full mx-4 px-6 py-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl max-h-[80vh] overflow-y-auto custom-scrollbar flex flex-col">
               {item.source && (
-                <span className={`inline-block px-3 py-1 text-white text-xs font-bold rounded-full mb-4 ${item.type === 'short' ? 'bg-black/60' : 'bg-brand-red'}`}>
+                <span className={`inline-block px-3 py-1 text-white text-xs font-bold rounded-full mb-4 self-start ${item.type === 'short' ? 'bg-black/60' : 'bg-brand-red'}`}>
                   {item.source}
                 </span>
               )}
@@ -172,16 +181,15 @@ export function ShortNewsPage() {
               <h2 className="text-white text-2xl font-black leading-tight mb-4">{item.headline}</h2>
 
               {item.summary && (
-                <p className="text-gray-300 text-base leading-relaxed mb-5 line-clamp-4">{item.summary}</p>
+                <p className="text-gray-300 text-base leading-relaxed mb-5">{item.summary}</p>
               )}
 
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-4 text-gray-400 text-xs">
                   <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{formatDate(item.date)}</span>
-                  <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{item.views} वाचन</span>
+                  <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{item.views} Views</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ReadAloud text={[item.headline, item.summary].filter(Boolean).join('. ')} />
                   <button onClick={() => shareItem(item)} className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors" title="शेअर करा">
                     <Share2 className="w-4 h-4" />
                   </button>

@@ -31,7 +31,7 @@ export function BreakingNewsManager() {
     if (!error && data) {
       setItems(prev => [...prev, data]);
       setNewText('');
-      setMessage('ताजे बातमी जोडले!');
+      setMessage('Breaking News जोडले!');
       setTimeout(() => setMessage(''), 2000);
     }
     setAdding(false);
@@ -43,7 +43,7 @@ export function BreakingNewsManager() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('हे ताजे बातमी हटवायचे आहे का?')) return;
+    if (!confirm('हे Breaking News हटवायचे आहे का?')) return;
     await supabase.from('breaking_news').delete().eq('id', id);
     setItems(prev => prev.filter(i => i.id !== id));
   };
@@ -58,7 +58,7 @@ export function BreakingNewsManager() {
       supabase.from('breaking_news').update({ text: item.text, is_active: item.is_active }).eq('id', item.id)
     ));
     setSaving(false);
-    setMessage('सर्व बदल जतन झाले!');
+    setMessage('सर्व बदल Save झाले!');
     setTimeout(() => setMessage(''), 2000);
   };
 
@@ -66,23 +66,23 @@ export function BreakingNewsManager() {
     <div className="max-w-3xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">ताजे बातमी</h2>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">Breaking News</h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm">वेबसाइटच्या शीर्षावर धावत्या पट्टीत दिसणाऱ्या बातम्या</p>
         </div>
         <button onClick={handleSaveAll} disabled={saving}
           className="flex items-center gap-2 px-4 py-2 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
           {saving ? <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Save className="w-3.5 h-3.5" />}
-          सर्व जतन करा
+          Save All
         </button>
       </div>
 
       {message && <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl px-4 py-3 text-sm">{message}</div>}
 
       <div className={`${cardClass} p-5`}>
-        <h3 className="font-bold text-gray-900 dark:text-white mb-3">नवीन ताजे बातमी जोडा</h3>
+        <h3 className="font-bold text-gray-900 dark:text-white mb-3">नवीन Breaking News जोडा</h3>
         <div className="flex gap-3">
           <input type="text" value={newText} onChange={e => setNewText(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && handleAdd()} placeholder="ताजे बातमी मराठीत टाका..." className={inputClass} />
+            onKeyDown={e => e.key === 'Enter' && handleAdd()} placeholder="Breaking News मराठीत टाका..." className={inputClass} />
           <button onClick={handleAdd} disabled={adding || !newText.trim()}
             className="flex items-center gap-2 px-4 py-2 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors disabled:opacity-60">
             <Plus className="w-4 h-4" />जोडा
@@ -94,7 +94,7 @@ export function BreakingNewsManager() {
         {loading ? (
           <div className="p-8 text-center text-gray-400 dark:text-gray-500">लोड होत आहे...</div>
         ) : items.length === 0 ? (
-          <div className="p-8 text-center text-gray-400 dark:text-gray-500">कोणतेही ताजे बातमी नाहीत</div>
+          <div className="p-8 text-center text-gray-400 dark:text-gray-500">कोणतेही Breaking News नाहीत</div>
         ) : (
           items.map(item => (
             <div key={item.id} className="flex items-center gap-3 p-4">

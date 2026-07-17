@@ -18,41 +18,66 @@ export function Home() {
   const [latest, setLatest] = useState<ArticleWithCategory[]>([]);
   const [trending, setTrending] = useState<ArticleWithCategory[]>([]);
   const [crime, setCrime] = useState<ArticleWithCategory[]>([]);
+  const [posters, setPosters] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     const load = async () => {
-      const [featuredRes, latestRes, trendingRes, crimeRes] = await Promise.all([
-        supabase
-          .from('articles')
-          .select('*, categories(*)')
-          .eq('is_featured', true)
-          .order('published_at', { ascending: false })
-          .limit(1)
-          .maybeSingle(),
-        supabase
-          .from('articles')
-          .select('*, categories(*)')
-          .order('published_at', { ascending: false })
-          .limit(12),
-        supabase
-          .from('articles')
-          .select('*, categories(*)')
-          .order('views', { ascending: false })
-          .limit(5),
-        supabase
-          .from('articles')
-          .select('*, categories(*)')
-          .eq('categories.slug', 'gunhegari')
-          .order('published_at', { ascending: false })
-          .limit(4),
+      const { data: cats } = await supabase.from('categories').select('*');
+      const catList = cats || [];
+      const crimeCat = catList.find(c => c.slug === 'gunhegari');
+
+      const featuredPromise = supabase
+        .from('articles')
+        .select('*, categories(*)')
+        .eq('is_featured', true)
+        .order('published_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const latestPromise = supabase
+        .from('articles')
+        .select('*, categories(*)')
+        .order('published_at', { ascending: false })
+        .limit(12);
+
+      const trendingPromise = supabase
+        .from('articles')
+        .select('*, categories(*)')
+        .order('views', { ascending: false })
+        .limit(5);
+
+      const crimePromise = crimeCat
+        ? supabase
+            .from('articles')
+            .select('*, categories(*)')
+            .or(`category_id.eq.${crimeCat.id},category_ids.cs.{"${crimeCat.id}"}`)
+            .order('published_at', { ascending: false })
+            .limit(4)
+        : Promise.resolve({ data: [] });
+
+      const postersPromise = supabase
+        .from('poster_news')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(6);
+
+      const [featuredRes, latestRes, trendingRes, crimeRes, postersRes] = await Promise.all([
+        featuredPromise,
+        latestPromise,
+        trendingPromise,
+        crimePromise,
+        postersPromise,
       ]);
 
       if (featuredRes.data) setFeatured(featuredRes.data as ArticleWithCategory);
       if (latestRes.data) setLatest(latestRes.data as ArticleWithCategory[]);
       if (trendingRes.data) setTrending(trendingRes.data as ArticleWithCategory[]);
       if (crimeRes.data) setCrime(crimeRes.data as ArticleWithCategory[]);
+      
+      if (postersRes.data) setPosters(postersRes.data);
       setLoading(false);
     };
     load();
@@ -85,36 +110,85 @@ export function Home() {
                 <NewsCard article={(featured || latest[0])!} variant="featured" />
               </div>
 
-              {/* Side panel */}
-              <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
-                {mainArticles.slice(0, 4).map((article) => (
-                  <div
-                    key={article.id}
-                    className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 cursor-pointer group hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors"
-                    onClick={() => navigate(`#/article/${article.id}`)}
-                  >
-                    <img
-                      loading="lazy"
-                      src={article.image_url || 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=200'}
-                      alt={article.title}
-                      className="w-20 h-16 sm:w-24 sm:h-20 object-cover rounded flex-shrink-0"
-                    />
-                    <div className="min-w-0">
-                      {article.categories && (
-                        <span className="text-brand-red text-xs font-bold uppercase">{article.categories.name}</span>
-                      )}
-                      <h3 className="text-gray-900 dark:text-white text-sm font-bold line-clamp-2 mt-1 group-hover:text-brand-red transition-colors leading-snug">
-                        {article.title}
-                      </h3>
-                    </div>
-                  </div>
-                ))}
+              {/* Side panel (Inshort Promo Poster) */}
+              <div className="flex flex-col h-full bg-transparent px-4 py-3 lg:px-6 lg:py-4">
+                {/* Panel Header */}
+                <div className="flex items-center justify-between flex-shrink-0 mb-4">
+                  <h3 className="font-black text-gray-900 dark:text-white flex items-center gap-2 text-base">
+                    <span className="w-1.5 h-5 bg-brand-red rounded-full"></span>
+                    Inshort
+                  </h3>
+                  <button onClick={() => navigate('#/short-news')} className="text-xs text-brand-red font-bold hover:underline">
+                    View All →
+                  </button>
+                </div>
+
+                {/* Promo Poster Card */}
+                <div 
+                  className="flex-1 relative overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 shadow-lg cursor-pointer group select-none min-h-[300px] lg:min-h-[380px]"
+                  onClick={() => navigate('#/short-news')}
+                >
+                  <img
+                    src="/images/inshort_promo.jpg"
+                    alt="Inshort Promo"
+                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                  {/* Invisible perfectly overlaid clickable button overlaying 'INSHORT पहा' */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate('#/short-news');
+                    }}
+                    className="absolute bottom-[5.5%] right-[8%] w-[26%] h-[9%] rounded-xl cursor-pointer hover:bg-white/10 active:scale-95 transition-all outline-none"
+                    aria-label="Inshort पहा"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
       )}
 
+      {/* Poster News Section */}
+      {posters.length > 0 && (
+        <section className="bg-white/40 dark:bg-white/5 border-b border-gray-200 dark:border-white/5 py-6">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-black text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-1.5 h-5 bg-brand-red rounded-full"></span>
+                Poster News
+              </h2>
+              <button onClick={() => navigate('#/poster-news')} className="text-xs text-brand-red font-bold hover:underline">
+                View All →
+              </button>
+            </div>
+
+            <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory">
+              {posters.slice(0, 6).map((poster) => (
+                <div
+                  key={poster.id}
+                  onClick={() => navigate(`#/poster-news?id=${poster.id}`)}
+                  className="flex-shrink-0 w-44 sm:w-52 cursor-pointer snap-start group"
+                >
+                  <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 bg-black shadow-md hover:shadow-lg transition-all duration-300">
+                    <img
+                      src={poster.image_url}
+                      alt={poster.headline}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-3">
+                      <h3 className="text-white text-xs sm:text-sm font-bold line-clamp-2 leading-tight group-hover:text-brand-red transition-colors">
+                        {poster.headline}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main column */}
@@ -206,7 +280,7 @@ export function Home() {
             <div className="rounded-2xl p-5 bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10">
               <h3 className="font-black text-gray-900 dark:text-white flex items-center gap-2 mb-4 text-base">
                 <TrendingUp className="w-5 h-5 text-brand-red" />
-                ट्रेंडिंग
+                Trending
               </h3>
               <div className="space-y-1">
                 {trending.map((article, i) => (
@@ -222,12 +296,12 @@ export function Home() {
                       <h4 className="text-gray-900 dark:text-white font-semibold text-sm line-clamp-2 group-hover:text-brand-red transition-colors leading-snug">
                         {article.title}
                       </h4>
-                      <span className="text-xs text-gray-400">{article.views} वाचन</span>
+                      <span className="text-xs text-gray-400">{article.views} Views</span>
                     </div>
                   </div>
                 ))}
                 {trending.length === 0 && (
-                  <p className="text-gray-400 text-sm py-2">अजून कोणत्याही ट्रेंडिंग बातम्या नाहीत</p>
+                  <p className="text-gray-400 text-sm py-2">अजून कोणत्याही Trending बातम्या नाहीत</p>
                 )}
               </div>
             </div>
@@ -243,11 +317,11 @@ export function Home() {
                   <FileText className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-black text-base">साप्ताहिक ई-पेपर</h4>
+                  <h4 className="font-black text-base">साप्ताहिक E-Paper</h4>
                   <p className="text-white/70 text-xs">PDF डाउनलोड करा</p>
                 </div>
               </div>
-              <p className="text-white/80 text-sm mb-3">निर्भीड विचारचे साप्ताहिक ई-पेपर आता डिजिटल स्वरूपात उपलब्ध</p>
+              <p className="text-white/80 text-sm mb-3">निर्भीड विचारचे साप्ताहिक E-Paper आता डिजिटल स्वरूपात उपलब्ध</p>
               <span className="text-white text-sm font-bold group-hover:underline">पहा →</span>
             </div>
 

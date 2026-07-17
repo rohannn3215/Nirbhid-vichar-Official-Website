@@ -62,7 +62,7 @@ export function CategoryManager() {
         </div>
         <button onClick={handleSaveAll}
           className="flex items-center gap-2 px-4 py-2 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
-          <Save className="w-3.5 h-3.5" /> सर्व जतन करा
+          <Save className="w-3.5 h-3.5" /> Save All
         </button>
       </div>
 

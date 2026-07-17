@@ -22,6 +22,7 @@ export interface Database {
           content: string | null;
           image_url: string | null;
           category_id: string | null;
+          category_ids: string[] | null;
           is_featured: boolean;
           is_breaking: boolean;
           published_at: string;

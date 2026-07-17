@@ -9,12 +9,15 @@ interface ArticleEditorProps { articleId?: string; }
 
 interface FormData {
   title: string; excerpt: string; content: string; image_url: string;
-  category_id: string; is_featured: boolean; is_breaking: boolean;
+  category_id: string;
+  category_ids: string[];
+  is_featured: boolean; is_breaking: boolean;
   author: string; tags: string; published_at: string;
 }
 
 const EMPTY_FORM: FormData = {
   title: '', excerpt: '', content: '', image_url: '', category_id: '',
+  category_ids: [],
   is_featured: false, is_breaking: false, author: 'संपादक',
   tags: '', published_at: new Date().toISOString().slice(0, 16),
 };
@@ -61,7 +64,9 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       if (data) {
         setForm({
           title: data.title || '', excerpt: data.excerpt || '', content: data.content || '',
-          image_url: data.image_url || '', category_id: data.category_id || '',
+          image_url: data.image_url || '',
+          category_id: data.category_id || '',
+          category_ids: data.category_ids || (data.category_id ? [data.category_id] : []),
           is_featured: data.is_featured, is_breaking: data.is_breaking,
           author: data.author || 'संपादक', tags: (data.tags || []).join(', '),
           published_at: data.published_at ? new Date(data.published_at).toISOString().slice(0, 16) : EMPTY_FORM.published_at,
@@ -91,7 +96,9 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     setSaving(true); setError(''); setSuccess('');
     const payload = {
       title: form.title.trim(), excerpt: form.excerpt.trim() || null, content: form.content || null,
-      image_url: form.image_url.trim() || null, category_id: form.category_id || null,
+      image_url: form.image_url.trim() || null,
+      category_id: form.category_ids[0] || null,
+      category_ids: form.category_ids,
       is_featured: form.is_featured, is_breaking: form.is_breaking, author: form.author.trim() || 'संपादक',
       tags: form.tags.split(',').map(t => t.trim()).filter(Boolean),
       published_at: new Date(form.published_at).toISOString(), updated_at: new Date().toISOString(),
@@ -124,7 +131,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
             className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
             <ArrowLeft className="w-5 h-5 text-gray-700 dark:text-gray-300" />
           </button>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">{articleId ? 'बातमी संपादित करा' : 'नवीन बातमी'}</h2>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">{articleId ? 'Edit News' : 'Upload News'}</h2>
         </div>
         <div className="flex items-center gap-3">
           {articleId && (
@@ -137,7 +144,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           <button onClick={handleSave} disabled={saving || deleting}
             className="flex items-center gap-2 px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
             {saving ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Save className="w-4 h-4" />}
-            जतन करा
+            Post
           </button>
         </div>
       </div>
@@ -148,24 +155,24 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2 space-y-5">
           <div className={cardClass}>
-            <label className={labelClass}>बातमीचे शीर्षक *</label>
+            <label className={labelClass}>News Title *</label>
             <input type="text" value={form.title} onChange={e => setForm(prev => ({ ...prev, title: e.target.value }))}
-              placeholder="बातमीचे शीर्षक मराठीत लिहा..." className={inputClass + " text-lg font-bold"} />
+               placeholder="Write news title in Marathi..." className={inputClass + " text-lg font-bold"} />
           </div>
           <div className={cardClass}>
-            <label className={labelClass + " mb-3"}>बातमीचा मजकूर</label>
-            <RichTextEditor value={form.content} onChange={content => setForm(prev => ({ ...prev, content }))} placeholder="संपूर्ण बातमी येथे लिहा..." />
+            <label className={labelClass + " mb-3"}>News Content</label>
+            <RichTextEditor value={form.content} onChange={content => setForm(prev => ({ ...prev, content }))} placeholder="Write full news content here..." />
           </div>
         </div>
 
         <div className="space-y-5">
           <div className={cardClass}>
-            <h3 className="font-bold text-gray-900 dark:text-white mb-4">प्रकाशन सेटिंग्ज</h3>
+            <h3 className="font-bold text-gray-900 dark:text-white mb-4">Publish Settings</h3>
             <div className="space-y-3 mb-4">
               <label className="flex items-center justify-between cursor-pointer p-3 bg-gray-50 dark:bg-white/5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
                 <div className="flex items-center gap-2">
                   <Star className="w-4 h-4 text-yellow-500" />
-                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">मुख्य बातमी (Featured)</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Featured News</span>
                 </div>
                 <div className={`relative w-10 h-6 rounded-full transition-colors ${form.is_featured ? 'bg-yellow-400' : 'bg-gray-300 dark:bg-gray-700'}`}
                   onClick={() => setForm(prev => ({ ...prev, is_featured: !prev.is_featured }))}>
@@ -175,7 +182,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
               <label className="flex items-center justify-between cursor-pointer p-3 bg-gray-50 dark:bg-white/5 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4 text-brand-red" />
-                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">ब्रेकिंग बातमी</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Breaking News</span>
                 </div>
                 <div className={`relative w-10 h-6 rounded-full transition-colors ${form.is_breaking ? 'bg-brand-red' : 'bg-gray-300 dark:bg-gray-700'}`}
                   onClick={() => setForm(prev => ({ ...prev, is_breaking: !prev.is_breaking }))}>
@@ -184,22 +191,46 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
               </label>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">प्रकाशन तारीख</label>
+              <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Publish Date</label>
               <input type="datetime-local" value={form.published_at} onChange={e => setForm(prev => ({ ...prev, published_at: e.target.value }))}
                 className={inputClass} />
             </div>
           </div>
 
           <div className={cardClass}>
-            <label className={labelClass}>विभाग *</label>
-            <select value={form.category_id} onChange={e => setForm(prev => ({ ...prev, category_id: e.target.value }))} className={inputClass}>
-              <option value="">-- विभाग निवडा --</option>
-              {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
-            </select>
+            <label className={labelClass}>Categories *</label>
+            <div className="space-y-2 mt-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+              {categories.map(cat => {
+                const checked = form.category_ids?.includes(cat.id);
+                return (
+                  <label key={cat.id} className="flex items-center gap-2.5 p-2 rounded-xl bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 cursor-pointer transition-colors select-none">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setForm(prev => ({
+                            ...prev,
+                            category_ids: [...(prev.category_ids || []), cat.id]
+                          }));
+                        } else {
+                          setForm(prev => ({
+                            ...prev,
+                            category_ids: (prev.category_ids || []).filter(id => id !== cat.id)
+                          }));
+                        }
+                      }}
+                      className="rounded border-gray-300 dark:border-white/10 text-brand-red focus:ring-brand-red bg-white dark:bg-gray-950"
+                    />
+                    <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">{cat.name}</span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
 
           <div className={cardClass}>
-            <label className={labelClass + " mb-3"}>मुख्य इमेज</label>
+            <label className={labelClass + " mb-3"}>Featured Image</label>
             {form.image_url && (
               <div className="relative mb-3 rounded-xl overflow-hidden">
                 <img src={form.image_url} alt="Preview" className="w-full h-36 object-cover" />
@@ -214,10 +245,10 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
             <button onClick={() => imageInputRef.current?.click()} disabled={uploading}
               className="w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed border-gray-300 dark:border-white/10 rounded-xl text-gray-500 dark:text-gray-400 hover:border-brand-red hover:text-brand-red transition-colors text-sm font-medium disabled:opacity-60">
               {uploading ? <span className="w-4 h-4 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span> : <Upload className="w-4 h-4" />}
-              {uploading ? 'अपलोड होत आहे...' : 'इमेज अपलोड करा'}
+              {uploading ? 'Uploading...' : 'Upload Image'}
             </button>
             <div className="mt-3">
-              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">किंवा URL टाका</label>
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Or Enter URL</label>
               <div className="flex gap-2">
                 <input type="url" value={form.image_url} onChange={e => setForm(prev => ({ ...prev, image_url: e.target.value }))}
                   placeholder="https://..." className={inputClass + " text-xs"} />
@@ -230,13 +261,13 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
           <div className={cardClass + " space-y-4"}>
             <div>
-              <label className={labelClass}>लेखक</label>
+              <label className={labelClass}>Author</label>
               <input type="text" value={form.author} onChange={e => setForm(prev => ({ ...prev, author: e.target.value }))} className={inputClass} />
             </div>
             <div>
-              <label className={labelClass}>टॅग (स्वल्पविरामाने विभाजित)</label>
+              <label className={labelClass}>Tags (comma separated)</label>
               <input type="text" value={form.tags} onChange={e => setForm(prev => ({ ...prev, tags: e.target.value }))}
-                placeholder="राजकारण, निवडणूक, मुंबई" className={inputClass} />
+                placeholder="politics, election, mumbai" className={inputClass} />
             </div>
           </div>
         </div>

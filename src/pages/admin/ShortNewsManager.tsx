@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Plus, Trash2, Zap, Eye, X, Upload } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 
@@ -25,8 +25,7 @@ export function ShortNewsManager() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const imgInputRef = useState<HTMLInputElement | null>(null)[0];
-  const setImgInputRef = useState<HTMLInputElement | null>(null)[1];
+  const imgInputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState({
     headline: '', summary: '', image_url: '', source: '',
@@ -49,28 +48,29 @@ export function ShortNewsManager() {
       if (uploadErr) throw uploadErr;
       const url = supabase.storage.from('news-images').getPublicUrl(filename).data.publicUrl;
       setForm(prev => ({ ...prev, image_url: url }));
-    } catch { setError('इमेज अपलोड अयशस्वी'); }
-    finally { setUploading(false); }
+    } catch (err: any) {
+      setError('Image upload failed: ' + (err?.message || err));
+    } finally { setUploading(false); }
   };
 
   const handleSubmit = async () => {
-    if (!form.headline.trim() || !form.summary.trim()) { setError('शीर्षक आणि सारांश आवश्यक आहे'); return; }
+    if (!form.headline.trim() || !form.summary.trim()) { setError('Headline and summary are required'); return; }
     setError('');
     const { data, error: err } = await supabase.from('short_news').insert({
       headline: form.headline.trim(), summary: form.summary.trim(),
       image_url: form.image_url || null, source: form.source.trim() || null,
       is_active: true, display_order: items.length,
     }).select().maybeSingle();
-    if (err) { setError('जतन करताना त्रुटी'); return; }
+    if (err) { setError('Error while saving'); return; }
     if (data) setItems(prev => [data as ShortNewsItem, ...prev]);
     setForm({ headline: '', summary: '', image_url: '', source: '' });
     setShowForm(false);
-    setMessage('छोटी बातमी जोडली!');
+    setMessage('Inshort added successfully!');
     setTimeout(() => setMessage(''), 3000);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('ही छोटी बातमी हटवायची आहे का?')) return;
+    if (!confirm('Are you sure you want to delete this Inshort?')) return;
     await supabase.from('short_news').delete().eq('id', id);
     setItems(prev => prev.filter(i => i.id !== id));
   };
@@ -84,13 +84,13 @@ export function ShortNewsManager() {
     <div className="max-w-4xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">छोट्या बातम्या</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">Inshorts-स्टाइल छोट्या बातम्या व्यवस्थापित करा</p>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">Inshort</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Manage Inshorts-style short news</p>
         </div>
         <button onClick={() => setShowForm(!showForm)}
           className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          {showForm ? 'रद्द करा' : 'नवीन बातमी जोडा'}
+          {showForm ? 'Cancel' : 'Add Inshort'}
         </button>
       </div>
 
@@ -100,39 +100,39 @@ export function ShortNewsManager() {
       {showForm && (
         <div className={`${cardClass} space-y-4`}>
           <div>
-            <label className={labelClass}>शीर्षक *</label>
+            <label className={labelClass}>Headline *</label>
             <input type="text" value={form.headline} onChange={e => setForm(prev => ({ ...prev, headline: e.target.value }))}
-              placeholder="छोटी बातमीचे शीर्षक..." className={inputClass + " font-bold"} />
+              placeholder="Inshort headline..." className={inputClass + " font-bold"} />
           </div>
           <div>
-            <label className={labelClass}>सारांश *</label>
+            <label className={labelClass}>Summary *</label>
             <textarea value={form.summary} onChange={e => setForm(prev => ({ ...prev, summary: e.target.value }))}
-              placeholder="बातमीचा थोडक्यात सारांश (60-80 शब्द)..." rows={3} className={inputClass + " resize-none"} />
+              placeholder="Inshort summary (60-80 words)..." rows={3} className={inputClass + " resize-none"} />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className={labelClass}>स्रोत</label>
+              <label className={labelClass}>Source</label>
               <input type="text" value={form.source} onChange={e => setForm(prev => ({ ...prev, source: e.target.value }))}
-                placeholder="उदा. पटी तरफा" className={inputClass} />
+                placeholder="e.g. Agency, Self" className={inputClass} />
             </div>
             <div>
-              <label className={labelClass}>इमेज URL</label>
+              <label className={labelClass}>Image URL</label>
               <input type="url" value={form.image_url} onChange={e => setForm(prev => ({ ...prev, image_url: e.target.value }))}
                 placeholder="https://..." className={inputClass} />
             </div>
           </div>
           <div>
-            <input ref={el => setImgInputRef(el)} type="file" accept="image/*" className="hidden"
+            <input ref={imgInputRef} type="file" accept="image/*" className="hidden"
               onChange={e => e.target.files?.[0] && handleImageUpload(e.target.files[0])} />
-            <button onClick={() => imgInputRef?.click()} disabled={uploading}
+            <button type="button" onClick={() => imgInputRef.current?.click()} disabled={uploading}
               className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors disabled:opacity-60">
               {uploading ? <span className="w-4 h-4 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span> : <Upload className="w-4 h-4" />}
-              इमेज अपलोड करा
+              Upload Image
             </button>
           </div>
           <button onClick={handleSubmit}
             className="px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold text-sm hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
-            जोडा
+            Add
           </button>
         </div>
       )}
@@ -142,7 +142,7 @@ export function ShortNewsManager() {
       ) : items.length === 0 ? (
         <div className="text-center py-16 rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10">
           <Zap className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <p className="text-gray-400 dark:text-gray-500 text-lg">अजून कोणत्याही छोट्या बातम्या नाहीत</p>
+          <p className="text-gray-400 dark:text-gray-500 text-lg">No Inshort news available</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -157,7 +157,7 @@ export function ShortNewsManager() {
                   <span className="flex items-center gap-1 text-gray-400"><Eye className="w-3 h-3" />{item.views}</span>
                   <button onClick={() => toggleActive(item.id, item.is_active)}
                     className={`px-2 py-0.5 rounded text-xs font-semibold ${item.is_active ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-gray-400'}`}>
-                    {item.is_active ? 'सक्रिय' : 'निष्क्रिय'}
+                    {item.is_active ? 'Active' : 'Inactive'}
                   </button>
                 </div>
               </div>

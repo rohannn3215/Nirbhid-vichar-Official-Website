@@ -2,7 +2,6 @@ import { useEffect, useState, useMemo } from 'react';
 import { Clock, Eye, Share2, Bookmark, ChevronLeft, Copy } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { NewsCard } from '../components/NewsCard';
-import { ReadAloud } from '../components/ReadAloud';
 import { AdSlot } from '../components/AdSlot';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
@@ -43,7 +42,8 @@ export function ArticlePage({ id }: { id: string }) {
         await supabase.from('articles').update({ views: (data.views || 0) + 1 }).eq('id', id);
         if (data.category_id) {
           const { data: rel } = await supabase.from('articles').select('*, categories(*)')
-            .eq('category_id', data.category_id).neq('id', id).order('published_at', { ascending: false }).limit(4);
+            .or(`category_id.eq.${data.category_id},category_ids.cs.{"${data.category_id}"}`)
+            .neq('id', id).order('published_at', { ascending: false }).limit(4);
           if (rel) setRelated(rel as ArticleWithCategory[]);
         }
       }
@@ -95,8 +95,6 @@ export function ArticlePage({ id }: { id: string }) {
     );
   }
 
-  const fullText = [article.title, article.excerpt, stripHtml(article.content || '')].filter(Boolean).join('. ');
-
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -108,7 +106,6 @@ export function ArticlePage({ id }: { id: string }) {
               <ChevronLeft className="w-4 h-4" />मागे जा
             </button>
             <div className="flex items-center gap-2">
-              <ReadAloud text={fullText} />
               <button onClick={copyLink}
                 className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-300 dark:border-gray-700 rounded-full text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                 <Copy className="w-3 h-3" />{copied ? 'कॉपी झाले!' : 'लिंक कॉपी करा'}
@@ -135,7 +132,7 @@ export function ArticlePage({ id }: { id: string }) {
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-5">
             <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" />{formatLongDate(article.published_at)}</span>
-            <span className="flex items-center gap-1.5"><Eye className="w-4 h-4" />{article.views} वाचन</span>
+            <span className="flex items-center gap-1.5"><Eye className="w-4 h-4" />{article.views} Views</span>
             {article.author && <span className="text-gray-600 dark:text-gray-400"><strong>संपादक:</strong> {article.author}</span>}
           </div>
 
