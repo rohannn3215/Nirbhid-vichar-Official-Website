@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Bell, X, Sun, Moon, Phone, ChevronRight, Clock } from 'lucide-react';
+import { Search, Bell, X, Sun, Moon, Phone, ChevronRight, Clock, FileText } from 'lucide-react';
 import { navigate } from '../lib/router';
 import { useTheme } from '../context/ThemeContext';
 import type { Category } from '../types/database';
@@ -198,6 +198,15 @@ export function Header({ currentSlug }: HeaderProps) {
 
               <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                 {theme === 'dark' ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-gray-500" />}
+              </button>
+
+              {/* Mobile E-Paper Shortcut */}
+              <button
+                onClick={() => navigate('#/epaper')}
+                className="md:hidden flex items-center gap-1 px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs font-black hover:bg-brand-red-dark transition-all duration-200 active:scale-95 shadow-md shadow-brand-red/20 mr-1"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                ई-पेपर
               </button>
 
               {/* Hamburger — mobile only */}

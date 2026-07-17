@@ -14,6 +14,7 @@ import { ArticlePage } from '../pages/ArticlePage';
 import { EpaperPage } from '../pages/EpaperPage';
 import { ShortNewsPage } from '../pages/ShortNewsPage';
 import { PosterNewsPage } from '../pages/PosterNewsPage';
+import { AboutUsPage, ContactUsPage, PrivacyPolicyPage, TermsConditionsPage, DisclaimerPage, CookiePolicyPage } from '../pages/StaticPages';
 
 // Auth
 import { AdminLogin } from '../pages/AdminLogin';
@@ -80,6 +81,12 @@ function PublicPages() {
   if (route.page === 'epaper')      return <EpaperPage />;
   if (route.page === 'short-news')  return <ShortNewsPage />;
   if (route.page === 'poster-news') return <PosterNewsPage />;
+  if (route.page === 'about-us')         return <AboutUsPage />;
+  if (route.page === 'contact-us')       return <ContactUsPage />;
+  if (route.page === 'privacy-policy')   return <PrivacyPolicyPage />;
+  if (route.page === 'terms-conditions') return <TermsConditionsPage />;
+  if (route.page === 'disclaimer')       return <DisclaimerPage />;
+  if (route.page === 'cookie-policy')     return <CookiePolicyPage />;
   return <Home />;
 }
 

@@ -6,6 +6,7 @@ import { ReadAloud } from '../components/ReadAloud';
 import { AdSlot } from '../components/AdSlot';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 const DAYS_MR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -25,6 +26,12 @@ export function ArticlePage({ id }: { id: string }) {
   const [related, setRelated] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+
+  useDocumentMetadata(
+    article?.title || 'बातमी',
+    article?.excerpt || (article?.content ? stripHtml(article.content).slice(0, 150) : ''),
+    `#/article/${id}`
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);

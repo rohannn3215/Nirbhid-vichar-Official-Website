@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { navigate } from '../lib/router';
 import { ReadAloud } from '../components/ReadAloud';
 import type { ArticleWithCategory } from '../types/database';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -25,6 +26,12 @@ interface FeedItem {
 }
 
 export function ShortNewsPage() {
+  useDocumentMetadata(
+    'थोडक्यात बातम्या',
+    'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी थोडक्यात वाचा.',
+    '#/short-news'
+  );
+
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);

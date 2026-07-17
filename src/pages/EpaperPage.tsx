@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { NewspaperReader } from '../components/NewspaperReader';
 import { navigate } from '../lib/router';
 import type { NewsPdf } from '../types/database';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 function formatDate(iso: string) {
@@ -12,6 +13,12 @@ function formatDate(iso: string) {
 }
 
 export function EpaperPage() {
+  useDocumentMetadata(
+    'साप्ताहिक ई-पेपर',
+    'निर्भीड विचार चे साप्ताहिक ई-पेपर डिजिटल स्वरूपात वाचा आणि PDF डाउनलोड करा.',
+    '#/epaper'
+  );
+
   const [pdfs, setPdfs] = useState<NewsPdf[]>([]);
   const [loading, setLoading] = useState(true);
   const [readerPdf, setReaderPdf] = useState<NewsPdf | null>(null);
@@ -137,9 +144,15 @@ export function EpaperPage() {
                       <Calendar className="w-3.5 h-3.5" />
                       {formatDate(pdf.published_date)}
                     </span>
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-red text-white text-xs font-bold rounded-lg group-hover:bg-brand-red-dark transition-colors shadow-sm shadow-brand-red/30">
-                      <BookOpen className="w-3.5 h-3.5" />वाचा
-                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setReaderPdf(pdf);
+                      }}
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-red text-white text-xs font-bold rounded-lg hover:bg-brand-red-dark transition-colors shadow-sm shadow-brand-red/30"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />PDF वाचा
+                    </button>
                   </div>
                   {pdf.file_url && (
                     <a

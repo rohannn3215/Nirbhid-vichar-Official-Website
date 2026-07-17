@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ArrowLeft, Share2, ZoomIn, X } from 'lucide-
 import { supabase } from '../lib/supabase';
 import { navigate } from '../lib/router';
 import type { PosterNewsItem } from '../types/database';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 function formatDate(iso: string) {
@@ -11,6 +12,12 @@ function formatDate(iso: string) {
 }
 
 export function PosterNewsPage() {
+  useDocumentMetadata(
+    'पोस्टर बातम्या',
+    'निर्भीड विचार वर महत्त्वाच्या घडामोडींचे दैनिक बातमी पोस्टर्स वाचा आणि पहा.',
+    '#/poster-news'
+  );
+
   const [posters, setPosters] = useState<PosterNewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);

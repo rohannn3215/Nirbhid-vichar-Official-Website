@@ -17,8 +17,8 @@ const SECTIONS = [
 const USEFUL_LINKS = [
   { label: 'साप्ताहिक ई-पेपर', onClick: () => navigate('#/epaper') },
   { label: 'छोट्या बातम्या',   onClick: () => navigate('#/short-news') },
-  { label: 'आमच्याबद्दल',     onClick: () => {} },
-  { label: 'संपर्क',           onClick: () => {} },
+  { label: 'आमच्याबद्दल',     onClick: () => navigate('#/about-us') },
+  { label: 'संपर्क',           onClick: () => navigate('#/contact-us') },
 ];
 
 const SOCIAL = [
@@ -123,8 +123,17 @@ export function Footer() {
       </div>
 
       <div className="border-t border-gray-900 bg-black">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-gray-500">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-gray-500">
           <span>&copy; {new Date().getFullYear()} निर्भीड विचार. सर्व हक्क राखीव.</span>
+          <div className="flex flex-wrap gap-x-2 gap-y-1">
+            <button onClick={() => navigate('#/privacy-policy')} className="hover:text-white transition-colors">प्रायव्हसी पॉलिसी</button>
+            <span>|</span>
+            <button onClick={() => navigate('#/terms-conditions')} className="hover:text-white transition-colors">नियम आणि अटी</button>
+            <span>|</span>
+            <button onClick={() => navigate('#/disclaimer')} className="hover:text-white transition-colors">अस्वीकरण</button>
+            <span>|</span>
+            <button onClick={() => navigate('#/cookie-policy')} className="hover:text-white transition-colors">कुकी पॉलिसी</button>
+          </div>
           <span>Reg. MAH/MAR/2014/55604 &nbsp;|&nbsp; संपादक: महेंद्रसिंह राजपूत</span>
         </div>
       </div>

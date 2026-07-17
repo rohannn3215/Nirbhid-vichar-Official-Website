@@ -5,8 +5,15 @@ import { NewsCard } from '../components/NewsCard';
 import { AdSlot } from '../components/AdSlot';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 export function Home() {
+  useDocumentMetadata(
+    'मराठी बातम्या | Maharashtra News',
+    'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.',
+    '#/'
+  );
+
   const [featured, setFeatured] = useState<ArticleWithCategory | null>(null);
   const [latest, setLatest] = useState<ArticleWithCategory[]>([]);
   const [trending, setTrending] = useState<ArticleWithCategory[]>([]);

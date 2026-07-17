@@ -14,7 +14,13 @@ export type Route =
   | { page: 'admin-short-news' }
   | { page: 'admin-poster-news' }
   | { page: 'admin-pdfs' }
-  | { page: 'admin-categories' };
+  | { page: 'admin-categories' }
+  | { page: 'privacy-policy' }
+  | { page: 'terms-conditions' }
+  | { page: 'disclaimer' }
+  | { page: 'cookie-policy' }
+  | { page: 'about-us' }
+  | { page: 'contact-us' };
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '') || '';
@@ -38,6 +44,12 @@ export function parseHash(hash: string): Route {
   if (parts[0] === 'epaper') return { page: 'epaper' };
   if (parts[0] === 'short-news') return { page: 'short-news' };
   if (parts[0] === 'poster-news') return { page: 'poster-news' };
+  if (parts[0] === 'privacy-policy') return { page: 'privacy-policy' };
+  if (parts[0] === 'terms-conditions') return { page: 'terms-conditions' };
+  if (parts[0] === 'disclaimer') return { page: 'disclaimer' };
+  if (parts[0] === 'cookie-policy') return { page: 'cookie-policy' };
+  if (parts[0] === 'about-us') return { page: 'about-us' };
+  if (parts[0] === 'contact-us') return { page: 'contact-us' };
 
   return { page: 'home' };
 }

@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { NewsCard } from '../components/NewsCard';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory, Category } from '../types/database';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 interface CategoryPageProps {
   slug: string;
@@ -13,6 +14,12 @@ export function CategoryPage({ slug }: CategoryPageProps) {
   const [category, setCategory] = useState<Category | null>(null);
   const [articles, setArticles] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useDocumentMetadata(
+    category?.name || slug,
+    `${category?.name || slug} विभागातील ताज्या व महत्त्वाच्या मराठी बातम्या.`,
+    `#/category/${slug}`
+  );
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const PAGE_SIZE = 12;
