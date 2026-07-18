@@ -14,6 +14,7 @@ import { ArticlePage } from '../pages/ArticlePage';
 import { EpaperPage } from '../pages/EpaperPage';
 import { ShortNewsPage } from '../pages/ShortNewsPage';
 import { PosterNewsPage } from '../pages/PosterNewsPage';
+import { PartnersPage } from '../pages/PartnersPage';
 import { AboutUsPage, ContactUsPage, PrivacyPolicyPage, TermsConditionsPage, DisclaimerPage, CookiePolicyPage } from '../pages/StaticPages';
 
 // Auth
@@ -81,6 +82,7 @@ function PublicPages() {
   if (route.page === 'epaper')      return <EpaperPage />;
   if (route.page === 'short-news')  return <ShortNewsPage />;
   if (route.page === 'poster-news') return <PosterNewsPage />;
+  if (route.page === 'partners')    return <PartnersPage />;
   if (route.page === 'about-us')         return <AboutUsPage />;
   if (route.page === 'contact-us')       return <ContactUsPage />;
   if (route.page === 'privacy-policy')   return <PrivacyPolicyPage />;
@@ -123,7 +125,7 @@ export function Router() {
     );
   }
 
-  if (route.page === 'short-news' || route.page === 'poster-news') {
+  if (route.page === 'short-news' || route.page === 'poster-news' || route.page === 'partners') {
     return <PublicPages />;
   }
 

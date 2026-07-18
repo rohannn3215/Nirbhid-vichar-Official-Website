@@ -6,6 +6,7 @@ import { AdSlot } from '../components/AdSlot';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { TrustedPartners } from '../components/TrustedPartners';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 const DAYS_MR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -172,6 +173,10 @@ export function ArticlePage({ id }: { id: string }) {
               </div>
             </div>
           )}
+          
+          {/* Trusted Local Partners */}
+          <TrustedPartners />
+
           <AdSlot format="sidebar" desktopOnly />
         </aside>
       </div>

@@ -184,16 +184,6 @@ export function PosterNewsPage() {
 
         {/* Horizontal gallery track */}
         <div className="relative flex-1 flex items-center min-h-0 px-2 sm:px-4">
-
-          {/* Left arrow — larger, more visible */}
-          <button
-            onClick={prev} disabled={currentIndex === 0}
-            className="glass-arrow absolute left-2 sm:left-4 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white disabled:opacity-20 disabled:scale-90 transition-all"
-            aria-label="मागील"
-          >
-            <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
-          </button>
-
           {/* Scrollable track */}
           <div
             ref={trackRef}
@@ -236,31 +226,46 @@ export function PosterNewsPage() {
               );
             })}
           </div>
-
-          {/* Right arrow — larger, more visible */}
-          <button
-            onClick={next} disabled={currentIndex === posters.length - 1}
-            className="glass-arrow absolute right-2 sm:right-4 z-20 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white disabled:opacity-20 disabled:scale-90 transition-all"
-            aria-label="पुढील"
-          >
-            <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
-          </button>
         </div>
 
-        {/* Dot indicators */}
-        <div className="flex items-center justify-center gap-1.5 pb-5 flex-shrink-0">
-          {posters.map((_, i) => (
+        {/* Navigation pill and Dot indicators */}
+        <div className="flex flex-col items-center gap-4 pb-6 flex-shrink-0">
+          {/* Combined Navigation Buttons Pill */}
+          <div className="flex items-center gap-1 bg-white/10 backdrop-blur-xl border border-white/15 px-3 py-1.5 rounded-full shadow-xl">
             <button
-              key={i}
-              onClick={() => scrollToIndex(i)}
-              className="transition-all duration-300 rounded-full"
-              style={{
-                width: i === currentIndex ? 24 : 7,
-                height: 7,
-                background: i === currentIndex ? '#e8192c' : 'rgba(255,255,255,0.25)',
-              }}
-            />
-          ))}
+              onClick={prev}
+              disabled={currentIndex === 0}
+              className="p-2 text-white hover:text-brand-red disabled:opacity-20 transition-colors"
+              aria-label="मागील"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <div className="w-[1px] h-4 bg-white/10 mx-1" />
+            <button
+              onClick={next}
+              disabled={currentIndex === posters.length - 1}
+              className="p-2 text-white hover:text-brand-red disabled:opacity-20 transition-colors"
+              aria-label="पुढील"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Dot indicators */}
+          <div className="flex items-center justify-center gap-1.5">
+            {posters.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => scrollToIndex(i)}
+                className="transition-all duration-300 rounded-full"
+                style={{
+                  width: i === currentIndex ? 20 : 6,
+                  height: 6,
+                  background: i === currentIndex ? '#e8192c' : 'rgba(255,255,255,0.25)',
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

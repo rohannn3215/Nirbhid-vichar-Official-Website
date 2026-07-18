@@ -6,6 +6,7 @@ import { AdSlot } from '../components/AdSlot';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { TrustedPartners } from '../components/TrustedPartners';
 
 export function Home() {
   useDocumentMetadata(
@@ -323,6 +324,9 @@ export function Home() {
               <p className="text-white/80 text-sm mb-3">निर्भीड विचारचे साप्ताहिक E-Paper आता डिजिटल स्वरूपात उपलब्ध</p>
               <span className="text-white text-sm font-bold group-hover:underline">पहा →</span>
             </div>
+
+            {/* Trusted Local Partners */}
+            <TrustedPartners />
 
             {/* Sidebar advertisement (desktop-only) */}
             <AdSlot format="sidebar" desktopOnly />

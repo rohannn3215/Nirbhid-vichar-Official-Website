@@ -20,6 +20,7 @@ export type Route =
   | { page: 'disclaimer' }
   | { page: 'cookie-policy' }
   | { page: 'about-us' }
+  | { page: 'partners' }
   | { page: 'contact-us' };
 
 export function parseHash(hash: string): Route {
@@ -45,6 +46,7 @@ export function parseHash(hash: string): Route {
   if (parts[0] === 'epaper') return { page: 'epaper' };
   if (parts[0] === 'short-news') return { page: 'short-news' };
   if (parts[0] === 'poster-news') return { page: 'poster-news' };
+  if (parts[0] === 'partners') return { page: 'partners' };
   if (parts[0] === 'privacy-policy') return { page: 'privacy-policy' };
   if (parts[0] === 'terms-conditions') return { page: 'terms-conditions' };
   if (parts[0] === 'disclaimer') return { page: 'disclaimer' };
