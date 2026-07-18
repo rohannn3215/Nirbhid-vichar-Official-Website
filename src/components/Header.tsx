@@ -222,7 +222,7 @@ export function Header({ currentSlug }: HeaderProps) {
           onClick={() => navigate('#/')}
         >
           <img
-            src="/images/bg2.png"
+            src="/images/website banner.png"
             alt="निर्भीड विचार न्यूज"
             className="w-full object-cover object-center"
             style={{ maxHeight: 240 }}
