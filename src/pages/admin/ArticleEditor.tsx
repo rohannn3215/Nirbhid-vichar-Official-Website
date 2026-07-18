@@ -38,15 +38,15 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
   const handleDelete = async () => {
     if (!articleId) return;
-    if (!confirm('ही बातमी कायमची हटवायची आहे का?')) return;
+    if (!confirm('Are you sure you want to permanently delete this news article?')) return;
     setDeleting(true); setError(''); setSuccess('');
     try {
       const { error: err } = await supabase.from('articles').delete().eq('id', articleId);
       if (err) throw err;
-      setSuccess('बातमी यशस्वीरित्या हटवली गेली!');
+      setSuccess('News article deleted successfully!');
       setTimeout(() => navigate('#/admin/articles'), 1000);
     } catch (err: unknown) {
-      setError('हटवताना त्रुटी: ' + (err instanceof Error ? err.message : 'अज्ञात त्रुटी'));
+      setError('Error while deleting: ' + ((err as any)?.message || 'Unknown error'));
       setDeleting(false);
     }
   };
@@ -62,13 +62,25 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     if (!articleId) { setLoading(false); return; }
     supabase.from('articles').select('*').eq('id', articleId).maybeSingle().then(({ data }) => {
       if (data) {
+        const categoryIdsFromTags = (data.tags || [])
+          .filter((t: string) => t.startsWith('cat:'))
+          .map((t: string) => t.replace('cat:', ''));
+
+        const categoryIds = categoryIdsFromTags.length > 0
+          ? categoryIdsFromTags
+          : (data.category_id ? [data.category_id] : []);
+
+        const userTags = (data.tags || [])
+          .filter((t: string) => !t.startsWith('cat:'))
+          .join(', ');
+
         setForm({
           title: data.title || '', excerpt: data.excerpt || '', content: data.content || '',
           image_url: data.image_url || '',
           category_id: data.category_id || '',
-          category_ids: data.category_ids || (data.category_id ? [data.category_id] : []),
+          category_ids: categoryIds,
           is_featured: data.is_featured, is_breaking: data.is_breaking,
-          author: data.author || 'संपादक', tags: (data.tags || []).join(', '),
+          author: data.author || 'संपादक', tags: userTags,
           published_at: data.published_at ? new Date(data.published_at).toISOString().slice(0, 16) : EMPTY_FORM.published_at,
         });
       }
@@ -87,40 +99,42 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       const { data: urlData } = supabase.storage.from('news-images').getPublicUrl(filename);
       setForm(prev => ({ ...prev, image_url: urlData.publicUrl }));
     } catch (err: unknown) {
-      setError('इमेज अपलोड अयशस्वी: ' + (err instanceof Error ? err.message : 'अज्ञात त्रुटी'));
+      setError('Image upload failed: ' + ((err as any)?.message || 'Unknown error'));
     } finally { setUploading(false); }
   };
 
   const handleSave = async () => {
-    if (!form.title.trim()) { setError('शीर्षक आवश्यक आहे'); return; }
+    if (!form.title.trim()) { setError('Title is required'); return; }
     setSaving(true); setError(''); setSuccess('');
+    const userTags = form.tags.split(',').map(t => t.trim()).filter(Boolean);
+    const categoryTags = form.category_ids.map(id => `cat:${id}`);
+    const combinedTags = [...categoryTags, ...userTags];
     const payload = {
       title: form.title.trim(), excerpt: form.excerpt.trim() || null, content: form.content || null,
       image_url: form.image_url.trim() || null,
       category_id: form.category_ids[0] || null,
-      category_ids: form.category_ids,
       is_featured: form.is_featured, is_breaking: form.is_breaking, author: form.author.trim() || 'संपादक',
-      tags: form.tags.split(',').map(t => t.trim()).filter(Boolean),
+      tags: combinedTags,
       published_at: new Date(form.published_at).toISOString(), updated_at: new Date().toISOString(),
     };
     try {
       if (articleId) {
         const { error: err } = await supabase.from('articles').update(payload).eq('id', articleId);
         if (err) throw err;
-        setSuccess('बातमी यशस्वीरित्या अद्यतनित झाली!');
+        setSuccess('News article updated successfully!');
       } else {
         const { data, error: err } = await supabase.from('articles').insert(payload).select().maybeSingle();
         if (err) throw err;
-        setSuccess('बातमी यशस्वीरित्या जोडली!');
+        setSuccess('News article added successfully!');
         if (data) setTimeout(() => navigate(`#/admin/articles/${data.id}/edit`), 1000);
       }
     } catch (err: unknown) {
-      setError('जतन करताना त्रुटी: ' + (err instanceof Error ? err.message : 'अज्ञात त्रुटी'));
+      setError('Error while saving: ' + ((err as any)?.message || (err as any)?.details || 'Unknown error'));
     } finally { setSaving(false); }
   };
 
   if (loading) {
-    return <div className="p-8 text-center text-gray-400 dark:text-gray-500">लोड होत आहे...</div>;
+    return <div className="p-8 text-center text-gray-400 dark:text-gray-500">Loading...</div>;
   }
 
   return (

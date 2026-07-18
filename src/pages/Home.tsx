@@ -52,7 +52,7 @@ export function Home() {
         ? supabase
             .from('articles')
             .select('*, categories(*)')
-            .or(`category_id.eq.${crimeCat.id},category_ids.cs.{"${crimeCat.id}"}`)
+            .or(`category_id.eq.${crimeCat.id},tags.cs.{"cat:${crimeCat.id}"}`)
             .order('published_at', { ascending: false })
             .limit(4)
         : Promise.resolve({ data: [] });

@@ -42,7 +42,7 @@ export function ArticlePage({ id }: { id: string }) {
         await supabase.from('articles').update({ views: (data.views || 0) + 1 }).eq('id', id);
         if (data.category_id) {
           const { data: rel } = await supabase.from('articles').select('*, categories(*)')
-            .or(`category_id.eq.${data.category_id},category_ids.cs.{"${data.category_id}"}`)
+            .or(`category_id.eq.${data.category_id},tags.cs.{"cat:${data.category_id}"}`)
             .neq('id', id).order('published_at', { ascending: false }).limit(4);
           if (rel) setRelated(rel as ArticleWithCategory[]);
         }
@@ -150,10 +150,10 @@ export function ArticlePage({ id }: { id: string }) {
 
           {articleContentWithAd}
 
-          {article.tags && article.tags.length > 0 && (
+          {article.tags && article.tags.filter(t => !t.startsWith('cat:')).length > 0 && (
             <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
               <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">टॅग:</span>
-              {article.tags.map(tag => (
+              {article.tags.filter(t => !t.startsWith('cat:')).map(tag => (
                 <span key={tag} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm rounded-full">#{tag}</span>
               ))}
             </div>

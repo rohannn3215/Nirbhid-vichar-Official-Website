@@ -29,12 +29,12 @@ export function CategoryManager() {
     if (!error && data) {
       setCategories(prev => [...prev, data]);
       setNewName(''); setNewSlug('');
-      showMessage('विभाग जोडला!');
+      showMessage('Category added!');
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('हा विभाग हटवायचा आहे का? या विभागातील बातम्यांवर परिणाम होणार नाही.')) return;
+    if (!confirm('Are you sure you want to delete this category? The articles in this category will not be affected.')) return;
     await supabase.from('categories').delete().eq('id', id);
     setCategories(prev => prev.filter(c => c.id !== id));
   };
@@ -47,7 +47,7 @@ export function CategoryManager() {
     await Promise.all(categories.map((cat, i) =>
       supabase.from('categories').update({ name: cat.name, display_order: i }).eq('id', cat.id)
     ));
-    showMessage('सर्व बदल जतन झाले!');
+    showMessage('All changes saved!');
   };
 
   const showMessage = (msg: string) => { setMessage(msg); setTimeout(() => setMessage(''), 2000); };
@@ -90,7 +90,7 @@ export function CategoryManager() {
 
       <div className={`${cardClass} divide-y divide-gray-100 dark:divide-white/5`}>
         {loading ? (
-          <div className="p-8 text-center text-gray-400 dark:text-gray-500">लोड होत आहे...</div>
+          <div className="p-8 text-center text-gray-400 dark:text-gray-500">Loading...</div>
         ) : (
           categories.map((cat, i) => (
             <div key={cat.id} className="flex items-center gap-3 p-4">

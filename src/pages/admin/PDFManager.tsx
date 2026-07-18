@@ -53,7 +53,7 @@ export function PDFManager() {
       setForm(prev => ({ ...prev, file_url: url }));
       if (!form.title) setForm(prev => ({ ...prev, title: file.name.replace('.pdf', '') }));
     } catch (err: unknown) {
-      setError('PDF अपलोड अयशस्वी: ' + (err instanceof Error ? err.message : 'त्रुटी'));
+      setError('PDF upload failed: ' + ((err as any)?.message || 'Unknown error'));
     } finally { setUploading(false); }
   };
 
@@ -62,7 +62,7 @@ export function PDFManager() {
     try {
       const url = await uploadFile(file, 'news-images');
       setForm(prev => ({ ...prev, cover_image_url: url }));
-    } catch { setError('इमेज अपलोड अयशस्वी'); }
+    } catch { setError('Image upload failed'); }
     finally { setUploading(false); }
   };
 
@@ -75,7 +75,7 @@ export function PDFManager() {
         urls.push(url);
       }
       setForm(prev => ({ ...prev, page_images: [...prev.page_images, ...urls] }));
-    } catch { setError('पृष्ठ इमेजेस अपलोड अयशस्वी'); }
+    } catch { setError('Page images upload failed'); }
     finally { setUploading(false); }
   };
 
@@ -84,8 +84,8 @@ export function PDFManager() {
   };
 
   const handleSubmit = async () => {
-    if (!form.title.trim()) { setError('शीर्षक आवश्यक आहे'); return; }
-    if (!form.file_url && form.page_images.length === 0) { setError('PDF फाइल किंवा पृष्ठ इमेजेस आवश्यक आहे'); return; }
+    if (!form.title.trim()) { setError('Title is required'); return; }
+    if (!form.file_url && form.page_images.length === 0) { setError('PDF file or page images are required'); return; }
     setError('');
     const { data, error: err } = await supabase.from('news_pdfs').insert({
       title: form.title.trim(), description: form.description.trim() || null,
@@ -93,16 +93,16 @@ export function PDFManager() {
       page_images: form.page_images,
       published_date: form.published_date, is_active: form.is_active,
     }).select().maybeSingle();
-    if (err) { setError('जतन करताना त्रुटी'); return; }
+    if (err) { setError('Error while saving: ' + (err.message || 'Unknown error')); return; }
     if (data) setPdfs(prev => [data, ...prev]);
     setForm({ title: '', description: '', file_url: '', cover_image_url: '', page_images: [], published_date: new Date().toISOString().slice(0, 10), is_active: true });
     setShowForm(false);
-    setMessage('E-Paper यशस्वीरित्या जोडला!');
+    setMessage('E-Paper added successfully!');
     setTimeout(() => setMessage(''), 3000);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('हा E-Paper कायमचा हटवायचा आहे का?')) return;
+    if (!confirm('Are you sure you want to permanently delete this E-Paper?')) return;
     await supabase.from('news_pdfs').delete().eq('id', id);
     setPdfs(prev => prev.filter(p => p.id !== id));
   };

@@ -54,7 +54,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
     const { data } = await supabase
       .from('articles')
       .select('*, categories(*)')
-      .or(`category_id.eq.${catRes.data.id},category_ids.cs.{"${catRes.data.id}"}`)
+      .or(`category_id.eq.${catRes.data.id},tags.cs.{"cat:${catRes.data.id}"}`)
       .order('published_at', { ascending: false })
       .range(pageNum * PAGE_SIZE, (pageNum + 1) * PAGE_SIZE - 1);
 

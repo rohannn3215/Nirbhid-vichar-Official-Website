@@ -62,7 +62,7 @@ export function usePdfPages(pdfUrl: string | null | undefined): UsePdfPagesResul
       }
     } catch (err) {
       if (!cancelledRef.current) {
-        setError(err instanceof Error ? err.message : 'PDF लोड करताना त्रुटी');
+        setError(err instanceof Error ? err.message : 'Error loading PDF');
         setState('error');
       }
     }

@@ -31,7 +31,7 @@ export function BreakingNewsManager() {
     if (!error && data) {
       setItems(prev => [...prev, data]);
       setNewText('');
-      setMessage('Breaking News जोडले!');
+      setMessage('Breaking News added!');
       setTimeout(() => setMessage(''), 2000);
     }
     setAdding(false);
@@ -43,7 +43,7 @@ export function BreakingNewsManager() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('हे Breaking News हटवायचे आहे का?')) return;
+    if (!confirm('Are you sure you want to delete this breaking news item?')) return;
     await supabase.from('breaking_news').delete().eq('id', id);
     setItems(prev => prev.filter(i => i.id !== id));
   };
@@ -58,7 +58,7 @@ export function BreakingNewsManager() {
       supabase.from('breaking_news').update({ text: item.text, is_active: item.is_active }).eq('id', item.id)
     ));
     setSaving(false);
-    setMessage('सर्व बदल Save झाले!');
+    setMessage('All changes saved!');
     setTimeout(() => setMessage(''), 2000);
   };
 
@@ -92,9 +92,9 @@ export function BreakingNewsManager() {
 
       <div className={`${cardClass} divide-y divide-gray-100 dark:divide-white/5`}>
         {loading ? (
-          <div className="p-8 text-center text-gray-400 dark:text-gray-500">लोड होत आहे...</div>
+          <div className="p-8 text-center text-gray-400 dark:text-gray-500">Loading...</div>
         ) : items.length === 0 ? (
-          <div className="p-8 text-center text-gray-400 dark:text-gray-500">कोणतेही Breaking News नाहीत</div>
+          <div className="p-8 text-center text-gray-400 dark:text-gray-500">No breaking news available</div>
         ) : (
           items.map(item => (
             <div key={item.id} className="flex items-center gap-3 p-4">
