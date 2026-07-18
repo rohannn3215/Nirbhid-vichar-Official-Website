@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Search, Bell, X, Sun, Moon, Phone, ChevronRight, Clock, FileText } from 'lucide-react';
+import { Search, Bell, X, Sun, Moon, Phone, ChevronRight, Clock } from 'lucide-react';
 import { navigate } from '../lib/router';
 import { useTheme } from '../context/ThemeContext';
 import type { Category } from '../types/database';

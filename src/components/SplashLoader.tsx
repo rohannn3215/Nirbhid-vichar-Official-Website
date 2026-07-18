@@ -22,9 +22,9 @@ export function SplashLoader({ onComplete }: SplashLoaderProps) {
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
 
   useEffect(() => {
-    // Phase: logo fades in (0.9s) → hold (4.1s) → fade out (0.6s)
-    const holdTimer = setTimeout(() => setPhase('out'), 5000);
-    const doneTimer = setTimeout(() => onComplete(), 5650);
+    // Phase: logo fades in (0.45s) → hold (2.05s) → fade out (0.3s)
+    const holdTimer = setTimeout(() => setPhase('out'), 2500);
+    const doneTimer = setTimeout(() => onComplete(), 2800);
     return () => { clearTimeout(holdTimer); clearTimeout(doneTimer); };
   }, [onComplete]);
 
@@ -104,18 +104,18 @@ export function SplashLoader({ onComplete }: SplashLoaderProps) {
         {/* Brand name */}
         <div className="flex flex-col items-center gap-1" style={{ animation: 'splashTextReveal 0.7s 0.6s ease-out both' }}>
           <span
-            className="font-black text-white tracking-widest"
+            className="font-black text-white tracking-normal"
             style={{
               fontSize: 22,
               textShadow: '0 2px 20px rgba(232,25,44,0.4)',
-              fontFamily: 'Noto Sans Devanagari, Tiro Devanagari Marathi, sans-serif',
+              fontFamily: "'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif",
             }}
           >
-            निर्भीड विचार
+            निर्भीड विचार न्यूज
           </span>
           <span
-            className="text-xs font-bold tracking-[3px] text-red-400/80 whitespace-nowrap"
-            style={{ fontFamily: 'Noto Sans Devanagari, Tiro Devanagari Marathi, sans-serif' }}
+            className="text-xs font-bold tracking-normal text-red-400/80 whitespace-nowrap"
+            style={{ fontFamily: "'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif" }}
           >बातमीला सत्याचा आधार, निर्भीड विचार</span>
         </div>
 
