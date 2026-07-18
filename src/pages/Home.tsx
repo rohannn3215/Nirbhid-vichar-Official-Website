@@ -126,7 +126,7 @@ export function Home() {
 
                 {/* Promo Poster Card */}
                 <div 
-                  className="flex-1 relative overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 shadow-lg cursor-pointer group select-none min-h-[300px] lg:min-h-[380px]"
+                  className="relative w-full aspect-[3/2] overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 shadow-lg cursor-pointer group select-none"
                   onClick={() => navigate('#/short-news')}
                 >
                   <img

@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, ArrowLeft, Share2, Globe, Phone, MessageSquare, MapPin, ExternalLink } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowLeft, Share2, Globe, Phone, MessageSquare, MapPin, ExternalLink, ZoomIn, X } from 'lucide-react';
 import { navigate } from '../lib/router';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
@@ -25,81 +25,49 @@ interface PartnerBusiness {
 const MOCK_PARTNERS: PartnerBusiness[] = [
   {
     id: 'partner-1',
-    businessName: 'Apex Multispeciality Hospital',
-    category: 'Healthcare & Wellness',
-    logo: '🏥',
-    poster: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
-    tagline: 'Advanced Care, Close to Home.',
-    description: 'Providing world-class medical treatments with highly qualified doctors and state-of-the-art diagnostic services 24/7.',
-    website: 'https://example.com/apex-hospital',
-    phone: '+919876543210',
-    whatsapp: '919876543210',
-    maps: 'https://maps.google.com/?q=Apex+Hospital',
+    businessName: 'राम कोल्ड ड्रिंक्स अँड एजन्सी',
+    category: 'Drinks & Beverages',
+    logo: '🥤',
+    poster: '/images/Ad1.jpeg',
+    tagline: 'थंडावा, ताजेपणा आणि विश्वासाचे नाव...',
+    description: 'तुमच्या प्रत्येक क्षणाला आमच्यासोबत खास बनवा! कोका-कोला, पेपर बोट, ऑक्सीकूल (Oxycool) मिनरल वॉटर आणि सर्व प्रकारचे कोल्ड ड्रिंक्सचे अधिकृत विक्रेते व सप्लायर्स.',
+    website: '#',
+    phone: '+919689601111',
+    whatsapp: '919689601111',
+    maps: 'https://maps.google.com/?q=Ram+Complex,+Bus+Stand+Road,+Shirpur',
     priority: 1,
     isActive: true,
     createdAt: '2026-01-01T00:00:00Z'
   },
   {
     id: 'partner-2',
-    businessName: 'Chanakya Career Academy',
-    category: 'Education & Coaching',
-    logo: '🎓',
-    poster: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
-    tagline: 'Empowering Minds, Shaping Futures.',
-    description: 'Specialized coaching classes for MPSC, UPSC, banking, and competitive state exams with high success rates and test series.',
-    website: 'https://example.com/chanakya-academy',
-    phone: '+919876543211',
-    whatsapp: '919876543211',
-    maps: 'https://maps.google.com/?q=Chanakya+Academy',
+    businessName: 'नवकार ऑटो',
+    category: 'Automobiles & Showroom',
+    logo: '🏍️',
+    poster: '/images/Ad2.jpeg',
+    tagline: 'Shine का वही भरोसा अब 100cc में.',
+    description: 'दमदार मायलेज, शानदार स्टाईल, मजेदार कम्फर्ट आणि किफायती दाम. होंडा शाईन (Honda Shine) व सर्व होंडा दुचाकींच्या बुकिंगसाठी आजच संपर्क करा.',
+    website: '#',
+    phone: '+919420282258',
+    whatsapp: '919420282258',
+    maps: 'https://maps.google.com/?q=Navkar+Auto,+Holnantha',
     priority: 2,
     isActive: true,
     createdAt: '2026-01-01T00:00:00Z'
   },
   {
     id: 'partner-3',
-    businessName: 'Sayaji Premium Hotel & Banquet',
-    category: 'Hotels & Dining',
-    logo: '🍽️',
-    poster: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
-    tagline: 'Exquisite Taste, Regal Ambiance.',
-    description: 'Fine dining restaurant serving authentic Maharashtrian, North Indian, and Chinese cuisines alongside luxury rooms and banquet halls.',
-    website: 'https://example.com/sayaji-hotel',
-    phone: '+919876543212',
-    whatsapp: '919876543212',
-    maps: 'https://maps.google.com/?q=Sayaji+Hotel',
+    businessName: 'श्रीराम टेंट सप्लायर्स',
+    category: 'Event & Pandal Services',
+    logo: '🎪',
+    poster: '/images/Ad3.jpeg',
+    tagline: 'आमच्याकडे सिलिंग, पर्दे, कनाती, फायबर व फेब्रिकेशन स्टेज गेट... सर्व साहित्य मिळेल.',
+    description: 'दिपक राजपूत यांच्याकडून मंडप व सर्व कार्यक्रमांसाठी लागणारे साहित्य योग्य दरात व हव्या त्या डिझाईनमध्ये तयार करून दिले जाईल.',
+    website: '#',
+    phone: '+918605277994',
+    whatsapp: '918605277994',
+    maps: 'https://maps.google.com/?q=Swaraj+Tractor+Showroom,+Shirpur+Phata,+Amoda',
     priority: 3,
-    isActive: true,
-    createdAt: '2026-01-01T00:00:00Z'
-  },
-  {
-    id: 'partner-4',
-    businessName: 'Vardhaman Jewellers',
-    category: 'Jewellery & Luxury',
-    logo: '💎',
-    poster: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80',
-    tagline: 'Legacy of Trust, Designs of Love.',
-    description: 'Crafting fine gold, silver, and diamond ornaments for weddings and special occasions. Serving local families for generations.',
-    website: 'https://example.com/vardhaman-jewellers',
-    phone: '+919876543213',
-    whatsapp: '919876543213',
-    maps: 'https://maps.google.com/?q=Vardhaman+Jewellers',
-    priority: 4,
-    isActive: true,
-    createdAt: '2026-01-01T00:00:00Z'
-  },
-  {
-    id: 'partner-5',
-    businessName: 'Shree Balaji Developers',
-    category: 'Real Estate & Builders',
-    logo: '🏢',
-    poster: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
-    tagline: 'Building Homes, Creating Lifetimes.',
-    description: 'Developers of premier residential apartments and commercial landmarks. Delivering excellence in construction quality and timely projects.',
-    website: 'https://example.com/balaji-developers',
-    phone: '+919876543214',
-    whatsapp: '919876543214',
-    maps: 'https://maps.google.com/?q=Balaji+Developers',
-    priority: 5,
     isActive: true,
     createdAt: '2026-01-01T00:00:00Z'
   }
@@ -114,8 +82,20 @@ export function PartnersPage() {
 
   const [partners] = useState<PartnerBusiness[]>(MOCK_PARTNERS.filter(p => p.isActive));
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const isProgrammaticScrollRef = useRef(false);
+
+  // Listen for Escape key to close lightbox
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsLightboxOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -239,7 +219,13 @@ export function PartnersPage() {
               return (
                 <div
                   key={partner.id}
-                  onClick={() => scrollToIndex(i)}
+                  onClick={() => {
+                    if (isActive) {
+                      setIsLightboxOpen(true);
+                    } else {
+                      scrollToIndex(i);
+                    }
+                  }}
                   className="snap-center flex-shrink-0 relative flex items-center justify-center transition-all duration-500"
                   style={{
                     width: 'min(300px, 65vw)',
@@ -248,7 +234,7 @@ export function PartnersPage() {
                 >
                   <div className={`w-full h-full relative rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 ${
                     isActive 
-                      ? 'scale-100 opacity-100 border-2 border-brand-red' 
+                      ? 'scale-100 opacity-100 border-2 border-brand-red shadow-lg shadow-brand-red/10' 
                       : 'scale-90 opacity-40 hover:opacity-60 border-2 border-transparent'
                   }`}>
                     <img
@@ -257,6 +243,15 @@ export function PartnersPage() {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                    
+                    {/* Hover Zoom overlay for the active poster */}
+                    {isActive && (
+                      <div className="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 text-white">
+                        <ZoomIn className="w-8 h-8 text-brand-red drop-shadow-md animate-pulse" />
+                        <span className="text-[10px] font-black tracking-wider uppercase bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">View Full Poster</span>
+                      </div>
+                    )}
+                    
                     <div className="absolute bottom-4 left-4 right-4 text-white">
                       <span className="text-[10px] text-brand-red font-black uppercase tracking-wider block">
                         {partner.category}
@@ -315,6 +310,15 @@ export function PartnersPage() {
                 {activePartner.description}
               </p>
             </div>
+
+            {/* View Full Ad Button */}
+            <button
+              onClick={() => setIsLightboxOpen(true)}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-brand-red hover:bg-brand-red/90 text-white font-bold text-sm transition-all shadow-lg shadow-brand-red/20 active:scale-[0.98]"
+            >
+              <ZoomIn className="w-4 h-4" />
+              संपूर्ण जाहिरात पहा / View Full Ad Poster
+            </button>
 
             {/* Contact Details in text */}
             <div className="space-y-4 pt-6 border-t border-white/10 text-sm text-gray-300">
@@ -385,8 +389,55 @@ export function PartnersPage() {
             <span>ID: {activePartner.id}</span>
           </div>
 
+         </div>
+       </div>
+
+      {/* Lightbox Modal */}
+      {isLightboxOpen && (
+        <div 
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 select-none animate-fade-in"
+          onClick={() => setIsLightboxOpen(false)}
+        >
+          {/* Close button in top-right */}
+          <button 
+            onClick={() => setIsLightboxOpen(false)}
+            className="absolute top-4 right-4 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-all hover:scale-105 active:scale-95"
+            aria-label="Close lightbox"
+          >
+            <X className="w-6 h-6" />
+          </button>
+          
+          {/* Header/Title overlay at the top */}
+          <div className="absolute top-4 left-4 z-45 max-w-[calc(100%-100px)]">
+            <span className="text-[10px] text-brand-red font-black uppercase tracking-wider block bg-black/40 px-2 py-0.5 rounded-md backdrop-blur-md w-fit">
+              {activePartner.category}
+            </span>
+            <h2 className="text-white font-black text-base md:text-xl drop-shadow-md line-clamp-1">
+              {activePartner.businessName}
+            </h2>
+          </div>
+
+          {/* Full Ad Poster image container */}
+          <div 
+            className="relative max-w-full max-h-[85vh] flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()} // Prevent closing when clicking the image itself
+          >
+            <img 
+              src={activePartner.poster} 
+              alt={activePartner.businessName} 
+              className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/10"
+            />
+          </div>
+
+          {/* Footer info/tagline */}
+          <div className="absolute bottom-4 left-4 right-4 text-center z-45 pointer-events-none">
+            <p className="text-white/80 text-xs md:text-sm font-semibold drop-shadow-md bg-black/40 px-4 py-2 rounded-xl backdrop-blur-md inline-block max-w-lg">
+              {activePartner.tagline}
+            </p>
+          </div>
         </div>
-      </div>
-    </div>
-  );
-}
+      )}
+
+     </div>
+   );
+ }
