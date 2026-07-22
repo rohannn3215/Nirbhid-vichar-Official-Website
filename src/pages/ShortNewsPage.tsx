@@ -98,22 +98,33 @@ export function ShortNewsPage() {
     }
   }, [currentIndex, feed, viewedIds]);
 
+  // IntersectionObserver to update currentIndex on scroll smoothly
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const idx = Math.round(container.scrollTop / container.clientHeight);
-        if (idx !== currentIndex) setCurrentIndex(idx);
-        ticking = false;
-      });
-    };
-    container.addEventListener('scroll', onScroll, { passive: true });
-    return () => container.removeEventListener('scroll', onScroll);
-  }, [currentIndex]);
+    if (!container || feed.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-index'));
+            if (!isNaN(idx)) {
+              setCurrentIndex(idx);
+            }
+          }
+        });
+      },
+      {
+        root: container,
+        threshold: 0.6,
+      }
+    );
+
+    const children = Array.from(container.children);
+    children.forEach((child) => observer.observe(child));
+
+    return () => observer.disconnect();
+  }, [feed]);
 
   const goUp = () => scrollToIndex(Math.max(0, currentIndex - 1));
   const goDown = () => scrollToIndex(Math.min(feed.length - 1, currentIndex + 1));
@@ -160,7 +171,7 @@ export function ShortNewsPage() {
       {/* Scrollable cards */}
       <div ref={containerRef} className="flex-1 overflow-y-scroll snap-y snap-mandatory no-scrollbar">
         {feed.map((item, i) => (
-          <div key={item.id} className="snap-start h-full flex items-center justify-center relative overflow-hidden" style={{ height: '100%' }}>
+          <div key={item.id} data-index={i} className="snap-start h-full flex items-center justify-center relative overflow-hidden" style={{ height: '100%' }}>
             <div className="absolute inset-0">
               <img
                 src={item.image_url || 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800'}

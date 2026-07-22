@@ -78,26 +78,33 @@ export function PosterNewsPage() {
   const prev = () => scrollToIndex(currentIndex - 1);
   const next = () => scrollToIndex(currentIndex + 1);
 
-  const handleTrackScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const center = track.scrollLeft + track.clientWidth / 2;
-    let closest = 0;
-    let minDist = Infinity;
-    Array.from(track.children).forEach((child, i) => {
-      const el = child as HTMLElement;
-      const dist = Math.abs(el.offsetLeft + el.offsetWidth / 2 - center);
-      if (dist < minDist) { minDist = dist; closest = i; }
-    });
-    if (closest !== currentIndex) setCurrentIndex(closest);
-  }, [currentIndex]);
-
+  // IntersectionObserver to update currentIndex on scroll smoothly
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
-    track.addEventListener('scroll', handleTrackScroll, { passive: true });
-    return () => track.removeEventListener('scroll', handleTrackScroll);
-  }, [handleTrackScroll]);
+    if (!track || posters.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-index'));
+            if (!isNaN(idx)) {
+              setCurrentIndex(idx);
+            }
+          }
+        });
+      },
+      {
+        root: track,
+        threshold: 0.5,
+      }
+    );
+
+    const children = Array.from(track.children);
+    children.forEach((child) => observer.observe(child));
+
+    return () => observer.disconnect();
+  }, [posters]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -194,6 +201,7 @@ export function PosterNewsPage() {
               return (
                 <div
                   key={poster.id}
+                  data-index={i}
                   onClick={() => { scrollToIndex(i); if (isActive) setLightboxIndex(i); }}
                   className={`poster-card snap-center flex-shrink-0 relative rounded-2xl overflow-hidden cursor-pointer group transition-all duration-500 ${isActive ? 'poster-card-active' : ''}`}
                   style={{
