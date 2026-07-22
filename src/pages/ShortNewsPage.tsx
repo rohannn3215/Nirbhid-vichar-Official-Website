@@ -23,6 +23,21 @@ interface FeedItem {
   articleId?: string;
 }
 
+const FALLBACK_IMAGES = [
+  'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1572949645841-094f3a9c4c94?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1575320181282-9afab399332c?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1200&q=80',
+];
+
 export function ShortNewsPage() {
   useDocumentMetadata(
     'Inshort',
@@ -47,20 +62,45 @@ export function ShortNewsPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     const load = async () => {
-      const { data: snData } = await supabase
-        .from('short_news')
-        .select('*')
-        .eq('is_active', true)
-        .order('created_at', { ascending: false });
+      const [{ data: snData }, { data: artData }] = await Promise.all([
+        supabase.from('short_news').select('*').eq('is_active', true).order('created_at', { ascending: false }),
+        supabase.from('articles').select('*').order('published_at', { ascending: false }).limit(20)
+      ]);
 
-      const shortFeed: FeedItem[] = (snData || []).map((s: any) => ({
-        id: `sn-${s.id}`, type: 'short' as const,
-        headline: s.headline, summary: s.summary,
-        image_url: s.image_url, source: s.source || 'Inshort',
-        views: s.views || 0, date: s.created_at,
+      // Articles formatted as Inshorts
+      const articleFeed: FeedItem[] = (artData || []).map((a: any) => ({
+        id: `art-${a.id}`,
+        type: 'article' as const,
+        headline: a.title,
+        summary: a.excerpt || (a.content ? a.content.replace(/<[^>]*>/g, '').slice(0, 180) + '...' : null),
+        image_url: a.image_url,
+        source: 'निर्भीड विचार',
+        views: a.views || 0,
+        date: a.published_at || a.created_at,
+        articleId: a.id,
       }));
 
-      const newFeed = shortFeed;
+      // Short news items
+      const shortFeed: FeedItem[] = (snData || []).map((s: any) => ({
+        id: `sn-${s.id}`,
+        type: 'short' as const,
+        headline: s.headline,
+        summary: s.summary,
+        image_url: s.image_url,
+        source: s.source || 'Inshort',
+        views: s.views || 0,
+        date: s.created_at,
+      }));
+
+      // Interleave / combine short news and articles, prioritizing items with explicit images
+      const combinedFeed: FeedItem[] = [];
+      const maxLength = Math.max(shortFeed.length, articleFeed.length);
+      for (let i = 0; i < maxLength; i++) {
+        if (i < shortFeed.length) combinedFeed.push(shortFeed[i]);
+        if (i < articleFeed.length) combinedFeed.push(articleFeed[i]);
+      }
+
+      const newFeed = combinedFeed.length > 0 ? combinedFeed : shortFeed;
       
       const query = window.location.hash.split('?')[1] || '';
       const params = new URLSearchParams(query);
@@ -174,7 +214,7 @@ export function ShortNewsPage() {
           <div key={item.id} data-index={i} className="snap-start h-full flex items-center justify-center relative overflow-hidden" style={{ height: '100%' }}>
             <div className="absolute inset-0">
               <img
-                src={item.image_url || 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800'}
+                src={item.image_url || FALLBACK_IMAGES[i % FALLBACK_IMAGES.length]}
                 alt={item.headline}
                 className="w-full h-full object-cover"
               />
