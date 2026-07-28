@@ -7,13 +7,15 @@ import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { TrustedPartners } from '../components/TrustedPartners';
+import { injectJsonLd, generateHomeSchema } from '../lib/seo';
 
 export function Home() {
-  useDocumentMetadata(
-    'मराठी बातम्या | Maharashtra News',
-    'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.',
-    '#/'
-  );
+  useDocumentMetadata({
+    title: 'Latest Marathi News | Nirbhid Vichar',
+    description: 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.',
+    canonicalPath: '#/',
+    pageType: 'home',
+  });
 
   const [featured, setFeatured] = useState<ArticleWithCategory | null>(null);
   const [latest, setLatest] = useState<ArticleWithCategory[]>([]);
@@ -21,6 +23,10 @@ export function Home() {
   const [crime, setCrime] = useState<ArticleWithCategory[]>([]);
   const [posters, setPosters] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    injectJsonLd('home-jsonld', generateHomeSchema());
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);

@@ -1,5 +1,17 @@
+# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /#/admin/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+
+User-agent: Googlebot-News
+Allow: /
+
+# Sitemaps & RSS Feeds
 Sitemap: https://nirbhidvichar.com/sitemap.xml
+Sitemap: https://nirbhidvichar.com/sitemap-news.xml
+Sitemap: https://nirbhidvichar.com/sitemap-images.xml

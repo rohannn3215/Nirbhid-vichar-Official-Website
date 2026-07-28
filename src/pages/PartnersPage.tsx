@@ -89,12 +89,24 @@ const MOCK_PARTNERS: PartnerBusiness[] = [
   }
 ];
 
+import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
+
 export function PartnersPage() {
-  useDocumentMetadata(
-    'Featured Partners',
-    'निर्भीड विचार वर स्थानिक उद्योजक व व्यावसायिकांची माहिती व विशेष सवलती पहा.',
-    '#/partners'
-  );
+  useDocumentMetadata({
+    title: 'Featured Partners',
+    description: 'निर्भीड विचार वर स्थानिक उद्योजक व व्यावसायिकांची माहिती व विशेष सवलती पहा.',
+    canonicalPath: '#/partners',
+  });
+
+  useEffect(() => {
+    injectJsonLd(
+      'breadcrumb-jsonld',
+      generateBreadcrumbSchema([
+        { name: 'मुख्यपृष्ठ', url: '/' },
+        { name: 'Featured Partners', url: '/#/partners' },
+      ])
+    );
+  }, []);
 
   const [partners] = useState<PartnerBusiness[]>(MOCK_PARTNERS.filter(p => p.isActive));
   const [currentIndex, setCurrentIndex] = useState(0);

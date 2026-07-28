@@ -5,6 +5,7 @@ import { NewsCard } from '../components/NewsCard';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory, Category } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
 
 interface CategoryPageProps {
   slug: string;
@@ -15,11 +16,13 @@ export function CategoryPage({ slug }: CategoryPageProps) {
   const [articles, setArticles] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useDocumentMetadata(
-    category?.name || slug,
-    `${category?.name || slug} विभागातील ताज्या व महत्त्वाच्या मराठी बातम्या.`,
-    `#/category/${slug}`
-  );
+  useDocumentMetadata({
+    title: category?.name || slug,
+    description: `${category?.name || slug} विभागात ताज्या व महत्त्वाच्या मराठी बातम्या. निर्भीड विचार वरील राजकारण, समाजकारण व खान्देशच्या अपडेट्स.`,
+    canonicalPath: `#/category/${slug}`,
+    pageType: 'category',
+  });
+
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const PAGE_SIZE = 12;
@@ -36,7 +39,34 @@ export function CategoryPage({ slug }: CategoryPageProps) {
       .select('*')
       .eq('slug', slug)
       .maybeSingle()
-      .then(({ data }) => setCategory(data));
+      .then(({ data }) => {
+        if (data) {
+          setCategory(data);
+
+          // Inject CollectionPage Schema
+          injectJsonLd('category-jsonld', {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: `${data.name} News`,
+            description: `${data.name} बातम्या | निर्भीड विचार`,
+            url: `https://nirbhidvichar.com/#/category/${slug}`,
+            isPartOf: {
+              '@type': 'WebSite',
+              name: 'निर्भीड विचार',
+              url: 'https://nirbhidvichar.com',
+            },
+          });
+
+          // Inject Breadcrumb Schema
+          injectJsonLd(
+            'breadcrumb-jsonld',
+            generateBreadcrumbSchema([
+              { name: 'मुख्यपृष्ठ', url: '/' },
+              { name: `${data.name} बातम्या`, url: `/#/category/${slug}` },
+            ])
+          );
+        }
+      });
 
     loadArticles(slug, 0);
   }, [slug]);
@@ -49,7 +79,10 @@ export function CategoryPage({ slug }: CategoryPageProps) {
       .eq('slug', catSlug)
       .maybeSingle();
 
-    if (!catRes.data) { setLoading(false); return; }
+    if (!catRes.data) {
+      setLoading(false);
+      return;
+    }
 
     const { data } = await supabase
       .from('articles')
@@ -59,7 +92,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
       .range(pageNum * PAGE_SIZE, (pageNum + 1) * PAGE_SIZE - 1);
 
     if (data) {
-      setArticles(prev => pageNum === 0 ? data as ArticleWithCategory[] : [...prev, ...data as ArticleWithCategory[]]);
+      setArticles(prev => (pageNum === 0 ? (data as ArticleWithCategory[]) : [...prev, ...(data as ArticleWithCategory[])]));
       if (data.length < PAGE_SIZE) setHasMore(false);
     }
     setLoading(false);
@@ -73,27 +106,48 @@ export function CategoryPage({ slug }: CategoryPageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="mb-4">
+        <ol className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+          <li>
+            <button onClick={() => navigate('#/')} className="hover:text-brand-red transition-colors">
+              मुख्यपृष्ठ
+            </button>
+          </li>
+          <li>/</li>
+          <li className="font-semibold text-gray-800 dark:text-gray-200">
+            {category?.name || slug} बातम्या
+          </li>
+        </ol>
+      </nav>
+
       {/* Back button */}
-      <button onClick={() => navigate('#/')}
-        className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium mb-4 transition-colors">
+      <button
+        onClick={() => navigate('#/')}
+        className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium mb-4 transition-colors"
+      >
         <ChevronLeft className="w-4 h-4" />मुख्यपृष्ठावर जा
       </button>
 
       {/* Category header */}
-      <div className="mb-8 pb-4 border-b-2 border-gray-200 dark:border-gray-800">
+      <header className="mb-8 pb-4 border-b-2 border-gray-200 dark:border-gray-800">
         <div className="flex items-center gap-3">
           <span className="w-1 h-8 bg-brand-red rounded-full"></span>
           <div>
-            <h1 className="text-3xl font-black text-gray-900 dark:text-white">{category?.name || slug}</h1>
-            <p className="text-gray-500 dark:text-gray-400 text-sm mt-0.5">{articles.length} बातम्या</p>
+            <h1 className="text-3xl font-black text-gray-900 dark:text-white">
+              {category?.name || slug} बातम्या
+            </h1>
+            <p className="text-gray-500 dark:text-gray-400 text-sm mt-0.5">
+              {articles.length} बातम्या उपलब्ध
+            </p>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Loading state */}
       {loading && articles.length === 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {[1,2,3,4,5,6].map(i => (
+          {[1, 2, 3, 4, 5, 6].map(i => (
             <div key={i} className="bg-gray-200 dark:bg-gray-800 animate-pulse rounded-lg h-72"></div>
           ))}
         </div>
@@ -101,11 +155,11 @@ export function CategoryPage({ slug }: CategoryPageProps) {
 
       {/* Articles grid */}
       {articles.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <main className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {articles.map(article => (
             <NewsCard key={article.id} article={article} variant="vertical" />
           ))}
-        </div>
+        </main>
       )}
 
       {/* Empty state */}

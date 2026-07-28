@@ -1,46 +1,84 @@
 import { useEffect } from 'react';
+import { updateMetaTag, updateLinkTag, getCanonicalUrl, formatTitle } from '../lib/seo';
 
-export function useDocumentMetadata(title: string, description?: string, canonicalPath?: string) {
+export interface MetadataOptions {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  imageUrl?: string;
+  pageType?: 'article' | 'category' | 'home' | 'default';
+  author?: string;
+  publishedAt?: string;
+  updatedAt?: string;
+  keywords?: string[];
+  noindex?: boolean;
+}
+
+export function useDocumentMetadata(
+  titleOrOptions: string | MetadataOptions,
+  description?: string,
+  canonicalPath?: string,
+  imageUrl?: string
+) {
   useEffect(() => {
-    const baseTitle = 'निर्भीड विचार - मराठी बातम्या | Maharashtra News';
-    const siteName = 'निर्भीड विचार';
-    const resolvedTitle = title ? `${title} | ${siteName}` : baseTitle;
+    let opts: MetadataOptions = {};
 
-    // 1. Update Document Title
+    if (typeof titleOrOptions === 'string') {
+      opts = {
+        title: titleOrOptions,
+        description,
+        canonicalPath,
+        imageUrl,
+      };
+    } else {
+      opts = titleOrOptions;
+    }
+
+    const resolvedTitle = formatTitle(opts.title, opts.pageType);
+    const resolvedDesc = opts.description || 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
+    const resolvedImage = opts.imageUrl || 'https://nirbhidvichar.com/images/logo.png';
+    const canonicalUrl = getCanonicalUrl(opts.canonicalPath);
+
+    // 1. Title
     document.title = resolvedTitle;
 
-    // 2. Update Meta Description
-    const resolvedDescription = description || 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
+    // 2. Primary Meta Tags
+    updateMetaTag('description', resolvedDesc);
+    updateMetaTag('author', opts.author || 'महेंद्रसिंह राजपूत');
+    updateMetaTag('language', 'Marathi');
+    updateMetaTag('robots', opts.noindex ? 'noindex, nofollow' : 'index, follow');
+    if (opts.keywords && opts.keywords.length > 0) {
+      updateMetaTag('keywords', opts.keywords.join(', '));
     }
-    metaDesc.setAttribute('content', resolvedDescription);
 
-    // 3. Update Open Graph Title & Description
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', resolvedTitle);
-    
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', resolvedDescription);
+    // 3. Open Graph
+    updateMetaTag('og:title', resolvedTitle, true);
+    updateMetaTag('og:description', resolvedDesc, true);
+    updateMetaTag('og:image', resolvedImage, true);
+    updateMetaTag('og:url', canonicalUrl, true);
+    updateMetaTag('og:type', opts.pageType === 'article' ? 'article' : 'website', true);
+    updateMetaTag('og:site_name', 'निर्भीड विचार', true);
+    updateMetaTag('og:locale', 'mr_IN', true);
 
-    // 4. Update Canonical Link
-    const rootUrl = 'https://nirbhidvichar.com';
-    const path = canonicalPath || '';
-    const canonicalUrl = `${rootUrl}${path.startsWith('/') ? path : '/' + path}`;
+    // 4. Twitter Cards
+    updateMetaTag('twitter:card', 'summary_large_image');
+    updateMetaTag('twitter:site', '@nirbhidvichar');
+    updateMetaTag('twitter:title', resolvedTitle);
+    updateMetaTag('twitter:description', resolvedDesc);
+    updateMetaTag('twitter:image', resolvedImage);
 
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    // 5. Article specifics for Google News
+    if (opts.publishedAt) {
+      updateMetaTag('article:published_time', opts.publishedAt, true);
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
+    if (opts.updatedAt) {
+      updateMetaTag('article:modified_time', opts.updatedAt, true);
+    }
+    if (opts.author) {
+      updateMetaTag('article:author', opts.author, true);
+    }
 
-    // 5. Update Open Graph URL
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-  }, [title, description, canonicalPath]);
+    // 6. Canonical link
+    updateLinkTag('canonical', canonicalUrl);
+  }, [titleOrOptions, description, canonicalPath, imageUrl]);
 }

@@ -23,11 +23,11 @@ function PageWrapper({ title, children }: { title: string; children: React.React
 
 // 1. About Us
 export function AboutUsPage() {
-  useDocumentMetadata(
-    'आमच्याबद्दल',
-    'निर्भीड विचार व आमच्या संपादकीय मंडळाबद्दल सविस्तर माहिती.',
-    '#/about-us'
-  );
+  useDocumentMetadata({
+    title: 'आमच्याबद्दल',
+    description: 'निर्भीड विचार व आमच्या संपादकीय मंडळाबद्दल सविस्तर माहिती.',
+    canonicalPath: '#/about-us',
+  });
 
   return (
     <PageWrapper title="आमच्याबद्दल (About Us)">

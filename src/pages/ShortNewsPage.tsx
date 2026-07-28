@@ -38,12 +38,24 @@ const FALLBACK_IMAGES = [
   'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1200&q=80',
 ];
 
+import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
+
 export function ShortNewsPage() {
-  useDocumentMetadata(
-    'Inshort',
-    'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी Inshort वाचा.',
-    '#/short-news'
-  );
+  useDocumentMetadata({
+    title: 'Inshort News',
+    description: 'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी Inshort स्वरूपात जलद वाचा.',
+    canonicalPath: '#/short-news',
+  });
+
+  useEffect(() => {
+    injectJsonLd(
+      'breadcrumb-jsonld',
+      generateBreadcrumbSchema([
+        { name: 'मुख्यपृष्ठ', url: '/' },
+        { name: 'Inshort', url: '/#/short-news' },
+      ])
+    );
+  }, []);
 
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [loading, setLoading] = useState(true);

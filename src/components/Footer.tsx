@@ -42,6 +42,21 @@ export function Footer() {
             </div>
           </div>
           <div>
+            <FooterHeading>महत्त्वाचे दुवे (Quick Links)</FooterHeading>
+            <ul className="grid grid-cols-2 gap-2 text-sm text-gray-400">
+              <li><a href="/#/epaper" className="hover:text-brand-red transition-colors">साप्ताहिक E-Paper</a></li>
+              <li><a href="/#/short-news" className="hover:text-brand-red transition-colors">Inshort बातम्या</a></li>
+              <li><a href="/#/poster-news" className="hover:text-brand-red transition-colors">Poster News</a></li>
+              <li><a href="/#/partners" className="hover:text-brand-red transition-colors">Featured Partners</a></li>
+              <li><a href="/#/about-us" className="hover:text-brand-red transition-colors">आमच्याबद्दल (About Us)</a></li>
+              <li><a href="/#/contact-us" className="hover:text-brand-red transition-colors">संपर्क (Contact Us)</a></li>
+              <li><a href="/#/privacy-policy" className="hover:text-brand-red transition-colors">गोपनीयता धोरण</a></li>
+              <li><a href="/#/terms-conditions" className="hover:text-brand-red transition-colors">नियम व अटी</a></li>
+              <li><a href="/#/disclaimer" className="hover:text-brand-red transition-colors">अस्वीकरण (Disclaimer)</a></li>
+              <li><a href="/rss.xml" target="_blank" rel="noopener noreferrer" className="hover:text-brand-red transition-colors">RSS Feed</a></li>
+            </ul>
+          </div>
+          <div>
             <FooterHeading>संपर्क</FooterHeading>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">

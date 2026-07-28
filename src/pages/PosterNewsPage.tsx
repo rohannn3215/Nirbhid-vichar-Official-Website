@@ -11,12 +11,24 @@ function formatDate(iso: string) {
   return `${d.getDate()} ${MONTHS_MR[d.getMonth()]} ${d.getFullYear()}`;
 }
 
+import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
+
 export function PosterNewsPage() {
-  useDocumentMetadata(
-    'Poster News',
-    'निर्भीड विचार वर महत्त्वाच्या घडामोडींचे दैनिक बातमी Poster News वाचा आणि पहा.',
-    '#/poster-news'
-  );
+  useDocumentMetadata({
+    title: 'Poster News',
+    description: 'निर्भीड विचार वर महत्त्वाच्या घडामोडींचे दैनिक बातमी Poster News वाचा आणि पहा.',
+    canonicalPath: '#/poster-news',
+  });
+
+  useEffect(() => {
+    injectJsonLd(
+      'breadcrumb-jsonld',
+      generateBreadcrumbSchema([
+        { name: 'मुख्यपृष्ठ', url: '/' },
+        { name: 'Poster News', url: '/#/poster-news' },
+      ])
+    );
+  }, []);
 
   const [posters, setPosters] = useState<PosterNewsItem[]>([]);
   const [loading, setLoading] = useState(true);

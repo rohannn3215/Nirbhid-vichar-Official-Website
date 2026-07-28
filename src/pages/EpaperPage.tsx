@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase';
 import { NewspaperReader } from '../components/NewspaperReader';
 import { navigate } from '../lib/router';
 import type { NewsPdf } from '../types/database';
-import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 function formatDate(iso: string) {
@@ -13,11 +13,21 @@ function formatDate(iso: string) {
 }
 
 export function EpaperPage() {
-  useDocumentMetadata(
-    'साप्ताहिक E-Paper',
-    'निर्भीड विचार चे साप्ताहिक E-Paper डिजिटल स्वरूपात वाचा आणि PDF डाउनलोड करा.',
-    '#/epaper'
-  );
+  useDocumentMetadata({
+    title: 'साप्ताहिक E-Paper',
+    description: 'निर्भीड विचार चे साप्ताहिक E-Paper डिजिटल स्वरूपात वाचा आणि PDF डाउनलोड करा.',
+    canonicalPath: '#/epaper',
+  });
+
+  useEffect(() => {
+    injectJsonLd(
+      'breadcrumb-jsonld',
+      generateBreadcrumbSchema([
+        { name: 'मुख्यपृष्ठ', url: '/' },
+        { name: 'साप्ताहिक E-Paper', url: '/#/epaper' },
+      ])
+    );
+  }, []);
 
   const [pdfs, setPdfs] = useState<NewsPdf[]>([]);
   const [loading, setLoading] = useState(true);
