@@ -90,6 +90,27 @@ const MOCK_PARTNERS: PartnerBusiness[] = [
     viewCount: 4100,
     createdAt: '2026-01-01T00:00:00Z',
     updatedAt: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'partner-4',
+    businessName: 'श्री सिद्धेश्वर नर्सिंग इन्स्टिट्यूट',
+    category: 'Education & Nursing College',
+    logo: '🏥',
+    poster: '/images/AD4.jpeg',
+    tagline: 'Empowering Care, Enriching Lives... GNM प्रवेश सुरू!',
+    description: 'महाराष्ट्र राज्य शुश्रुषा व परावैद्यक शिक्षण मंडळ मुंबई मान्यता प्राप्त GNM (General Nursing & Midwifery) कोर्स. 12वी पास (Science/Arts/Commerce) प्रवेश सुरू. DMER College Code: 1256, 16 जयहिंद कॉलनी, देवपूर, धुळे.',
+    website: '#',
+    phone: '+919921877878',
+    whatsapp: '919921877878',
+    maps: 'https://maps.google.com/?q=16+Jaihind+Colony,+Devpur,+Dhule',
+    priority: 4,
+    startDate: '2026-01-01',
+    endDate: '2026-12-31',
+    isActive: true,
+    clickCount: 110,
+    viewCount: 2900,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z'
   }
 ];
 
