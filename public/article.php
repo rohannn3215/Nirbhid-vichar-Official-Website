@@ -33,8 +33,34 @@ $imageUrl = htmlspecialchars($article && !empty($article['image_url']) ? $articl
 $canonicalUrl = $id ? "$baseUrl/article/$id" : $baseUrl;
 
 // Detect crawler vs human browser
-$userAgent = strtolower($_SERVER['HTTP_USER_AGENT'] ?? '');
-$isCrawler = preg_match('/(whatsapp|facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|bingbot|googlebot)/i', $userAgent);
+$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+function isSocialCrawler($ua) {
+    if (empty($ua)) return false;
+    // Explicit crawlers
+    if (preg_match('/(facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator)/i', $ua)) {
+        return true;
+    }
+    // Real mobile/desktop browser sends Mozilla/5.0 + AppleWebKit/Chrome/Safari
+    if (preg_match('/mozilla/i', $ua) && preg_match('/(applewebkit|chrome|safari|firefox|edge)/i', $ua)) {
+        return false;
+    }
+    return true;
+}
+
+$isCrawler = isSocialCrawler($userAgent);
+
+// If human browser (human user on mobile or desktop), serve index.html directly so React SPA loads on /article/:id cleanly!
+if (!$isCrawler) {
+    if (file_exists(__DIR__ . '/index.html')) {
+        header('Content-Type: text/html; charset=utf-8');
+        echo file_get_contents(__DIR__ . '/index.html');
+        exit;
+    } else {
+        header("Location: $baseUrl/#/article/$id", true, 302);
+        exit;
+    }
+}
 ?>
 <!doctype html>
 <html lang="mr" dir="ltr">
@@ -63,12 +89,11 @@ $isCrawler = preg_match('/(whatsapp|facebookexternalhit|twitterbot|linkedinbot|t
     <meta name="twitter:description" content="<?php echo $description; ?>" />
     <meta name="twitter:image" content="<?php echo $imageUrl; ?>" />
 
-    <?php if (!$isCrawler): ?>
     <script>
-      // Load human browser SPA
-      window.location.replace("<?php echo $canonicalUrl; ?>");
+      if (typeof window !== 'undefined') {
+        window.location.replace("<?php echo "$baseUrl/#/article/$id"; ?>");
+      }
     </script>
-    <?php endif; ?>
   </head>
   <body>
     <h1><?php echo $title; ?></h1>
