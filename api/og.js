@@ -4,6 +4,8 @@ const SITE_NAME = 'निर्भीड विचार';
 const BASE_URL = 'https://nirbhidvichar.com';
 const DEFAULT_LOGO = `${BASE_URL}/images/logo.png`;
 
+const BOT_UA_REGEX = /facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|bot|crawler|spider|curl|wget|facebook|vkshare|outbrain|w3c_validator/i;
+
 function stripHtml(html) {
   if (!html) return '';
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -20,7 +22,15 @@ function escapeHtml(unsafe) {
 }
 
 export default async function handler(req, res) {
-  const { id } = req.query;
+  const id = req.query.id || (req.url ? req.url.split('/').pop()?.split('?')[0] : null);
+  const userAgent = req.headers['user-agent'] || '';
+
+  // If real user (human browser), redirect directly to SPA hash route to prevent infinite redirect loops
+  const isBot = BOT_UA_REGEX.test(userAgent);
+  if (!isBot && id) {
+    res.setHeader('Location', `/#/article/${id}`);
+    return res.status(302).end();
+  }
 
   let article = null;
   if (id) {
@@ -51,6 +61,7 @@ export default async function handler(req, res) {
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
   const imageUrl = article?.image_url || DEFAULT_LOGO;
   const canonicalUrl = id ? `${BASE_URL}/article/${id}` : BASE_URL;
+  const targetSpaUrl = id ? `/#/article/${id}` : '/#/';
 
   const html = `<!doctype html>
 <html lang="mr" dir="ltr">
@@ -80,10 +91,10 @@ export default async function handler(req, res) {
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
 
-    <!-- Redirect for browser users to SPA -->
+    <!-- Fallback Redirect for non-bot browser JS -->
     <script>
       if (typeof window !== 'undefined') {
-        window.location.replace('${escapeHtml(canonicalUrl)}');
+        window.location.replace('${targetSpaUrl}');
       }
     </script>
   </head>

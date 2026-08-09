@@ -6,6 +6,8 @@ const SITE_NAME = 'निर्भीड विचार';
 const BASE_URL = 'https://nirbhidvichar.com';
 const DEFAULT_LOGO = `${BASE_URL}/images/logo.png`;
 
+const BOT_UA_REGEX = /facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|bot|crawler|spider|curl|wget|facebook|vkshare|outbrain|w3c_validator/i;
+
 function escapeHtml(unsafe: string): string {
   if (!unsafe) return '';
   return unsafe
@@ -19,6 +21,18 @@ function escapeHtml(unsafe: string): string {
 serve(async (req: Request) => {
   const url = new URL(req.url);
   const id = url.searchParams.get('id') || url.pathname.split('/').pop();
+  const userAgent = req.headers.get('user-agent') || '';
+
+  // If real user (human browser), redirect directly to SPA hash route to prevent infinite loops
+  const isBot = BOT_UA_REGEX.test(userAgent);
+  if (!isBot && id) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: `/#/article/${id}`,
+      },
+    });
+  }
 
   let article = null;
   if (id) {
@@ -47,6 +61,7 @@ serve(async (req: Request) => {
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट.';
   const imageUrl = article?.image_url || DEFAULT_LOGO;
   const canonicalUrl = id ? `${BASE_URL}/article/${id}` : BASE_URL;
+  const targetSpaUrl = id ? `/#/article/${id}` : '/#/';
 
   const html = `<!doctype html>
 <html lang="mr" dir="ltr">
@@ -71,6 +86,12 @@ serve(async (req: Request) => {
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
+
+    <script>
+      if (typeof window !== 'undefined') {
+        window.location.replace('${targetSpaUrl}');
+      }
+    </script>
   </head>
   <body>
     <h1>${escapeHtml(title)}</h1>

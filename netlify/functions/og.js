@@ -4,6 +4,8 @@ const SITE_NAME = 'निर्भीड विचार';
 const BASE_URL = 'https://nirbhidvichar.com';
 const DEFAULT_LOGO = `${BASE_URL}/images/logo.png`;
 
+const BOT_UA_REGEX = /facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|bot|crawler|spider|curl|wget|facebook|vkshare|outbrain|w3c_validator/i;
+
 function stripHtml(html) {
   if (!html) return '';
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
@@ -20,8 +22,21 @@ function escapeHtml(unsafe) {
 }
 
 exports.handler = async (event) => {
-  const pathParts = event.path.split('/').filter(Boolean);
+  const pathParts = (event.path || '').split('/').filter(Boolean);
   const id = event.queryStringParameters?.id || (pathParts[0] === 'article' ? pathParts[1] : null);
+  const headers = event.headers || {};
+  const userAgent = headers['user-agent'] || headers['User-Agent'] || '';
+
+  // If real user (human browser), redirect directly to SPA hash route to prevent infinite loops
+  const isBot = BOT_UA_REGEX.test(userAgent);
+  if (!isBot && id) {
+    return {
+      statusCode: 302,
+      headers: {
+        Location: `/#/article/${id}`,
+      },
+    };
+  }
 
   let article = null;
   if (id) {
@@ -50,6 +65,7 @@ exports.handler = async (event) => {
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट.';
   const imageUrl = article?.image_url || DEFAULT_LOGO;
   const canonicalUrl = id ? `${BASE_URL}/article/${id}` : BASE_URL;
+  const targetSpaUrl = id ? `/#/article/${id}` : '/#/';
 
   const html = `<!doctype html>
 <html lang="mr" dir="ltr">
@@ -74,6 +90,13 @@ exports.handler = async (event) => {
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
+
+    <!-- Fallback Redirect for non-bot browser JS -->
+    <script>
+      if (typeof window !== 'undefined') {
+        window.location.replace('${targetSpaUrl}');
+      }
+    </script>
   </head>
   <body>
     <h1>${escapeHtml(title)}</h1>
