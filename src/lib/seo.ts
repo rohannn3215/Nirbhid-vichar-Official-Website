@@ -16,11 +16,11 @@ export interface SEOConfig {
   noindex?: boolean;
 }
 
-const DEFAULT_TITLE = 'Latest Marathi News | Nirbhid Vichar';
-const DEFAULT_DESCRIPTION = 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
-const DEFAULT_IMAGE = 'https://nirbhidvichar.com/images/logo.png';
-const SITE_NAME = 'निर्भीड विचार';
-const BASE_URL = 'https://nirbhidvichar.com';
+export const DEFAULT_TITLE = 'Latest Marathi News | Nirbhid Vichar';
+export const DEFAULT_DESCRIPTION = 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
+export const DEFAULT_IMAGE = 'https://nirbhidvichar.com/images/logo.png';
+export const SITE_NAME = 'निर्भीड विचार';
+export const BASE_URL = 'https://nirbhidvichar.com';
 
 /**
  * Format page title according to SEO specs

@@ -1,9 +1,9 @@
 import { useEffect, useState, useMemo } from 'react';
-import { Clock, Eye, Share2, Bookmark, ChevronLeft, Copy } from 'lucide-react';
+import { Clock, Eye, Share2, Bookmark, ChevronLeft, Copy, MessageCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { NewsCard } from '../components/NewsCard';
 import { AdSlot } from '../components/AdSlot';
-import { navigate } from '../lib/router';
+import { navigate, getArticleUrl } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { TrustedPartners } from '../components/TrustedPartners';
@@ -31,7 +31,7 @@ export function ArticlePage({ id }: { id: string }) {
   useDocumentMetadata({
     title: article?.title || 'बातमी',
     description: article?.excerpt || (article?.content ? stripHtml(article.content).slice(0, 160) : ''),
-    canonicalPath: `#/article/${id}`,
+    canonicalPath: `article/${id}`,
     imageUrl: article?.image_url || undefined,
     pageType: 'article',
     author: article?.author || 'महेंद्रसिंह राजपूत',
@@ -73,9 +73,9 @@ export function ArticlePage({ id }: { id: string }) {
             { name: 'मुख्यपृष्ठ', url: '/' },
             {
               name: art.categories?.name || 'बातम्या',
-              url: art.categories ? `/#/category/${art.categories.slug}` : '/#/category/all',
+              url: art.categories ? `/category/${art.categories.slug}` : '/category/all',
             },
-            { name: art.title, url: `/#/article/${art.id}` },
+            { name: art.title, url: `/article/${art.id}` },
           ])
         );
 
@@ -96,16 +96,24 @@ export function ArticlePage({ id }: { id: string }) {
   }, [id]);
 
   const copyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    const articleUrl = getArticleUrl(id);
+    navigator.clipboard.writeText(articleUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
   
+  const shareWhatsApp = () => {
+    if (!article) return;
+    const articleUrl = getArticleUrl(article.id);
+    const message = `*${article.title}*\n\n${article.excerpt ? article.excerpt + '\n\n' : ''}संपूर्ण बातमी वाचण्यासाठी खालील लिंकवर क्लिक करा:\n${articleUrl}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
+  };
+
   const share = () => {
     if (navigator.share && article) {
-      navigator.share({ title: article.title, url: window.location.href });
+      navigator.share({ title: article.title, url: getArticleUrl(article.id) });
     } else {
-      copyLink();
+      shareWhatsApp();
     }
   };
 
@@ -203,7 +211,14 @@ export function ArticlePage({ id }: { id: string }) {
             >
               <ChevronLeft className="w-4 h-4" />मागे जा
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                onClick={shareWhatsApp}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full text-xs font-bold transition-all shadow-sm active:scale-95"
+              >
+                <MessageCircle className="w-3.5 h-3.5 fill-current" />
+                WhatsApp वर शेअर
+              </button>
               <button
                 onClick={copyLink}
                 className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-300 dark:border-gray-700 rounded-full text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"

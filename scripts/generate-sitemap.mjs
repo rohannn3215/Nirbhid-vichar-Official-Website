@@ -98,7 +98,7 @@ async function generate() {
   // Category Pages
   categories.forEach(cat => {
     mainSitemapXml += `  <url>\n`;
-    mainSitemapXml += `    <loc>${BASE_URL}/#/category/${cat.slug}</loc>\n`;
+    mainSitemapXml += `    <loc>${BASE_URL}/category/${cat.slug}</loc>\n`;
     mainSitemapXml += `    <lastmod>${now.toISOString().split('T')[0]}</lastmod>\n`;
     mainSitemapXml += `    <changefreq>daily</changefreq>\n`;
     mainSitemapXml += `    <priority>0.8</priority>\n`;
@@ -109,7 +109,7 @@ async function generate() {
   articles.forEach(art => {
     const lastMod = formatDateISO(art.updated_at || art.published_at || art.created_at).split('T')[0];
     mainSitemapXml += `  <url>\n`;
-    mainSitemapXml += `    <loc>${BASE_URL}/#/article/${art.id}</loc>\n`;
+    mainSitemapXml += `    <loc>${BASE_URL}/article/${art.id}</loc>\n`;
     mainSitemapXml += `    <lastmod>${lastMod}</lastmod>\n`;
     mainSitemapXml += `    <changefreq>weekly</changefreq>\n`;
     mainSitemapXml += `    <priority>0.9</priority>\n`;
@@ -131,7 +131,7 @@ async function generate() {
   (recentNewsArticles.length > 0 ? recentNewsArticles : articles.slice(0, 10)).forEach(art => {
     const pubDateISO = formatDateISO(art.published_at || art.created_at);
     newsSitemapXml += `  <url>\n`;
-    newsSitemapXml += `    <loc>${BASE_URL}/#/article/${art.id}</loc>\n`;
+    newsSitemapXml += `    <loc>${BASE_URL}/article/${art.id}</loc>\n`;
     newsSitemapXml += `    <news:news>\n`;
     newsSitemapXml += `      <news:publication>\n`;
     newsSitemapXml += `        <news:name>निर्भीड विचार</news:name>\n`;
@@ -152,7 +152,7 @@ async function generate() {
 
   articles.filter(a => a.image_url).forEach(art => {
     imageSitemapXml += `  <url>\n`;
-    imageSitemapXml += `    <loc>${BASE_URL}/#/article/${art.id}</loc>\n`;
+    imageSitemapXml += `    <loc>${BASE_URL}/article/${art.id}</loc>\n`;
     imageSitemapXml += `    <image:image>\n`;
     imageSitemapXml += `      <image:loc>${escapeXml(art.image_url)}</image:loc>\n`;
     imageSitemapXml += `      <image:title>${escapeXml(art.title)}</image:title>\n`;
@@ -179,8 +179,8 @@ async function generate() {
     
     rssXml += `    <item>\n`;
     rssXml += `      <title>${escapeXml(art.title)}</title>\n`;
-    rssXml += `      <link>${BASE_URL}/#/article/${art.id}</link>\n`;
-    rssXml += `      <guid isPermaLink="true">${BASE_URL}/#/article/${art.id}</guid>\n`;
+    rssXml += `      <link>${BASE_URL}/article/${art.id}</link>\n`;
+    rssXml += `      <guid isPermaLink="true">${BASE_URL}/article/${art.id}</guid>\n`;
     rssXml += `      <pubDate>${pubDateRFC}</pubDate>\n`;
     rssXml += `      <description>${escapeXml(cleanSnippet)}</description>\n`;
     if (art.image_url) {

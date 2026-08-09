@@ -5,6 +5,7 @@ import { NewspaperReader } from '../components/NewspaperReader';
 import { navigate } from '../lib/router';
 import type { NewsPdf } from '../types/database';
 import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 function formatDate(iso: string) {

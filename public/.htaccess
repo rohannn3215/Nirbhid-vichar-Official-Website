@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Handle article routes for Open Graph preview
+  RewriteRule ^article/([a-zA-Z0-9\-]+)/?$ article.php?id=$1 [L,QSA]
+
+  # If requested file or directory exists, serve directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fallback all other routes to SPA index.html
+  RewriteRule ^ index.html [L]
+</IfModule>

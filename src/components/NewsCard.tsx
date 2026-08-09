@@ -15,7 +15,7 @@ interface NewsCardProps {
 }
 
 export function NewsCard({ article, variant = 'vertical' }: NewsCardProps) {
-  const goToArticle = () => navigate(`#/article/${article.id}`);
+  const goToArticle = () => navigate(`/article/${article.id}`);
 
   if (variant === 'featured') {
     return (

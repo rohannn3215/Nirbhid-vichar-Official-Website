@@ -2,322 +2,609 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://nirbhidvichar.com/#/article/04e8f4c1-ffa3-4eaa-a30c-5e1dbeff14f6</loc>
+    <loc>https://nirbhidvichar.com/article/de56bdff-69a5-42ee-aa67-31c891413920</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786274267658.png</image:loc>
+      <image:title>सरकारच्या धोरणांविरोधात शेतकरी–कामगार रस्त्यावर; शिरपूरमध्ये ‘जेल भरो’ची हाक!</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/d2fab465-f9d8-4792-8dc7-bafd7bef2889</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786204122524.jpg</image:loc>
+      <image:title>कोडीदमध्ये ‘माझं गाव आरोग्यसंपन्न गाव’चा जागर; १४७ गरोदर मातांची मोफत</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b1774fad-b36b-4290-9e25-d474985a8987</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786203862610.jpg</image:loc>
+      <image:title>लेख : ९ ऑगस्ट - जागतिक आदिवासी दिन*  *आदिवासी हेच खरे वनसंपदेचे रक्षक*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/0fcb2d3e-6bf8-41b0-9839-a0b98d8b3c9f</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786202014500.jpg</image:loc>
+      <image:title>मंत्रालयात शिरपूर फर्स्टची धडक शेतकरी, शिक्षण व लाडकी बहीण योजनेच्या प्रश्नांसाठी मंत्र्यांना निवेदन</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/71f952a7-2bbc-43ac-b914-45decb9108e4</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786199222420.jpg</image:loc>
+      <image:title>होळनांथेच्या खंडेलवाल विद्यालयात ‘क्रांती सप्ताह’ उत्साहात; विद्यार्थ्यांनी जाणून घेतला क्रांतिकारकांचा प्रेरणादायी इतिहास</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/f5f55fba-4c47-46b3-bbd6-050e701cbf91</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786197232290.jpg</image:loc>
+      <image:title>नंदुरबार हादरले! २२ वर्षीय तरुणाकडून अल्पवयीन मुलांचे कथित लैंगिक शोषण; ५० हून अधिक व्हिडिओ जप्त</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/1d7c11ad-5564-4817-bb7d-67b1ba36df48</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786184765293.png</image:loc>
+      <image:title>देशाच्या शिक्षण व्यवस्थेला मोठा धक्का! ९२ हजार शाळांना कुलूप; १२वीपर्यंत ४०% विद्यार्थी पोहोचतच नाहीत</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/3e14ab4f-6724-42a3-bc9a-b4b7664c284e</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786184033283.png</image:loc>
+      <image:title>राजकारणातील नीतिमत्तेचा मुखवटा गळून पडतोय का?&quot;  संपादकीय - महेंद्रसिंह राजपूत</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/80d45831-50fa-465c-8a46-a7bd90722900</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786174562559.jpg</image:loc>
+      <image:title>वाठोडे ग्रामपंचायतीत &apos;संत गाडगेबाबा ग्रामस्वच्छता अभियान&apos; उत्साहात; जिल्हा परिषद नंदुरबार समितीची पाहणी</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b737fdd4-0bd9-4d9e-8861-58c23edd2fec</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786122534717.jpg</image:loc>
+      <image:title>शहर पोलिसांची धडाकेबाज कारवाई; घरफोडी करणारे दोघे चोरीच्या मुद्देमालासह जेरबंद</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/51c2a2a6-8a3f-4e29-8bef-44fd36265ee5</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786121029074.jpg</image:loc>
+      <image:title>धुळ्यात LCB ची मोठी कारवाई; गावठी पिस्टलसह दोघे जेरबंद</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/27fe5aab-344f-4d43-b47d-1715a376e72f</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786098137554.png</image:loc>
+      <image:title>आज पालक आणि विद्यार्थी मरण हेच सरकारी धोरण.</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/81f1c67c-34b5-4f66-a7ba-746db490d65d</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786097473133.jpg</image:loc>
+      <image:title>दाराने–रोहाणे फाटा–आमराळे रस्त्याच्या कामाची चौकशी करा; सोनू फौजींचा इशारा</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/5d0c580b-949b-41d1-a965-026b30fb081c</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786088862852.png</image:loc>
+      <image:title>कर्तव्यनिष्ठ सेवेचा गौरव! सहाय्यक पोलीस निरीक्षक उमेश बोरसे यांना केंद्रीय गृहमंत्री पदक जाहीर</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/5b72b40e-a597-4182-bb90-de0f7d2c0f41</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786035978453.png</image:loc>
+      <image:title>भरधाव बसची दुचाकीला समोरासमोर धडक; भाटपुरातील दोन मित्रांचा जागीच मृत्यू</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/0a4a72a2-3f38-4763-98cb-4c5c0e2b6354</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786032261816.jpg</image:loc>
+      <image:title>धुळे जिल्ह्यातील जप्त अंमली पदार्थांवर बुलडोझर; 9,536 किलो मुद्देमालाची विल्हेवाट</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/2bf0ae28-2571-4bb9-a97b-031220bb3657</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786030841475.jpg</image:loc>
+      <image:title>वरवाडे येथे सावता महाराज संजिवनी समाधी सोहळा निमित्त गुणगौरव सोहळा संपन्न*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/3d6d0549-0d87-412a-8067-280378ad8b71</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786030737515.jpg</image:loc>
+      <image:title>शिरपुर तालुकास्तरीय माळी महासंघातर्फे विद्यार्थ्यांचा गुणगौरव सोहळा उत्साहात संपन्न*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/71d40537-800a-4ee6-9d70-85a34427478c</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785824759203.jpg</image:loc>
+      <image:title>शिरपूरमध्ये किसान सभेचे जोरदार आंदोलन; नियमित कर्जफेड करणाऱ्या शेतकऱ्यांना २ लाखांची कर्जमाफीची मागणी</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/fcaf7e2e-1fb8-4a21-bb08-97fc87156c78</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785813584127.png</image:loc>
+      <image:title>पोलीसच लाचेच्या जाळ्यात! ₹५० हजारांची मागणी, ₹४० हजार स्वीकारताना रंगेहात पकडले</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/e85b3492-78d7-4ccd-86ca-e2685e44e919</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785769073259.jpg</image:loc>
+      <image:title>सोनगीर टोल ते धुळे टोल महामार्गावरील खड्डे तातडीने बुजवा; अन्यथा १५ ऑगस्टला शांततापूर्ण आंदोलनाचा इशारा</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/a9eed89b-5a1d-42eb-8f51-f581d8a1fda2</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785681227830.png</image:loc>
+      <image:title>जळगाव हादरलं! जन्मदात्या बापाचा दोन मुलांवर कुऱ्हाडीने हल्ला; मुलीचा मृत्यू, मुलगा गंभीर</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b37ecbd9-90f0-4328-bdbc-066484133e3b</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785674700911.jpg</image:loc>
+      <image:title>राष्ट्रसेवा आणि राष्ट्रीय सुरक्षेतील अतुलनीय योगदानाचा सन्मान!</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/701ddefc-96f2-4613-a386-ef9d969dc622</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785638830055.jpg</image:loc>
+      <image:title>लेख-२ ऑगस्ट : सरकारसाहेब रावल यांचा वाढदिवस*  *सरकारसाहेब रावल-कृषी उद्योग क्षेत्राचे विकासपुरुष*  *महाराष्ट्राचे राज्यपाल महामहीम जिष्णु देव वर्मा यांच्या हस्ते मा. सरकारसाहेब रावल यांचे वाढदिवसानिमित्त अभिष्टचिंतन*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/39b229db-fd28-415b-9351-702256037628</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785594424373.jpg</image:loc>
+      <image:title>तापीच्या बॅकवॉटरचा पिंपरी परिसराला मोठा फटका; शेकडो एकर शेती जलमय  उभी खरीप पिके पाण्याखाली; दुबार पेरणीचे संकट, तातडीने पंचनामे करून नुकसानभरपाईची शेतकऱ्यांची मागणी</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/7de4d3af-8f65-46a9-b85f-37a9ae9f5955</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785555496099.jpg</image:loc>
+      <image:title>वृत्तपत्रांवरील निर्बंधाचा निर्णय तातडीने मागे घ्या; छापील माध्यमांना दुय्यम वागणूक अयोग्य – व्हॉईस ऑफ मीडिया</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/06377e79-7ae7-406f-9dca-aa3b9473c95d</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785554796554.jpg</image:loc>
+      <image:title>जिल्हाधिकारी भाग्यश्री विसपुते (भा.प्र.से) यांची अंबोडे गावाला भेट</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/32dd3359-bfdd-40da-9bae-2136863ee7bb</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785554482337.jpg</image:loc>
+      <image:title>विद्यार्थ्यांवर लाठीचार्ज, अश्रुधूर, पेलेट्स आणि AK-47 वापरण्याचे आदेश कोणी दिले?*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/bb084538-1ea4-43c1-bbb5-7c86f3faa34a</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785554136764.jpg</image:loc>
+      <image:title>वाठोडे ग्रामपंचायतीची उत्कृष्ट कामगिरी! ग्रामविकास अधिकारी श्री. शरद कोळी यांचा तहसीलदार महंतांच्या हस्ते सत्कार</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/da9afd8e-fba0-4c14-95fe-427b6b0dc494</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785520882062.jpg</image:loc>
+      <image:title>अमळनेर शहरात मुसळधार पावसाचा कहर; पुराच्या पाण्यात अडकलेल्या एक महिन्याच्या बाळासह  कुटुंबाची आरोग्य विभाग व अग्निशमन दलाने केली सुखरूप सुटका!</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b3af4e3f-87b0-4c5b-9f31-ca34966100a6</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785519598365.jpg</image:loc>
+      <image:title>शिरपूर पोलिसांची मोठी कामगिरी! मंदिर चोरी करणाऱ्या मध्य प्रदेशातील दोघांना अटक; 4 किलो 199 ग्रॅम चांदी जप्त</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/06e752e4-f0c1-49be-a5b4-38981bdebd99</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785513491209.png</image:loc>
+      <image:title>धुळ्यात 20 हजारांची लाच घेताना OBC विभागाचा अधिकारी ACBच्या जाळ्यात; 10 लाखांच्या बिलासाठी मागितली होती 30 हजारांची लाच</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/e2e87e1a-46c9-460c-9c37-5fd2a180ba45</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785501068118.jpg</image:loc>
+      <image:title>निःपक्षपाती काम, सोशल मीडियावर लक्ष अन् कायदा-सुव्यवस्थेला प्राधान्य : अप्पर पोलीस अधिक्षक डॉ. अजय देवरे*  *शिरपुर प्रतिनिधी : जयपालसिंह गिरासे*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b7e17227-1794-4444-b1ba-e409d792bf4d</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785500908103.jpg</image:loc>
+      <image:title>कर्तव्य बजावताना काळाचा घाला : पवनचक्कीवरील अपघातात ज्युनिअर इंजिनियर गौरवसिंग गिरासे यांचा मृत्यू  सुझलॉन कंपनीतील तरुण अभियंत्याच्या अकाली निधनाने ओसरली, दोंडाईचा व परिसरात शोककळा</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/c932016d-5f51-4260-a963-f8fd8c415766</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785500773773.jpg</image:loc>
+      <image:title>विद्यार्थ्यांनी गुरूंना दिली कृतज्ञतेची मानवंदना</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/084978d3-32f3-418e-bf9f-63ddf8665686</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785483020284.png</image:loc>
+      <image:title>बनावट शालार्थ आयडी घोटाळ्याने महाराष्ट्र हादरला! कोट्यवधींच्या गैरव्यवहाराने शिक्षण व्यवस्थेवर प्रश्नचिन्ह</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/70709564-9bb5-4b9c-88cc-6eaa118fe861</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785468224433.jpg</image:loc>
+      <image:title>विद्यार्थ्यांच्या प्रश्नांना उत्तरांऐवजी लाठी आणि गोळ्यांनी प्रतिसाद देणे, ही लोकशाहीसाठी अत्यंत चिंतेची बाब</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/0bdeee9c-eaa6-48e7-bd6d-3adb807da438</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785467517149.jpg</image:loc>
+      <image:title>दिल्लीतील जंतरमंतरवरील व्हॉईस ऑफ मीडिया आंतरराष्ट्रीय मंचाच्या आंदोलनाला प्रचंड प्रतिसाद</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b928d6a3-6074-4005-a768-fbff00a7c7ac</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785340772796.jpg</image:loc>
+      <image:title>घोडसगावातील शेतकऱ्याची विष प्राशन करून आत्महत्या</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/eca08930-8a08-453c-85c7-a34738d5ffc3</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785322288619.jpg</image:loc>
+      <image:title>एस. पी. डी. एम. महाविद्यालयात नवप्रवेशित विद्यार्थ्यांसाठी इंडक्शन प्रोग्राम उत्साहात संपन्न*</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/b72d3f23-97f9-43b3-955e-0390da74c007</loc>
+    <image:image>
+      <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785321653852.jpg</image:loc>
+      <image:title>विजय चौधरींविरुद्ध ॲट्रॉसिटीचा गुन्हा</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/04e8f4c1-ffa3-4eaa-a30c-5e1dbeff14f6</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785255623202.webp</image:loc>
       <image:title>गुरु पौर्णिमा* *|| गुरु महात्म्य ||*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/01e09246-56fa-41dd-b18a-a9945a1c7775</loc>
+    <loc>https://nirbhidvichar.com/article/01e09246-56fa-41dd-b18a-a9945a1c7775</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785255448340.jpg</image:loc>
       <image:title>गुरु</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/4733a2eb-2b40-4eab-8b3a-7bc081df0208</loc>
+    <loc>https://nirbhidvichar.com/article/4733a2eb-2b40-4eab-8b3a-7bc081df0208</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785154747860.jpg</image:loc>
       <image:title>*पिंप्री येथे SIR मोहिमेला उत्स्फूर्त प्रतिसाद; मतदार नोंदींच्या पडताळणीचे काम अंतिम टप्प्यात*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/9860d025-e561-41c8-acc8-fec1f9291ea9</loc>
+    <loc>https://nirbhidvichar.com/article/9860d025-e561-41c8-acc8-fec1f9291ea9</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785153082155.jpg</image:loc>
       <image:title>शिंदखेडा तालुक्यातील शेतकऱ्यांच्या प्रलंबित मागण्यांसाठी १५ ऑगस्टपूर्वी निर्णय घ्या; अन्यथा तीव्र आंदोलनाचा इशारा</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/f65c55a0-5980-4382-bb47-5cf757a52203</loc>
+    <loc>https://nirbhidvichar.com/article/f65c55a0-5980-4382-bb47-5cf757a52203</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785084113500.jpg</image:loc>
       <image:title>अभाविप चे कारगिल विजय दिनानिमित्त तक्षशिला फिजिक्स अकॅडमी येथे व्याख्यान संपन्न.</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/a6adc2d8-637a-4b05-a8aa-41ea176ef051</loc>
+    <loc>https://nirbhidvichar.com/article/a6adc2d8-637a-4b05-a8aa-41ea176ef051</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785083522589.png</image:loc>
       <image:title>सत्तेचा माज आणि विद्यार्थ्यांचे रक्त: शिक्षणमंत्र्यांचा राजीनामा ही तर केवळ ठिणगी!*   *पत्रकार: महेश्वर भिकाजी तेटांबे*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/26fb15a2-f9eb-44cd-bab1-94e9be2c3c58</loc>
+    <loc>https://nirbhidvichar.com/article/26fb15a2-f9eb-44cd-bab1-94e9be2c3c58</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785082241156.jpg</image:loc>
       <image:title>विठू माऊलीच्या जयघोषात दोंडाईचा दुमदुमली; स्वामी विवेकानंद स्कूलतर्फे भव्य प्रभातफेरी*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/729c4a5a-25cf-4d1b-9f7a-1463dde86119</loc>
+    <loc>https://nirbhidvichar.com/article/729c4a5a-25cf-4d1b-9f7a-1463dde86119</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785083845138.jpg</image:loc>
       <image:title>विद्यार्थ्यांच्या न्याय्य प्रश्नांचे निराकरण संवाद, पारदर्शकता आणि संस्थात्मक सुधारणांतून व्हावे; हिंसक संघर्ष दुर्दैवी : अभाविप</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/5d7f7343-9df8-41e7-a9c2-7650938edeeb</loc>
+    <loc>https://nirbhidvichar.com/article/5d7f7343-9df8-41e7-a9c2-7650938edeeb</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785081942669.jpg</image:loc>
       <image:title>आषाढी एकादशीनिमित्त अर्थे ते प्रति पंढरपुर (निमझरी) पायी पालखी  दिंडी सोहळा उत्साहात संपन्न*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/3751568c-595a-441c-a3bc-fd3e682e1272</loc>
+    <loc>https://nirbhidvichar.com/article/3751568c-595a-441c-a3bc-fd3e682e1272</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784993081766.jpg</image:loc>
       <image:title>केंद्रीय शिक्षण मंत्र्यांच्या राजीनाम्यानंतर शिरपूरात शिवसेनेचा जल्लोष; विद्यार्थ्यांच्या संघर्षाला सलाम!</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/ad5770ef-9bd6-4995-a152-8a02abe449bf</loc>
+    <loc>https://nirbhidvichar.com/article/ad5770ef-9bd6-4995-a152-8a02abe449bf</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784899993981.jpg</image:loc>
       <image:title>डॉक्टरांची कमतरता, गळकी इमारत; शिरपूर उपजिल्हा रुग्णालयाविरोधात निवेदन</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/f8d9fd5a-91ec-44d7-ac3c-8b7dac3418a4</loc>
+    <loc>https://nirbhidvichar.com/article/f8d9fd5a-91ec-44d7-ac3c-8b7dac3418a4</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784814681741.jpg</image:loc>
       <image:title>दोन महिन्यांतही प्रवेश नाही; पालकांचे आंदोलन</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/a025d497-051f-4a21-a8a5-f364ee95b435</loc>
+    <loc>https://nirbhidvichar.com/article/a025d497-051f-4a21-a8a5-f364ee95b435</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784743827783.jpg</image:loc>
       <image:title>विद्यार्थ्यांच्या जनजागृती रॅलीपासून घराघरातील लसीकरणापर्यंत; कोडीद आरोग्यवर्धिनी उपकेंद्राचा आदर्श उपक्रम</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/d02874cd-1150-4ce7-96f9-fdeeb9c0f847</loc>
+    <loc>https://nirbhidvichar.com/article/d02874cd-1150-4ce7-96f9-fdeeb9c0f847</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784743498109.jpg</image:loc>
       <image:title>मुख्यमंत्री फडणवीस यांच्या वाढदिवसानिमित्त शिरपूरात भव्य समाधान शिबिर; विविध शासकीय योजनांचे लाभ वितरण</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/95d1e514-93df-4498-9d73-86903bf61123</loc>
+    <loc>https://nirbhidvichar.com/article/95d1e514-93df-4498-9d73-86903bf61123</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784654210706.png</image:loc>
       <image:title>लोकशाहीचा उत्सव की असंतोषाचा उद्रेक? विद्यार्थ्यांच्या आक्रोशापुढे सत्तेचे मौन  संपादकीय  - महेंद्रसिंह राजपूत</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/43a221b6-9bfa-45bc-aa67-0e19e5e159b8</loc>
+    <loc>https://nirbhidvichar.com/article/43a221b6-9bfa-45bc-aa67-0e19e5e159b8</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784633541279.jpg</image:loc>
       <image:title>ब्रम्हटेक खालचेगाव विठ्ठल मंदीरात टाळ भजनी सप्ताहात संत भजन  संपन्न*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/ea822401-12eb-4e31-b07d-fcfbc08ecc20</loc>
+    <loc>https://nirbhidvichar.com/article/ea822401-12eb-4e31-b07d-fcfbc08ecc20</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784632490945.jpg</image:loc>
       <image:title>भारत-अमेरिका करार रद्द करा!&quot; किसान सभेचे धुळेत जिल्हाधिकारी कार्यालयासमोर जोरदार आंदोलन</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/51d22008-abdf-49c3-b419-98f1a3ebc623</loc>
+    <loc>https://nirbhidvichar.com/article/51d22008-abdf-49c3-b419-98f1a3ebc623</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784613092630.jpg</image:loc>
       <image:title>नाशिक येथे रिमझिम काव्य संमेलन व अहिराणी साहित्यिक सन्मान सोहळा दिमाखात संपन्न *   *  यात धुळे तालुका शिरपूर,  विखरणचे भिमराव खंडु पवार यांची कविता सादर  *</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/41e5b99c-762d-45bc-a07b-f185a5bcee45</loc>
+    <loc>https://nirbhidvichar.com/article/41e5b99c-762d-45bc-a07b-f185a5bcee45</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784611711523.jpg</image:loc>
       <image:title>दोंडाईच्यात भव्य मोफत आरोग्य शिबिराला नागरिकांचा उत्स्फूर्त प्रतिसाद; ६०० हून अधिकांनी घेतला लाभ</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/2d5ee9ca-7473-4dba-9f68-f4fc955f4e04</loc>
+    <loc>https://nirbhidvichar.com/article/2d5ee9ca-7473-4dba-9f68-f4fc955f4e04</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784606493517.jpg</image:loc>
       <image:title>चाकूचा धाक, अपहरण आणि ऑनलाईन पैसे उकळण्याचा कट फसला; शिरपूर पोलिसांनी 24 तासांत केली गुन्ह्याची उकल</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/734c1807-f468-4734-a4ae-4bbc60c88732</loc>
+    <loc>https://nirbhidvichar.com/article/734c1807-f468-4734-a4ae-4bbc60c88732</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784553354238.jpg</image:loc>
       <image:title>आषाढी एकादशीला निमझरीत भक्तीचा महासोहळा; श्री विठ्ठल–रुक्मिणी दर्शनासह भव्य रक्तदान शिबिर</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/e392e6c4-636a-4357-bb79-0c154196150f</loc>
+    <loc>https://nirbhidvichar.com/article/e392e6c4-636a-4357-bb79-0c154196150f</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784563845189.png</image:loc>
       <image:title>विकास की मनमानी? अजंदे बुद्रुकमध्ये खाजगी जमिनीत रस्ता ?  PWD, ठेकेदार आणि प्रशासनावर गंभीर आरोप&quot; भाग १</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/cc13146b-4f16-4fd3-9520-02ee1e1a4a56</loc>
+    <loc>https://nirbhidvichar.com/article/cc13146b-4f16-4fd3-9520-02ee1e1a4a56</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784484227785.jpg</image:loc>
       <image:title>कोडीद येथील दि.न.पाडवी माध्यमिक विद्यालयात HPV लसीकरणाबाबत जनजागृती सत्र संपन्न.!*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/7390f799-592d-43b5-8487-90b0edee9d49</loc>
+    <loc>https://nirbhidvichar.com/article/7390f799-592d-43b5-8487-90b0edee9d49</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784433947158.jpg</image:loc>
       <image:title>शिंदखेडा शहराच्या विकासासाठी आवश्यक निधी उपलब्ध करून देणार ;  शिंदखेडा नगरपंचायत झाल्यानंतर शहर विकासाला मिळाली गती  नगरपंचायतीच्या बोधचिन्हाचे अनावरण  :पालकमंत्री जयकुमार रावल</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/89c07610-3913-418c-b34e-ce7e8c2e01d0</loc>
+    <loc>https://nirbhidvichar.com/article/89c07610-3913-418c-b34e-ce7e8c2e01d0</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784450390300.png</image:loc>
       <image:title>२२ जुलैला शिरपूरात भव्य &apos;समाधान शिबीर&apos;; शासनाच्या विविध योजनांचा लाभ एकाच ठिकाणी</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/4f654514-0669-4461-9fa9-c9abb487eaf2</loc>
+    <loc>https://nirbhidvichar.com/article/4f654514-0669-4461-9fa9-c9abb487eaf2</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784386597801.jpg</image:loc>
       <image:title>बभळाज परिसरातील गरजूंसाठी आरोग्याचा आधार; मोफत सहाय्य साहित्याचे वितरण सविस्तर बातमी</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/51288b32-8d5a-410c-b1d6-1ade0195abd0</loc>
+    <loc>https://nirbhidvichar.com/article/51288b32-8d5a-410c-b1d6-1ade0195abd0</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784307385179.jpg</image:loc>
       <image:title>धुळ्यात LCB ची मोठी कारवाई; 12 किलो गांजासह दोघे जेरबंद</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/96649d4f-0ee3-4be4-b921-ffc2f6b0caee</loc>
+    <loc>https://nirbhidvichar.com/article/96649d4f-0ee3-4be4-b921-ffc2f6b0caee</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784291458482.jpg</image:loc>
       <image:title>अहिल्यापूर आत्महत्या प्रकरण : जनआक्रोशानंतर पोलिसांचे तीन दिवसांत कारवाईचे आश्वासन</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/68223cff-b9ef-4577-b4b9-4d3c3726ad2e</loc>
+    <loc>https://nirbhidvichar.com/article/68223cff-b9ef-4577-b4b9-4d3c3726ad2e</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784308950788.jpg</image:loc>
       <image:title>धुळ्यात LCB ची मोठी कारवाई! 16.664 किलो गांजा जप्त; दोन अटक, एक फरार</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/c939911d-ee13-4323-aef1-eca4a99c0705</loc>
+    <loc>https://nirbhidvichar.com/article/c939911d-ee13-4323-aef1-eca4a99c0705</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784304357106.jpg</image:loc>
       <image:title>जंतर-मंतरवरील आंदोलनाला शिरपूरची साथ; शिक्षण व्यवस्थेत पारदर्शकतेची जोरदार मागणी</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/65bbde8f-da5d-4f57-a564-66b6db2d0108</loc>
+    <loc>https://nirbhidvichar.com/article/65bbde8f-da5d-4f57-a564-66b6db2d0108</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784176170260.png</image:loc>
       <image:title>ब्रेकिंग : शेतकऱ्यांना मोठा दिलासा! ₹४८ हजार कोटींचे थकीत वीज बिल माफ</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/a9f9e2ce-05f2-4add-bccc-fdf08083e06f</loc>
+    <loc>https://nirbhidvichar.com/article/a9f9e2ce-05f2-4add-bccc-fdf08083e06f</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784129551464.png</image:loc>
       <image:title>21 वर्षांनंतर देशभरात मतदार याद्यांचे विशेष पुनरावलोकन; निवडणूक आयोगाची मोठी मोहीम सुरू</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/6514bfb0-3ec4-4d25-bf77-77a132f7e337</loc>
+    <loc>https://nirbhidvichar.com/article/6514bfb0-3ec4-4d25-bf77-77a132f7e337</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784088197949.jpg</image:loc>
       <image:title>तुकाराम मुंढेंचा मोठा दणका! मुंबईतील 3 प्रसिद्ध हॉटेल्सचे अन्न सुरक्षा परवाने रद्द</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/8951aaca-ec39-4cfe-bc03-c6aa97f4d0b9</loc>
+    <loc>https://nirbhidvichar.com/article/8951aaca-ec39-4cfe-bc03-c6aa97f4d0b9</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784087534119.jpg</image:loc>
       <image:title>धुळ्यात मध्यरात्री शिवाजी मार्केटवर बुलडोझर; व्यापाऱ्यांना ताब्यात घेऊन पाडकाम</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/113677a6-9fe0-484c-8811-5b9c0ded43d0</loc>
+    <loc>https://nirbhidvichar.com/article/113677a6-9fe0-484c-8811-5b9c0ded43d0</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784038090154.jpg</image:loc>
       <image:title>नंदुरबार जिल्ह्यातील शहादा येथील समाजकल्याण विभागाच्या शासकीय वसतिगृहातील विद्यार्थ्यांना झालेली अन्नविषबाधा दुर्देवी; प्रकरणाची उच्चस्तरीय चौकशी करून दोषींवर कठोर कारवाई करावी – अभाविप</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/381a1016-8932-467a-8b4c-fc6d7dbcf6e7</loc>
+    <loc>https://nirbhidvichar.com/article/381a1016-8932-467a-8b4c-fc6d7dbcf6e7</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784037530348.jpg</image:loc>
       <image:title>विद्यार्थ्यांचे प्रलंबित प्रश्न मार्गी लावण्यासाठी अभाविप शिष्टमंडळाकडून विविध मंत्र्यांच्या भेटी!*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/69cf4016-a770-4fa7-aab0-bc6e1b1f02db</loc>
+    <loc>https://nirbhidvichar.com/article/69cf4016-a770-4fa7-aab0-bc6e1b1f02db</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784036910279.jpg</image:loc>
       <image:title>लालपरीच्या ७८ व्या वर्धापनदिनानिमित्त सरकार साहेब रावल यांच्या हस्ते दोंडाईचा बस आगारात वृक्षारोपण*</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/6d1fe32b-8d42-4771-b54c-5c2a57edad3d</loc>
+    <loc>https://nirbhidvichar.com/article/6d1fe32b-8d42-4771-b54c-5c2a57edad3d</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784033965761.jpg</image:loc>
       <image:title>ग्राहकांची संमती न घेता स्मार्ट मीटर बसविण्याचा प्रकार थांबवा – महाराष्ट्र नवनिर्माण सेना</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/5b9c9db1-00ab-4b03-86fd-e77d2be9ef82</loc>
+    <loc>https://nirbhidvichar.com/article/5b9c9db1-00ab-4b03-86fd-e77d2be9ef82</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784033694468.jpg</image:loc>
       <image:title>शिरपूरात एफडीएची मोठी कारवाई! ७.५३ लाखांचा प्रतिबंधित गुटखा जप्त</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/a241e435-a072-4f20-9c94-27574aa9950e</loc>
+    <loc>https://nirbhidvichar.com/article/a241e435-a072-4f20-9c94-27574aa9950e</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784033376584.jpg</image:loc>
       <image:title>महाजनांवर खडसेंची टीका; &apos;आशीर्वाद काढून घेतला तर कुठेच दिसणार नाहीत&apos;</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/09386f83-44f6-417d-ba6b-063025712b2d</loc>
+    <loc>https://nirbhidvichar.com/article/09386f83-44f6-417d-ba6b-063025712b2d</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784031178999.jpg</image:loc>
       <image:title>शिरपूर पोलिसांचा दमदार तपास! 4 तासांत चोरीचा गुन्हा उघड, 2 आरोपी जेरबंद</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/d128d5c5-1f03-46ef-b4dc-9eb482b73433</loc>
+    <loc>https://nirbhidvichar.com/article/d128d5c5-1f03-46ef-b4dc-9eb482b73433</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784031003674.jpg</image:loc>
       <image:title>धुळ्यात अवैध शस्त्र विक्रीचा कट उधळला; गावठी पिस्टलसह दोघे जेरबंद</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/73814623-fc9a-4481-a282-c44321e330cd</loc>
+    <loc>https://nirbhidvichar.com/article/73814623-fc9a-4481-a282-c44321e330cd</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784028368110.jpg</image:loc>
       <image:title>कर्तव्यनिष्ठेचा गौरव! शिरपूरच्या तरुणांकडून पोलीस निरीक्षक किशोरकुमार परदेशी यांचा जाहीर सत्कार</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/f34a9c73-f409-4cd7-8c0d-a4a78acdc0dd</loc>
+    <loc>https://nirbhidvichar.com/article/f34a9c73-f409-4cd7-8c0d-a4a78acdc0dd</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784043643503.jpg</image:loc>
       <image:title>धुळे हादरले! १५ वर्षीय निष्पाप लेकीच्या मृत्यूने संतापाचा ज्वालामुखी  &quot;लेकीला न्याय मिळालाच पाहिजे!&quot; – महाराष्ट्र परीट धोबी सेवा मंडळाचा इशारा;      दोषींवर कठोर कारवाई व फास्ट ट्रॅक कोर्टात खटला चालविण्याची मागणी</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/f8b1b1a3-aa67-404c-b6c8-9486d39f91b2</loc>
+    <loc>https://nirbhidvichar.com/article/f8b1b1a3-aa67-404c-b6c8-9486d39f91b2</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784041496502.png</image:loc>
       <image:title>हक्कासाठी दिव्यांगाला ठोठावावे लागले पंचायत समितीचे दार; गटविकास अधिकाऱ्यांनी दिला तातडीने न्याय</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://nirbhidvichar.com/#/article/98e2d7c1-81ce-4578-a122-f52a876ff187</loc>
+    <loc>https://nirbhidvichar.com/article/98e2d7c1-81ce-4578-a122-f52a876ff187</loc>
     <image:image>
       <image:loc>https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784030520622.jpg</image:loc>
       <image:title>पद नसले तरी सेवा कायम! प्रभाग ४ मध्ये स्वच्छतेसाठी पंकज मराठे सरसावले</image:title>

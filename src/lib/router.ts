@@ -23,10 +23,15 @@ export type Route =
   | { page: 'partners' }
   | { page: 'contact-us' };
 
-export function parseHash(hash: string): Route {
-  const cleanHash = hash.split('?')[0];
-  const path = cleanHash.replace(/^#\/?/, '') || '';
-  const parts = path.split('/').filter(Boolean);
+export function parsePathOrHash(pathname: string, hash: string): Route {
+  let rawPath = '';
+  if (hash && hash.replace(/^#\/?/, '').trim()) {
+    rawPath = hash.replace(/^#\/?/, '').split('?')[0];
+  } else {
+    rawPath = pathname.replace(/^\//, '').split('?')[0];
+  }
+
+  const parts = rawPath.split('/').filter(Boolean);
 
   if (parts[0] === 'admin') {
     if (!parts[1]) return { page: 'admin-dashboard' };
@@ -57,6 +62,21 @@ export function parseHash(hash: string): Route {
   return { page: 'home' };
 }
 
+export function parseHash(hash: string): Route {
+  return parsePathOrHash(window.location.pathname, hash);
+}
+
+export function getArticleUrl(id: string): string {
+  const origin = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://nirbhidvichar.com';
+  return `${origin}/article/${id}`;
+}
+
 export function navigate(path: string) {
-  window.location.hash = path;
+  if (path.startsWith('#/') || path.startsWith('#')) {
+    window.location.hash = path;
+  } else {
+    const formattedPath = path.startsWith('/') ? path : `/${path}`;
+    window.history.pushState(null, '', formattedPath);
+    window.dispatchEvent(new Event('appnavigation'));
+  }
 }

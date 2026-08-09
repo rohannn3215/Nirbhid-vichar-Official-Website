@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { ChevronUp, ChevronDown, Clock, Eye, Share2, ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { navigate } from '../lib/router';
+import { navigate, getArticleUrl } from '../lib/router';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
@@ -183,7 +183,7 @@ export function ShortNewsPage() {
 
   const shareItem = (item: FeedItem) => {
     const url = item.articleId
-      ? `${window.location.origin}/#/article/${item.articleId}`
+      ? getArticleUrl(item.articleId)
       : window.location.href;
     if (navigator.share) navigator.share({ title: item.headline, url });
     else navigator.clipboard.writeText(url);
