@@ -7,7 +7,14 @@ const SITE_NAME = 'निर्भीड विचार';
 const BASE_URL = 'https://nirbhidvichar.com';
 const DEFAULT_LOGO = `${BASE_URL}/images/logo.png`;
 
-const BOT_UA_REGEX = /facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|bot|crawler|spider|curl|wget|facebook|vkshare|outbrain|w3c_validator/i;
+function isSocialBot(userAgent) {
+  if (!userAgent) return false;
+  const isMozillaBrowser = /mozilla/i.test(userAgent) && /applewebkit|chrome|safari|firefox|edge/i.test(userAgent);
+  const isExplicitCrawler = /facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator/i.test(userAgent);
+  if (isExplicitCrawler) return true;
+  if (isMozillaBrowser) return false;
+  return true;
+}
 
 function stripHtml(html) {
   if (!html) return '';
@@ -30,13 +37,15 @@ exports.handler = async (event) => {
   const headers = event.headers || {};
   const userAgent = headers['user-agent'] || headers['User-Agent'] || '';
 
-  // If real user (human browser), serve index.html directly so React SPA loads on /article/:id cleanly
-  const isBot = BOT_UA_REGEX.test(userAgent);
+  // If real user (human browser on Mobile or Desktop), serve index.html directly so React SPA loads cleanly
+  const isBot = isSocialBot(userAgent);
   if (!isBot) {
     try {
-      const indexPath = path.join(process.cwd(), 'dist', 'index.html');
-      if (fs.existsSync(indexPath)) {
-        const html = fs.readFileSync(indexPath, 'utf8');
+      const distIndexPath = path.join(process.cwd(), 'dist', 'index.html');
+      const rootIndexPath = path.join(process.cwd(), 'index.html');
+      const targetPath = fs.existsSync(distIndexPath) ? distIndexPath : fs.existsSync(rootIndexPath) ? rootIndexPath : null;
+      if (targetPath) {
+        const html = fs.readFileSync(targetPath, 'utf8');
         return {
           statusCode: 200,
           headers: { 'Content-Type': 'text/html; charset=utf-8' },
