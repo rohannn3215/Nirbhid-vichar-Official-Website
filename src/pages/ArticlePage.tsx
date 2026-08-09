@@ -275,10 +275,10 @@ export function ArticlePage({ id }: { id: string }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
-      {/* Reading Progress Bar (Fixed Top) */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200/20 pointer-events-none">
+      {/* Reading Progress Bar (Fixed Bottom, 2px thin, starting from left 0%) */}
+      <div className="fixed bottom-0 left-0 right-0 z-[100] h-[2px] bg-black/10 dark:bg-white/10 pointer-events-none">
         <div
-          className="h-full bg-brand-red transition-all duration-150 ease-out shadow-sm"
+          className="h-full bg-brand-red transition-all duration-150 ease-out origin-left shadow-sm"
           style={{ width: `${readProgress}%` }}
         />
       </div>
