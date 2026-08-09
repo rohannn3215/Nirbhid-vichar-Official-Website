@@ -111,6 +111,27 @@ const MOCK_PARTNERS: PartnerBusiness[] = [
     viewCount: 2900,
     createdAt: '2026-01-01T00:00:00Z',
     updatedAt: '2026-01-01T00:00:00Z'
+  },
+  {
+    id: 'partner-5',
+    businessName: 'नवकार ऑटो (Honda Activa 110)',
+    category: 'Automobiles & Showroom',
+    logo: '🛵',
+    poster: '/images/Ad5.jpeg',
+    tagline: 'आजच घ्या तुमची Honda Activa 110 H-Smart वर आकर्षक डिस्काउंट ऑफर!',
+    description: 'डाऊन पेमेंट फक्त ₹४,९९९/- पासून आणि EMI फक्त ₹३,३००/- (३६ महिने). H-Smart तंत्रज्ञान, सायलेंट स्टार्ट, उत्तम मायलेज. आपल्या स्वप्नातील Activa घरी घेऊन जा! संपर्क: नवकार ऑटो होंडा शोरूम, होळनांथा, ता. शिरपूर.',
+    website: '#',
+    phone: '+919420282258',
+    whatsapp: '919420282258',
+    maps: 'https://maps.google.com/?q=Navkar+Auto,+Holnantha',
+    priority: 5,
+    startDate: '2026-01-01',
+    endDate: '2026-12-31',
+    isActive: true,
+    clickCount: 165,
+    viewCount: 3500,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z'
   }
 ];
 
