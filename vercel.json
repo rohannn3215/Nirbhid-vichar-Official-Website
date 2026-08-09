@@ -2,6 +2,10 @@
   "version": 2,
   "rewrites": [
     {
+      "source": "/sitemap-news.xml",
+      "destination": "/api/sitemap-news"
+    },
+    {
       "source": "/article/:id",
       "destination": "/api/og?id=:id"
     },

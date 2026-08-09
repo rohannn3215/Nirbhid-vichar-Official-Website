@@ -1,2 +1,3 @@
-/article/:id  /.netlify/functions/og?id=:id  200
-/*            /index.html                     200
+/sitemap-news.xml  /.netlify/functions/sitemap-news  200
+/article/:id       /.netlify/functions/og?id=:id      200
+/*                 /index.html                         200

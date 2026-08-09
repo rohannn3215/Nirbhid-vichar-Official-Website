@@ -134,7 +134,7 @@ async function generate() {
     newsSitemapXml += `    <loc>${BASE_URL}/article/${art.id}</loc>\n`;
     newsSitemapXml += `    <news:news>\n`;
     newsSitemapXml += `      <news:publication>\n`;
-    newsSitemapXml += `        <news:name>निर्भीड विचार</news:name>\n`;
+    newsSitemapXml += `        <news:name>Nirbhid Vichar</news:name>\n`;
     newsSitemapXml += `        <news:language>mr</news:language>\n`;
     newsSitemapXml += `      </news:publication>\n`;
     newsSitemapXml += `      <news:publication_date>${pubDateISO}</news:publication_date>\n`;

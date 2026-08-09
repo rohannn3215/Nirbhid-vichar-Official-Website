@@ -3,6 +3,11 @@
   command = "npm run build"
 
 [[redirects]]
+  from = "/sitemap-news.xml"
+  to = "/.netlify/functions/sitemap-news"
+  status = 200
+
+[[redirects]]
   from = "/article/:id"
   to = "/.netlify/functions/og?id=:id"
   status = 200
