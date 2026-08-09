@@ -1,5 +1,5 @@
-import { useEffect, useState, useMemo } from 'react';
-import { Clock, Share2, Bookmark, ChevronLeft, Copy, MessageCircle } from 'lucide-react';
+import { useEffect, useState, useMemo, useRef } from 'react';
+import { Clock, Share2, Bookmark, ChevronLeft, Copy, MessageCircle, BookOpen } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { NewsCard } from '../components/NewsCard';
 import { AdSlot } from '../components/AdSlot';
@@ -23,11 +23,62 @@ function stripHtml(html: string) {
   return tmp.textContent || tmp.innerText || '';
 }
 
+function toMarathiDigits(num: number): string {
+  const devanagariDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+  return num.toString().replace(/\d/g, (digit) => devanagariDigits[parseInt(digit, 10)]);
+}
+
+function getReadingTimeText(contentHtml?: string | null, excerptText?: string | null): string {
+  const cleanText = ((contentHtml || '') + ' ' + (excerptText || ''))
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!cleanText) return 'वाचण्यासाठी वेळ: १ मिनिट';
+  const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(wordCount / 180));
+  const marathiNum = toMarathiDigits(minutes);
+  return `वाचण्यासाठी वेळ: ${marathiNum} मिनिटे`;
+}
+
 export function ArticlePage({ id }: { id: string }) {
   const [article, setArticle] = useState<ArticleWithCategory | null>(null);
   const [related, setRelated] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+
+  const [fontSizeScale, setFontSizeScale] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('nv_article_font_scale');
+      if (saved) {
+        const parsed = parseFloat(saved);
+        if (!isNaN(parsed) && parsed >= 0.85 && parsed <= 1.35) {
+          return parsed;
+        }
+      }
+    } catch {}
+    return 1;
+  });
+
+  const articleRef = useRef<HTMLElement>(null);
+
+  const changeFontSize = (delta: number) => {
+    setFontSizeScale(prev => {
+      const next = Math.min(1.35, Math.max(0.85, parseFloat((prev + delta).toFixed(2))));
+      try {
+        localStorage.setItem('nv_article_font_scale', next.toString());
+      } catch {}
+      return next;
+    });
+  };
+
+  const resetFontSize = () => {
+    setFontSizeScale(1);
+    try {
+      localStorage.setItem('nv_article_font_scale', '1');
+    } catch {}
+  };
 
   useDocumentMetadata({
     title: article?.title || 'बातमी',
@@ -96,6 +147,48 @@ export function ArticlePage({ id }: { id: string }) {
     load();
   }, [id]);
 
+  useEffect(() => {
+    if (!article) return;
+    let ticking = false;
+
+    const updateProgress = () => {
+      if (!articleRef.current) return;
+      const el = articleRef.current;
+      const rect = el.getBoundingClientRect();
+      const elementHeight = rect.height;
+      const viewportHeight = window.innerHeight;
+
+      const scrolled = viewportHeight - rect.top;
+      const totalScrollable = elementHeight + viewportHeight * 0.1;
+
+      if (scrolled <= 0) {
+        setReadProgress(0);
+      } else if (scrolled >= totalScrollable) {
+        setReadProgress(100);
+      } else {
+        const pct = Math.min(100, Math.max(0, (scrolled / totalScrollable) * 100));
+        setReadProgress(pct);
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateProgress();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [article?.id]);
+
   const copyLink = () => {
     const articleUrl = getArticleUrl(id);
     navigator.clipboard.writeText(articleUrl);
@@ -118,14 +211,20 @@ export function ArticlePage({ id }: { id: string }) {
     }
   };
 
-  // Split article content after paragraph to inject an in-article ad
+  // Split article content after paragraph to inject an in-article ad & apply font scale
   const articleContentWithAd = useMemo(() => {
     const html = article?.content || '';
     const paragraphs = html.split(/(<\/p>\s*)/i);
+    const styleObj = {
+      fontSize: `${(fontSizeScale * 1).toFixed(3)}rem`,
+      lineHeight: `${(fontSizeScale * 1.75).toFixed(3)}rem`,
+    };
+
     if (paragraphs.length <= 6) {
       return (
         <div
-          className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed"
+          className="rich-content text-gray-800 dark:text-gray-200 transition-all duration-200"
+          style={styleObj}
           dangerouslySetInnerHTML={{ __html: html }}
         />
       );
@@ -135,17 +234,19 @@ export function ArticlePage({ id }: { id: string }) {
     return (
       <>
         <div
-          className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed"
+          className="rich-content text-gray-800 dark:text-gray-200 transition-all duration-200"
+          style={styleObj}
           dangerouslySetInnerHTML={{ __html: before }}
         />
         <AdSlot format="rectangle" />
         <div
-          className="rich-content text-gray-800 dark:text-gray-200 text-base leading-relaxed"
+          className="rich-content text-gray-800 dark:text-gray-200 transition-all duration-200"
+          style={styleObj}
           dangerouslySetInnerHTML={{ __html: after }}
         />
       </>
     );
-  }, [article?.content]);
+  }, [article?.content, fontSizeScale]);
 
   if (loading) {
     return (
@@ -174,8 +275,16 @@ export function ArticlePage({ id }: { id: string }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
+      {/* Reading Progress Bar (Fixed Top) */}
+      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-gray-200/20 pointer-events-none">
+        <div
+          className="h-full bg-brand-red transition-all duration-150 ease-out shadow-sm"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <article className="lg:col-span-2">
+        <article ref={articleRef} className="lg:col-span-2">
           {/* Breadcrumb navigation */}
           <nav aria-label="Breadcrumb" className="mb-4">
             <ol className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
@@ -213,6 +322,36 @@ export function ArticlePage({ id }: { id: string }) {
               <ChevronLeft className="w-4 h-4" />मागे जा
             </button>
             <div className="flex items-center gap-2 flex-wrap">
+              {/* Text Size Adjuster Controls */}
+              <div className="flex items-center gap-1 bg-gray-100 dark:bg-white/10 p-1 rounded-full border border-gray-200 dark:border-white/10 select-none">
+                <button
+                  type="button"
+                  onClick={() => changeFontSize(-0.1)}
+                  disabled={fontSizeScale <= 0.85}
+                  title="अक्षर लहान करा (A-)"
+                  className="px-2 py-0.5 text-xs font-bold rounded-full hover:bg-white dark:hover:bg-white/20 text-gray-700 dark:text-gray-300 transition-colors disabled:opacity-40 cursor-pointer"
+                >
+                  A-
+                </button>
+                <button
+                  type="button"
+                  onClick={resetFontSize}
+                  title="मूळ आकार (A)"
+                  className="px-2 py-0.5 text-xs font-bold rounded-full hover:bg-white dark:hover:bg-white/20 text-gray-700 dark:text-gray-300 transition-colors cursor-pointer"
+                >
+                  A
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeFontSize(0.1)}
+                  disabled={fontSizeScale >= 1.35}
+                  title="अक्षर मोठे करा (A+)"
+                  className="px-2.5 py-0.5 text-xs font-bold rounded-full hover:bg-white dark:hover:bg-white/20 text-gray-700 dark:text-gray-300 transition-colors disabled:opacity-40 cursor-pointer"
+                >
+                  A+
+                </button>
+              </div>
+
               <button
                 onClick={shareWhatsApp}
                 className="flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full text-xs font-bold transition-all shadow-sm active:scale-95"
@@ -225,7 +364,7 @@ export function ArticlePage({ id }: { id: string }) {
                 className="flex items-center gap-1.5 px-3 py-1.5 border border-gray-300 dark:border-gray-700 rounded-full text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
               >
                 <Copy className="w-3 h-3" />
-                {copied ? 'कॉपी झाले!' : 'लिंक कॉपी करा'}
+                {copied ? 'कॉपि झाले!' : 'लिंक कॉपी करा'}
               </button>
               <button
                 onClick={share}
@@ -263,6 +402,10 @@ export function ArticlePage({ id }: { id: string }) {
               <Clock className="w-4 h-4" />
               {formatLongDate(article.published_at)}
             </time>
+            <span className="flex items-center gap-1.5 text-brand-red font-semibold">
+              <BookOpen className="w-4 h-4" />
+              {getReadingTimeText(article.content, article.excerpt)}
+            </span>
             {article.author && (
               <span className="text-gray-600 dark:text-gray-400">
                 <strong>संपादक:</strong> {article.author}
