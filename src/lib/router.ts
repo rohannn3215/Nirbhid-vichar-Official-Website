@@ -10,7 +10,6 @@ export type Route =
   | { page: 'admin-articles' }
   | { page: 'admin-article-new' }
   | { page: 'admin-article-edit'; id: string }
-  | { page: 'admin-breaking' }
   | { page: 'admin-short-news' }
   | { page: 'admin-poster-news' }
   | { page: 'admin-pdfs' }
@@ -39,7 +38,7 @@ export function parsePathOrHash(pathname: string, hash: string): Route {
     if (parts[1] === 'articles' && parts[2] === 'new') return { page: 'admin-article-new' };
     if (parts[1] === 'articles' && parts[2] && parts[3] === 'edit') return { page: 'admin-article-edit', id: parts[2] };
     if (parts[1] === 'articles') return { page: 'admin-articles' };
-    if (parts[1] === 'breaking') return { page: 'admin-breaking' };
+    if (parts[1] === 'breaking') return { page: 'admin-dashboard' };
     if (parts[1] === 'short-news') return { page: 'admin-short-news' };
     if (parts[1] === 'poster-news') return { page: 'admin-poster-news' };
     if (parts[1] === 'pdfs') return { page: 'admin-pdfs' };

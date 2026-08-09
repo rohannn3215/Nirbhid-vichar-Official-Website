@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileText, Radio, Eye, TrendingUp, BarChart3, Users, MousePointerClick, Award, Globe } from 'lucide-react';
+import { FileText, Eye, TrendingUp, BarChart3, Users, MousePointerClick, Award, Globe } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
@@ -14,7 +14,6 @@ function PdfIcon({ className }: { className?: string }) {
 
 interface Stats {
   articles: number;
-  breaking: number;
   pdfs: number;
   categories: number;
   totalViews: number;
@@ -27,7 +26,7 @@ interface CategoryStat {
 }
 
 export function Dashboard() {
-  const [stats, setStats] = useState<Stats>({ articles: 0, breaking: 0, pdfs: 0, categories: 0, totalViews: 0 });
+  const [stats, setStats] = useState<Stats>({ articles: 0, pdfs: 0, categories: 0, totalViews: 0 });
   const [recent, setRecent] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [categoryStats, setCategoryStats] = useState<CategoryStat[]>([]);
@@ -35,9 +34,8 @@ export function Dashboard() {
 
   useEffect(() => {
     const load = async () => {
-      const [artRes, brkRes, pdfRes, catRes, recentRes, allArtRes] = await Promise.all([
+      const [artRes, pdfRes, catRes, recentRes, allArtRes] = await Promise.all([
         supabase.from('articles').select('id, views', { count: 'exact' }),
-        supabase.from('breaking_news').select('id', { count: 'exact' }).eq('is_active', true),
         supabase.from('news_pdfs').select('id', { count: 'exact' }).eq('is_active', true),
         supabase.from('categories').select('id', { count: 'exact' }),
         supabase.from('articles').select('*, categories(*)').order('created_at', { ascending: false }).limit(5),
@@ -47,7 +45,6 @@ export function Dashboard() {
       const totalViews = (artRes.data || []).reduce((sum, a) => sum + (a.views || 0), 0);
       setStats({
         articles: artRes.count || 0,
-        breaking: brkRes.count || 0,
         pdfs: pdfRes.count || 0,
         categories: catRes.count || 0,
         totalViews,
@@ -83,7 +80,7 @@ export function Dashboard() {
 
   const statCards = [
     { label: 'Total Articles', value: stats.articles, icon: FileText, color: '#e8192c', action: () => navigate('#/admin/articles') },
-    { label: 'Breaking News', value: stats.breaking, icon: Radio, color: '#dc2626', action: () => navigate('#/admin/breaking') },
+    { label: 'Categories', value: stats.categories, icon: BarChart3, color: '#dc2626', action: () => navigate('#/admin/categories') },
     { label: 'E-Paper PDF', value: stats.pdfs, icon: PdfIcon, color: '#059669', action: () => navigate('#/admin/pdfs') },
     { label: 'Total Views', value: stats.totalViews, icon: Eye, color: '#7c3aed', action: () => {} },
   ];
@@ -313,9 +310,9 @@ export function Dashboard() {
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Published Articles</p>
           </div>
           <div className="text-center p-4 rounded-xl bg-white/50 dark:bg-white/5">
-            <Radio className="w-6 h-6 text-brand-red mx-auto mb-2" />
-            <p className="text-2xl font-black text-gray-900 dark:text-white">{stats.breaking.toLocaleString('en-IN')}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Active Breaking News</p>
+            <BarChart3 className="w-6 h-6 text-brand-red mx-auto mb-2" />
+            <p className="text-2xl font-black text-gray-900 dark:text-white">{stats.categories.toLocaleString('en-IN')}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Active Categories</p>
           </div>
           <div className="text-center p-4 rounded-xl bg-white/50 dark:bg-white/5">
             <TrendingUp className="w-6 h-6 text-brand-red mx-auto mb-2" />

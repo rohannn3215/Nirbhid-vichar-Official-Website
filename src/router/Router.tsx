@@ -24,7 +24,6 @@ import { AdminLogin } from '../pages/AdminLogin';
 import { Dashboard } from '../pages/admin/Dashboard';
 import { ArticleList } from '../pages/admin/ArticleList';
 import { ArticleEditor } from '../pages/admin/ArticleEditor';
-import { BreakingNewsManager } from '../pages/admin/BreakingNewsManager';
 import { PDFManager } from '../pages/admin/PDFManager';
 import { CategoryManager } from '../pages/admin/CategoryManager';
 import { ShortNewsManager } from '../pages/admin/ShortNewsManager';
@@ -35,7 +34,6 @@ const ADMIN_PAGES = [
   'admin-articles',
   'admin-article-new',
   'admin-article-edit',
-  'admin-breaking',
   'admin-short-news',
   'admin-poster-news',
   'admin-pdfs',
@@ -66,7 +64,6 @@ function AdminPages() {
   if (route.page === 'admin-articles')     return <ArticleList />;
   if (route.page === 'admin-article-new')  return <ArticleEditor />;
   if (route.page === 'admin-article-edit') return <ArticleEditor articleId={route.id} />;
-  if (route.page === 'admin-breaking')     return <BreakingNewsManager />;
   if (route.page === 'admin-short-news')   return <ShortNewsManager />;
   if (route.page === 'admin-poster-news')  return <PosterNewsManager />;
   if (route.page === 'admin-pdfs')         return <PDFManager />;
