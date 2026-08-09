@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { navigate } from '../lib/router';
 import type { PosterNewsItem } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { registerPosterNewsView } from '../lib/analytics';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 function formatDate(iso: string) {
@@ -75,7 +76,7 @@ export function PosterNewsPage() {
     const poster = posters[currentIndex];
     if (viewedIds.has(poster.id)) return;
     setViewedIds(prev => new Set(prev).add(poster.id));
-    supabase.from('poster_news').update({ views: poster.views + 1 }).eq('id', poster.id).then();
+    registerPosterNewsView(poster.id);
   }, [currentIndex, posters, viewedIds]);
 
   const scrollToIndex = useCallback((idx: number) => {

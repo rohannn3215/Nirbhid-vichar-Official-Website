@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { ChevronUp, ChevronDown, Clock, Eye, Share2, ArrowLeft } from 'lucide-react';
+import { ChevronUp, ChevronDown, Clock, Share2, ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { navigate, getArticleUrl } from '../lib/router';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
+import { registerArticleView, registerShortNewsView } from '../lib/analytics';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -143,10 +144,10 @@ export function ShortNewsPage() {
     if (viewedIds.has(item.id)) return;
     setViewedIds(prev => new Set(prev).add(item.id));
     if (item.type === 'article' && item.articleId) {
-      supabase.from('articles').update({ views: item.views + 1 }).eq('id', item.articleId).then();
+      registerArticleView(item.articleId);
     } else if (item.type === 'short') {
       const snId = item.id.replace('sn-', '');
-      supabase.from('short_news').update({ views: item.views + 1 }).eq('id', snId).then();
+      registerShortNewsView(snId);
     }
   }, [currentIndex, feed, viewedIds]);
 
@@ -249,7 +250,6 @@ export function ShortNewsPage() {
               <div className="flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-4 text-gray-400 text-xs">
                   <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{formatDate(item.date)}</span>
-                  <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" />{item.views} Views</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => shareItem(item)} className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors" title="शेअर करा">

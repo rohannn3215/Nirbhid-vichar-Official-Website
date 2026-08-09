@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { Clock, Eye, Share2, Bookmark, ChevronLeft, Copy, MessageCircle } from 'lucide-react';
+import { Clock, Share2, Bookmark, ChevronLeft, Copy, MessageCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { NewsCard } from '../components/NewsCard';
 import { AdSlot } from '../components/AdSlot';
@@ -8,6 +8,7 @@ import type { ArticleWithCategory } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { TrustedPartners } from '../components/TrustedPartners';
 import { injectJsonLd, generateNewsArticleSchema, generateBreadcrumbSchema } from '../lib/seo';
+import { registerArticleView } from '../lib/analytics';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 const DAYS_MR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -48,7 +49,7 @@ export function ArticlePage({ id }: { id: string }) {
       if (data) {
         const art = data as ArticleWithCategory;
         setArticle(art);
-        await supabase.from('articles').update({ views: (data.views || 0) + 1 }).eq('id', id);
+        registerArticleView(id);
 
         // Inject Google NewsArticle Schema
         injectJsonLd(
@@ -262,10 +263,6 @@ export function ArticlePage({ id }: { id: string }) {
               <Clock className="w-4 h-4" />
               {formatLongDate(article.published_at)}
             </time>
-            <span className="flex items-center gap-1.5">
-              <Eye className="w-4 h-4" />
-              {article.views} Views
-            </span>
             {article.author && (
               <span className="text-gray-600 dark:text-gray-400">
                 <strong>संपादक:</strong> {article.author}
