@@ -11,7 +11,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator).*"
+          "value": ".*(facebookexternalhit|whatsapp|WhatsApp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator).*"
         }
       ],
       "destination": "/api/og?id=:id"

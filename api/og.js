@@ -10,7 +10,7 @@ const DEFAULT_LOGO = `${BASE_URL}/images/logo.png`;
 function isSocialBot(userAgent) {
   if (!userAgent) return false;
   const isMozillaBrowser = /mozilla/i.test(userAgent) && /applewebkit|chrome|safari|firefox|edge/i.test(userAgent);
-  const isExplicitCrawler = /facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator/i.test(userAgent);
+  const isExplicitCrawler = /facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator/i.test(userAgent);
   if (isExplicitCrawler) return true;
   if (isMozillaBrowser) return false;
   return true;
@@ -82,7 +82,13 @@ export default async function handler(req, res) {
   const description = article
     ? article.excerpt || stripHtml(article.content).slice(0, 200)
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
-  const imageUrl = article?.image_url || DEFAULT_LOGO;
+  
+  let imageUrl = DEFAULT_LOGO;
+  if (article && article.image_url) {
+    imageUrl = article.image_url.startsWith('http')
+      ? article.image_url
+      : `${BASE_URL}${article.image_url.startsWith('/') ? '' : '/'}${article.image_url}`;
+  }
   const canonicalUrl = id ? `${BASE_URL}/article/${id}` : BASE_URL;
 
   const html = `<!doctype html>

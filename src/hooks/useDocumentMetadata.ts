@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { updateMetaTag, updateLinkTag, getCanonicalUrl, formatTitle } from '../lib/seo';
+import { updateMetaTag, updateLinkTag, getCanonicalUrl, formatTitle, DEFAULT_IMAGE, BASE_URL } from '../lib/seo';
 
 export interface MetadataOptions {
   title?: string;
@@ -36,7 +36,11 @@ export function useDocumentMetadata(
 
     const resolvedTitle = formatTitle(opts.title, opts.pageType);
     const resolvedDesc = opts.description || 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
-    const resolvedImage = opts.imageUrl || 'https://nirbhidvichar.com/images/logo.png';
+    
+    let resolvedImage = opts.imageUrl || DEFAULT_IMAGE;
+    if (resolvedImage && !resolvedImage.startsWith('http')) {
+      resolvedImage = `${BASE_URL}${resolvedImage.startsWith('/') ? '' : '/'}${resolvedImage}`;
+    }
     const canonicalUrl = getCanonicalUrl(opts.canonicalPath);
 
     // 1. Title

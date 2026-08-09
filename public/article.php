@@ -29,7 +29,12 @@ if (!empty($id)) {
 $title = $article ? htmlspecialchars($article['title'] . " | " . $siteName) : "Latest Marathi News | " . $siteName;
 $descText = $article ? ($article['excerpt'] ? $article['excerpt'] : strip_tags($article['content'])) : "महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट.";
 $description = htmlspecialchars(mb_substr($descText, 0, 200));
-$imageUrl = htmlspecialchars($article && !empty($article['image_url']) ? $article['image_url'] : $defaultLogo);
+
+$rawImage = $article && !empty($article['image_url']) ? $article['image_url'] : $defaultLogo;
+if (!empty($rawImage) && strpos($rawImage, 'http') !== 0) {
+    $rawImage = $baseUrl . (strpos($rawImage, '/') === 0 ? '' : '/') . $rawImage;
+}
+$imageUrl = htmlspecialchars($rawImage);
 $canonicalUrl = $id ? "$baseUrl/article/$id" : $baseUrl;
 
 // Detect crawler vs human browser
@@ -38,7 +43,7 @@ $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 function isSocialCrawler($ua) {
     if (empty($ua)) return false;
     // Explicit crawlers
-    if (preg_match('/(facebookexternalhit|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator)/i', $ua)) {
+    if (preg_match('/(facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator)/i', $ua)) {
         return true;
     }
     // Real mobile/desktop browser sends Mozilla/5.0 + AppleWebKit/Chrome/Safari
