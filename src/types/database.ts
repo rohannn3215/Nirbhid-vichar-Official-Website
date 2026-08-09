@@ -91,6 +91,31 @@ export interface Database {
         Insert: Omit<Database['public']['Tables']['poster_news']['Row'], 'id' | 'created_at' | 'views'> & { id?: string; created_at?: string; views?: number };
         Update: Partial<Database['public']['Tables']['poster_news']['Insert']>;
       };
+      featured_partners: {
+        Row: {
+          id: string;
+          business_name: string;
+          category: string;
+          logo: string;
+          poster: string;
+          tagline: string | null;
+          description: string | null;
+          website: string | null;
+          phone: string | null;
+          whatsapp: string | null;
+          maps: string | null;
+          priority: number;
+          start_date: string | null;
+          end_date: string | null;
+          is_active: boolean;
+          click_count: number;
+          view_count: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<Database['public']['Tables']['featured_partners']['Row'], 'id' | 'created_at' | 'updated_at' | 'click_count' | 'view_count'> & { id?: string; created_at?: string; updated_at?: string; click_count?: number; view_count?: number };
+        Update: Partial<Database['public']['Tables']['featured_partners']['Insert']>;
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -105,3 +130,4 @@ export type NewsPdf = Database['public']['Tables']['news_pdfs']['Row'];
 
 export type ArticleWithCategory = Article & { categories: Category | null };
 export type PosterNewsItem = Database['public']['Tables']['poster_news']['Row'];
+export type FeaturedPartner = Database['public']['Tables']['featured_partners']['Row'];

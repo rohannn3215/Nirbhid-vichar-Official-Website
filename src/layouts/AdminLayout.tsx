@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   LayoutDashboard, FileText,
-  Tag, LogOut, Menu, X, ExternalLink, ChevronRight, Sun, Moon, Zap, Image, Plus
+  Tag, LogOut, Menu, X, ExternalLink, ChevronRight, Sun, Moon, Zap, Image, Plus, Award
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { navigate } from '../lib/router';
@@ -19,12 +19,13 @@ function PdfIcon({ className }: { className?: string }) {
 }
 
 const NAV_ITEMS = [
-  { icon: LayoutDashboard, label: 'Dashboard',      hash: '#/admin',              pages: ['admin-dashboard'] as Route['page'][] },
-  { icon: FileText,        label: 'Articles',       hash: '#/admin/articles',     pages: ['admin-articles', 'admin-article-new', 'admin-article-edit'] as Route['page'][] },
-  { icon: Zap,             label: 'Short News',     hash: '#/admin/short-news',   pages: ['admin-short-news'] as Route['page'][] },
-  { icon: Image,           label: 'Poster News',    hash: '#/admin/poster-news',  pages: ['admin-poster-news'] as Route['page'][] },
-  { icon: PdfIcon,         label: 'E-Paper PDF',    hash: '#/admin/pdfs',         pages: ['admin-pdfs'] as Route['page'][] },
-  { icon: Tag,             label: 'Categories',     hash: '#/admin/categories',   pages: ['admin-categories'] as Route['page'][] },
+  { icon: LayoutDashboard, label: 'Dashboard',         hash: '#/admin',              pages: ['admin-dashboard'] as Route['page'][] },
+  { icon: FileText,        label: 'Articles',          hash: '#/admin/articles',     pages: ['admin-articles', 'admin-article-new', 'admin-article-edit'] as Route['page'][] },
+  { icon: Zap,             label: 'Short News',        hash: '#/admin/short-news',   pages: ['admin-short-news'] as Route['page'][] },
+  { icon: Image,           label: 'Poster News',       hash: '#/admin/poster-news',  pages: ['admin-poster-news'] as Route['page'][] },
+  { icon: Award,           label: 'Featured Partners', hash: '#/admin/partners',     pages: ['admin-partners'] as Route['page'][] },
+  { icon: PdfIcon,         label: 'E-Paper PDF',       hash: '#/admin/pdfs',         pages: ['admin-pdfs'] as Route['page'][] },
+  { icon: Tag,             label: 'Categories',        hash: '#/admin/categories',   pages: ['admin-categories'] as Route['page'][] },
 ];
 
 const PAGE_LABELS: Partial<Record<Route['page'], string>> = {
@@ -34,6 +35,7 @@ const PAGE_LABELS: Partial<Record<Route['page'], string>> = {
   'admin-article-edit': 'Edit News',
   'admin-short-news':   'Short News',
   'admin-poster-news':  'Poster News',
+  'admin-partners':     'Featured Partners',
   'admin-pdfs':         'E-Paper PDF',
   'admin-categories':   'Categories',
 };

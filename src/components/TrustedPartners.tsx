@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, ChevronRight } from 'lucide-react';
 import { navigate } from '../lib/router';
+import { supabase } from '../lib/supabase';
 
 // Data interface
 export interface PartnerBusiness {
@@ -136,10 +137,44 @@ const MOCK_PARTNERS: PartnerBusiness[] = [
 ];
 
 export function TrustedPartners() {
-  const [partners] = useState<PartnerBusiness[]>(MOCK_PARTNERS);
+  const [partners, setPartners] = useState<PartnerBusiness[]>(MOCK_PARTNERS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from('featured_partners')
+      .select('*')
+      .eq('is_active', true)
+      .order('priority', { ascending: true })
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          const mapped: PartnerBusiness[] = data.map((d: any) => ({
+            id: d.id,
+            businessName: d.business_name,
+            category: d.category || 'Local Business',
+            logo: d.logo || '🏢',
+            poster: d.poster,
+            tagline: d.tagline || '',
+            description: d.description || '',
+            website: d.website || '#',
+            phone: d.phone || '',
+            whatsapp: d.whatsapp || '',
+            maps: d.maps || '',
+            priority: d.priority || 1,
+            startDate: d.start_date || '',
+            endDate: d.end_date || '',
+            isActive: d.is_active,
+            clickCount: d.click_count || 0,
+            viewCount: d.view_count || 0,
+            createdAt: d.created_at,
+            updatedAt: d.updated_at,
+          }));
+          setPartners(mapped);
+        }
+      });
+  }, []);
 
   // Filter only active partners and sort by priority
   const activePartners = partners.filter(p => p.isActive).sort((a, b) => a.priority - b.priority);

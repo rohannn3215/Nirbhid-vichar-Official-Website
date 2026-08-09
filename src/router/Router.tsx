@@ -28,6 +28,7 @@ import { PDFManager } from '../pages/admin/PDFManager';
 import { CategoryManager } from '../pages/admin/CategoryManager';
 import { ShortNewsManager } from '../pages/admin/ShortNewsManager';
 import { PosterNewsManager } from '../pages/admin/PosterNewsManager';
+import { FeaturedPartnersManager } from '../pages/admin/FeaturedPartnersManager';
 
 const ADMIN_PAGES = [
   'admin-dashboard',
@@ -36,6 +37,7 @@ const ADMIN_PAGES = [
   'admin-article-edit',
   'admin-short-news',
   'admin-poster-news',
+  'admin-partners',
   'admin-pdfs',
   'admin-categories',
 ] as const;
@@ -66,6 +68,7 @@ function AdminPages() {
   if (route.page === 'admin-article-edit') return <ArticleEditor articleId={route.id} />;
   if (route.page === 'admin-short-news')   return <ShortNewsManager />;
   if (route.page === 'admin-poster-news')  return <PosterNewsManager />;
+  if (route.page === 'admin-partners')     return <FeaturedPartnersManager />;
   if (route.page === 'admin-pdfs')         return <PDFManager />;
   if (route.page === 'admin-categories')   return <CategoryManager />;
   return <Dashboard />;

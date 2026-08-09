@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, ArrowLeft, Share2, Globe, Phone, MessageSqua
 import { navigate } from '../lib/router';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 
+import { supabase } from '../lib/supabase';
+
 // Partner business interface
 interface PartnerBusiness {
   id: string;
@@ -124,11 +126,40 @@ export function PartnersPage() {
     );
   }, []);
 
-  const [partners] = useState<PartnerBusiness[]>(MOCK_PARTNERS.filter(p => p.isActive));
+  const [partners, setPartners] = useState<PartnerBusiness[]>(MOCK_PARTNERS.filter(p => p.isActive));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const isProgrammaticScrollRef = useRef(false);
+
+  useEffect(() => {
+    supabase
+      .from('featured_partners')
+      .select('*')
+      .eq('is_active', true)
+      .order('priority', { ascending: true })
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          const mapped: PartnerBusiness[] = data.map((d: any) => ({
+            id: d.id,
+            businessName: d.business_name,
+            category: d.category || 'Local Business',
+            logo: d.logo || '🏢',
+            poster: d.poster,
+            tagline: d.tagline || '',
+            description: d.description || '',
+            website: d.website || '#',
+            phone: d.phone || '',
+            whatsapp: d.whatsapp || '',
+            maps: d.maps || '',
+            priority: d.priority || 1,
+            isActive: d.is_active,
+            createdAt: d.created_at,
+          }));
+          setPartners(mapped);
+        }
+      });
+  }, []);
 
   // Listen for Escape key to close lightbox
   useEffect(() => {

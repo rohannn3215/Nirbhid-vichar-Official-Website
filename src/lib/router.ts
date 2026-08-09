@@ -14,6 +14,7 @@ export type Route =
   | { page: 'admin-poster-news' }
   | { page: 'admin-pdfs' }
   | { page: 'admin-categories' }
+  | { page: 'admin-partners' }
   | { page: 'privacy-policy' }
   | { page: 'terms-conditions' }
   | { page: 'disclaimer' }
@@ -43,6 +44,7 @@ export function parsePathOrHash(pathname: string, hash: string): Route {
     if (parts[1] === 'poster-news') return { page: 'admin-poster-news' };
     if (parts[1] === 'pdfs') return { page: 'admin-pdfs' };
     if (parts[1] === 'categories') return { page: 'admin-categories' };
+    if (parts[1] === 'partners') return { page: 'admin-partners' };
     return { page: 'admin-dashboard' };
   }
   if (parts[0] === 'category' && parts[1]) return { page: 'category', slug: parts[1] };
