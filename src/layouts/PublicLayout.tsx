@@ -3,6 +3,7 @@ import { BreakingTicker } from '../components/BreakingTicker';
 import { Footer } from '../components/Footer';
 import { SocialOverlay } from '../components/SocialOverlay';
 import { AdSlot } from '../components/AdSlot';
+import { NotificationOptIn } from '../components/NotificationOptIn';
 
 interface PublicLayoutProps {
   children: React.ReactNode;
@@ -25,6 +26,7 @@ export function PublicLayout({ children, activeSlug }: PublicLayoutProps) {
       </div>
       <Footer />
       <SocialOverlay />
+      <NotificationOptIn />
     </div>
   );
 }

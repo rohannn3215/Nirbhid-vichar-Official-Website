@@ -1,10 +1,11 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2 } from 'lucide-react';
+import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2, Bell } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import { RichTextEditor } from '../../components/RichTextEditor';
 import type { Category } from '../../types/database';
 import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
+import { sendPushNotification } from '../../lib/pushNotifications';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -34,6 +35,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [sendPush, setSendPush] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(!!articleId);
@@ -55,7 +57,11 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       form.title !== initialForm.title ||
       form.content !== initialForm.content ||
       form.excerpt !== initialForm.excerpt ||
-      form.image_url !== initialForm.image_url
+      form.image_url !== initialForm.image_url ||
+      form.author !== initialForm.author ||
+      form.is_featured !== initialForm.is_featured ||
+      form.is_breaking !== initialForm.is_breaking ||
+      JSON.stringify(form.category_ids.sort()) !== JSON.stringify(initialForm.category_ids.sort())
     );
   }, [form, initialForm, articleId, saving, deleting]);
 
@@ -184,6 +190,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       published_at: new Date(form.published_at).toISOString(), updated_at: new Date().toISOString(),
     };
     try {
+      let targetId = articleId;
       if (articleId) {
         const { error: err } = await supabase.from('articles').update(payload).eq('id', articleId);
         if (err) throw err;
@@ -192,7 +199,24 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
         const { data, error: err } = await supabase.from('articles').insert(payload).select().maybeSingle();
         if (err) throw err;
         setSuccess('News article added successfully!');
-        if (data) setTimeout(() => navigate(`#/admin/articles/${data.id}/edit`), 1000);
+        if (data) {
+          targetId = data.id;
+          setTimeout(() => navigate(`#/admin/articles/${data.id}/edit`), 1000);
+        }
+      }
+
+      if (sendPush && targetId) {
+        const pushRes = await sendPushNotification({
+          title: form.title,
+          excerpt: form.excerpt,
+          image_url: form.image_url,
+          articleId: targetId,
+        });
+        if (pushRes.success) {
+          setSuccess(prev => prev + ' 🔔 Notification sent!');
+        } else if (pushRes.error) {
+          setError(`Saved, but notification error: ${pushRes.error}`);
+        }
       }
     } catch (err: unknown) {
       setError('Error while saving: ' + ((err as any)?.message || (err as any)?.details || 'Unknown error'));
@@ -349,6 +373,25 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
               <input type="text" value={form.tags} onChange={e => setForm(prev => ({ ...prev, tags: e.target.value }))}
                 placeholder="politics, election, mumbai" className={inputClass} />
             </div>
+          </div>
+
+          {/* Web Push Notification Option */}
+          <div className="rounded-2xl p-5 bg-red-50/60 dark:bg-brand-red/10 border border-brand-red/30">
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={sendPush}
+                onChange={e => setSendPush(e.target.checked)}
+                className="w-4 h-4 text-brand-red rounded border-gray-300 focus:ring-brand-red cursor-pointer"
+              />
+              <span className="flex items-center gap-2 text-sm font-bold text-gray-900 dark:text-white">
+                <Bell className="w-4 h-4 text-brand-red animate-pulse" />
+                वाचकांना पुश नोटिफिकेशन पाठवा
+              </span>
+            </label>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 pl-7 leading-relaxed">
+              प्रसिद्ध केल्यावर सर्व सबस्क्राईब केलेल्या वाचकांच्या मोबाईलवर या बातमीचे नोटिफिकेशन पाठवले जाईल.
+            </p>
           </div>
         </div>
       </div>

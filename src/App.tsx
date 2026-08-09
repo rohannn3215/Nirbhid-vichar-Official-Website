@@ -1,12 +1,17 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Router } from './router/Router';
 import { SplashLoader } from './components/SplashLoader';
+import { initOneSignal } from './lib/pushNotifications';
 
 export default function App() {
   const [splashDone, setSplashDone] = useState(false);
   const handleSplashComplete = useCallback(() => setSplashDone(true), []);
+
+  useEffect(() => {
+    initOneSignal();
+  }, []);
 
   return (
     <ThemeProvider>

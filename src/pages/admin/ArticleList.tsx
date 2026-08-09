@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, Eye, Star, Zap, Search } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, Star, Zap, Search, Bell } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
+import { sendPushNotification } from '../../lib/pushNotifications';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -15,6 +16,7 @@ export function ArticleList() {
   const [articles, setArticles] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [pushing, setPushing] = useState<string | null>(null);
   const [search, setSearch] = useState('');
 
   const loadArticles = async () => {
@@ -32,6 +34,23 @@ export function ArticleList() {
     await supabase.from('articles').delete().eq('id', id);
     setArticles(prev => prev.filter(a => a.id !== id));
     setDeleting(null);
+  };
+
+  const handleSendPush = async (article: ArticleWithCategory) => {
+    if (!confirm(`"${article.title}" या बातमीचे पुश नोटिफिकेशन सर्वांना पाठवायचे आहे का?`)) return;
+    setPushing(article.id);
+    const res = await sendPushNotification({
+      title: article.title,
+      excerpt: article.excerpt || undefined,
+      image_url: article.image_url || undefined,
+      articleId: article.id,
+    });
+    setPushing(null);
+    if (res.success) {
+      alert('🔔 नोटिफिकेशन यशस्वीरित्या पाठवले गेले!');
+    } else {
+      alert(`त्रुटी: ${res.error || 'नोटिफिकेशन पाठवता आले नाही'}`);
+    }
   };
 
   const toggleFeatured = async (id: string, current: boolean) => {
@@ -141,6 +160,10 @@ export function ArticleList() {
                     <td className="px-4 py-3 text-gray-500 dark:text-gray-400 text-sm whitespace-nowrap">{formatDate(article.published_at)}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
+                        <button onClick={() => handleSendPush(article)} disabled={pushing === article.id}
+                          className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-brand-red transition-colors disabled:opacity-50" title="नोटिफिकेशन पाठवा">
+                          {pushing === article.id ? <span className="w-4 h-4 border-2 border-brand-red/30 border-t-brand-red rounded-full animate-spin"></span> : <Bell className="w-4 h-4" />}
+                        </button>
                         <button onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}
                           className="p-1.5 rounded-lg hover:bg-brand-red/10 text-brand-red transition-colors" title="Edit">
                           <Edit className="w-4 h-4" />
