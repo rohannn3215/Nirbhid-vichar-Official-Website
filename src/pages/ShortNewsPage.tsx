@@ -42,8 +42,8 @@ import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
 
 export function ShortNewsPage() {
   useDocumentMetadata({
-    title: 'Inshort News',
-    description: 'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी Inshort स्वरूपात जलद वाचा.',
+    title: 'Short News',
+    description: 'महाराष्ट्रातील आणि देशातील महत्वाच्या घडामोडी Short News स्वरूपात जलद वाचा.',
     canonicalPath: '#/short-news',
   });
 
@@ -52,7 +52,7 @@ export function ShortNewsPage() {
       'breadcrumb-jsonld',
       generateBreadcrumbSchema([
         { name: 'मुख्यपृष्ठ', url: '/' },
-        { name: 'Inshort', url: '/#/short-news' },
+        { name: 'Short News', url: '/#/short-news' },
       ])
     );
   }, []);
@@ -99,7 +99,7 @@ export function ShortNewsPage() {
         headline: s.headline,
         summary: s.summary,
         image_url: s.image_url,
-        source: s.source || 'Inshort',
+        source: s.source || 'Short News',
         views: s.views || 0,
         date: s.created_at,
       }));
@@ -215,7 +215,7 @@ export function ShortNewsPage() {
         </button>
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 bg-brand-red rounded-full animate-pulse"></span>
-          <h1 className="text-white font-black text-base">Inshort</h1>
+          <h1 className="text-white font-black text-base">Short News</h1>
         </div>
         <div className="text-gray-500 text-sm font-medium tabular-nums">{currentIndex + 1} / {feed.length}</div>
       </div>

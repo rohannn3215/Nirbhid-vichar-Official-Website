@@ -1,6 +1,7 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { Plus, Trash2, Zap, Eye, X, Upload } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 
 interface ShortNewsItem {
   id: string;
@@ -25,11 +26,35 @@ export function ShortNewsManager() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [showExitModal, setShowExitModal] = useState(false);
   const imgInputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState({
     headline: '', summary: '', image_url: '', source: '',
   });
+
+  const isDirty = useMemo(() => {
+    return showForm && (form.headline.trim() !== '' || form.summary.trim() !== '' || form.image_url !== '');
+  }, [showForm, form]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isDirty]);
+
+  const toggleForm = () => {
+    if (showForm && isDirty) {
+      setShowExitModal(true);
+    } else {
+      setShowForm(!showForm);
+    }
+  };
 
   const load = async () => {
     const { data } = await supabase.from('short_news').select('*').order('display_order');
@@ -65,12 +90,12 @@ export function ShortNewsManager() {
     if (data) setItems(prev => [data as ShortNewsItem, ...prev]);
     setForm({ headline: '', summary: '', image_url: '', source: '' });
     setShowForm(false);
-    setMessage('Inshort added successfully!');
+    setMessage('Short news added successfully!');
     setTimeout(() => setMessage(''), 3000);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this Inshort?')) return;
+    if (!confirm('Are you sure you want to delete this Short news item?')) return;
     await supabase.from('short_news').delete().eq('id', id);
     setItems(prev => prev.filter(i => i.id !== id));
   };
@@ -84,13 +109,13 @@ export function ShortNewsManager() {
     <div className="max-w-4xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">Inshort</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">Manage Inshorts-style short news</p>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">Short News</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Manage Short News articles</p>
         </div>
-        <button onClick={() => setShowForm(!showForm)}
+        <button onClick={toggleForm}
           className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          {showForm ? 'Cancel' : 'Add Inshort'}
+          {showForm ? 'Cancel' : 'Add Short News'}
         </button>
       </div>
 
@@ -102,12 +127,12 @@ export function ShortNewsManager() {
           <div>
             <label className={labelClass}>Headline *</label>
             <input type="text" value={form.headline} onChange={e => setForm(prev => ({ ...prev, headline: e.target.value }))}
-              placeholder="Inshort headline..." className={inputClass + " font-bold"} />
+              placeholder="Short news headline..." className={inputClass + " font-bold"} />
           </div>
           <div>
             <label className={labelClass}>Summary *</label>
             <textarea value={form.summary} onChange={e => setForm(prev => ({ ...prev, summary: e.target.value }))}
-              placeholder="Inshort summary (60-80 words)..." rows={3} className={inputClass + " resize-none"} />
+              placeholder="Short news summary (60-80 words)..." rows={3} className={inputClass + " resize-none"} />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -142,7 +167,7 @@ export function ShortNewsManager() {
       ) : items.length === 0 ? (
         <div className="text-center py-16 rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10">
           <Zap className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <p className="text-gray-400 dark:text-gray-500 text-lg">No Inshort news available</p>
+          <p className="text-gray-400 dark:text-gray-500 text-lg">No Short News available</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -168,6 +193,16 @@ export function ShortNewsManager() {
           ))}
         </div>
       )}
+
+      <UnsavedChangesModal
+        isOpen={showExitModal}
+        onStay={() => setShowExitModal(false)}
+        onExit={() => {
+          setShowExitModal(false);
+          setForm({ headline: '', summary: '', image_url: '', source: '' });
+          setShowForm(false);
+        }}
+      />
     </div>
   );
 }

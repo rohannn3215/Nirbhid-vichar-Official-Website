@@ -45,7 +45,7 @@ export function Footer() {
             <FooterHeading>महत्त्वाचे दुवे (Quick Links)</FooterHeading>
             <ul className="grid grid-cols-2 gap-2 text-sm text-gray-400">
               <li><a href="/#/epaper" className="hover:text-brand-red transition-colors">साप्ताहिक E-Paper</a></li>
-              <li><a href="/#/short-news" className="hover:text-brand-red transition-colors">Inshort बातम्या</a></li>
+              <li><a href="/#/short-news" className="hover:text-brand-red transition-colors">Short News बातम्या</a></li>
               <li><a href="/#/poster-news" className="hover:text-brand-red transition-colors">Poster News</a></li>
               <li><a href="/#/partners" className="hover:text-brand-red transition-colors">Featured Partners</a></li>
               <li><a href="/#/about-us" className="hover:text-brand-red transition-colors">आमच्याबद्दल (About Us)</a></li>

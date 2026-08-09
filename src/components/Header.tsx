@@ -84,7 +84,7 @@ export function Header({ currentSlug }: HeaderProps) {
   const navItems = [
     ...categories.map(c => ({ label: c.name, slug: c.slug, action: () => c.slug === 'mukhyaprastha' ? navigate('#/') : navigate(`#/category/${c.slug}`) })),
     { label: 'E-Paper', slug: 'epaper', action: () => navigate('#/epaper') },
-    { label: 'Inshort', slug: 'short-news', action: () => navigate('#/short-news') },
+    { label: 'Short News', slug: 'short-news', action: () => navigate('#/short-news') },
     { label: 'Poster News', slug: 'poster-news', action: () => navigate('#/poster-news') },
   ];
 

@@ -1,7 +1,8 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { Plus, Trash2, Image, X, Upload, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import type { PosterNewsItem } from '../../types/database';
+import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 
 const cardClass = "rounded-2xl p-5 bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10";
 const inputClass = "w-full px-3 py-2.5 rounded-xl bg-white/60 dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red text-sm transition-all";
@@ -14,9 +15,33 @@ export function PosterNewsManager() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [showExitModal, setShowExitModal] = useState(false);
   const imgRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState({ headline: '', summary: '', image_url: '' });
+
+  const isDirty = useMemo(() => {
+    return showForm && (form.headline.trim() !== '' || form.summary.trim() !== '' || form.image_url !== '');
+  }, [showForm, form]);
+
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isDirty]);
+
+  const toggleForm = () => {
+    if (showForm && isDirty) {
+      setShowExitModal(true);
+    } else {
+      setShowForm(!showForm);
+    }
+  };
 
   const load = async () => {
     const { data } = await supabase.from('poster_news').select('*').order('created_at', { ascending: false });
@@ -76,7 +101,7 @@ export function PosterNewsManager() {
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">Poster News</h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm">Create visual posters with custom headlines</p>
         </div>
-        <button onClick={() => setShowForm(!showForm)}
+        <button onClick={toggleForm}
           className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           {showForm ? 'Cancel' : 'Add Poster'}
@@ -132,7 +157,7 @@ export function PosterNewsManager() {
               className="px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold text-sm hover:bg-brand-red-dark transition-colors disabled:opacity-60 shadow-lg shadow-brand-red/20">
               Add
             </button>
-            <button onClick={() => setShowForm(false)}
+            <button onClick={toggleForm}
               className="px-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors">
               Cancel
             </button>
@@ -179,6 +204,16 @@ export function PosterNewsManager() {
           ))}
         </div>
       )}
+
+      <UnsavedChangesModal
+        isOpen={showExitModal}
+        onStay={() => setShowExitModal(false)}
+        onExit={() => {
+          setShowExitModal(false);
+          setForm({ headline: '', summary: '', image_url: '' });
+          setShowForm(false);
+        }}
+      />
     </div>
   );
 }

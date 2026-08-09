@@ -21,7 +21,7 @@ function PdfIcon({ className }: { className?: string }) {
 const NAV_ITEMS = [
   { icon: LayoutDashboard, label: 'Dashboard',      hash: '#/admin',              pages: ['admin-dashboard'] as Route['page'][] },
   { icon: FileText,        label: 'Articles',       hash: '#/admin/articles',     pages: ['admin-articles', 'admin-article-new', 'admin-article-edit'] as Route['page'][] },
-  { icon: Zap,             label: 'Inshort',        hash: '#/admin/short-news',   pages: ['admin-short-news'] as Route['page'][] },
+  { icon: Zap,             label: 'Short News',     hash: '#/admin/short-news',   pages: ['admin-short-news'] as Route['page'][] },
   { icon: Image,           label: 'Poster News',    hash: '#/admin/poster-news',  pages: ['admin-poster-news'] as Route['page'][] },
   { icon: PdfIcon,         label: 'E-Paper PDF',    hash: '#/admin/pdfs',         pages: ['admin-pdfs'] as Route['page'][] },
   { icon: Tag,             label: 'Categories',     hash: '#/admin/categories',   pages: ['admin-categories'] as Route['page'][] },
@@ -32,7 +32,7 @@ const PAGE_LABELS: Partial<Record<Route['page'], string>> = {
   'admin-articles':     'Articles',
   'admin-article-new':  'Upload News',
   'admin-article-edit': 'Edit News',
-  'admin-short-news':   'Inshort',
+  'admin-short-news':   'Short News',
   'admin-poster-news':  'Poster News',
   'admin-pdfs':         'E-Paper PDF',
   'admin-categories':   'Categories',

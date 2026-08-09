@@ -1,9 +1,10 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useMemo } from 'react';
 import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import { RichTextEditor } from '../../components/RichTextEditor';
 import type { Category } from '../../types/database';
+import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -28,6 +29,7 @@ const cardClass = "rounded-2xl p-5 bg-white/60 dark:bg-white/5 backdrop-blur-xl 
 
 export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [form, setForm] = useState<FormData>(EMPTY_FORM);
+  const [initialForm, setInitialForm] = useState<FormData | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -35,6 +37,68 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(!!articleId);
+  const [showExitModal, setShowExitModal] = useState(false);
+  const pendingNavRef = useRef<(() => void) | null>(null);
+
+  const isDirty = useMemo(() => {
+    if (saving || deleting) return false;
+    if (!articleId) {
+      return (
+        form.title.trim() !== '' ||
+        form.excerpt.trim() !== '' ||
+        form.content.trim() !== '' ||
+        form.image_url !== ''
+      );
+    }
+    if (!initialForm) return false;
+    return (
+      form.title !== initialForm.title ||
+      form.content !== initialForm.content ||
+      form.excerpt !== initialForm.excerpt ||
+      form.image_url !== initialForm.image_url
+    );
+  }, [form, initialForm, articleId, saving, deleting]);
+
+  // Intercept beforeunload (tab close)
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isDirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isDirty]);
+
+  // Intercept browser back button (popstate / hashchange)
+  useEffect(() => {
+    if (!isDirty) return;
+
+    window.history.pushState({ isEditor: true }, '');
+
+    const handlePopState = () => {
+      if (isDirty) {
+        setShowExitModal(true);
+        pendingNavRef.current = () => window.history.back();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [isDirty]);
+
+  const attemptExit = (targetNav?: () => void) => {
+    if (isDirty) {
+      pendingNavRef.current = targetNav || (() => navigate('#/admin/articles'));
+      setShowExitModal(true);
+    } else {
+      if (targetNav) targetNav();
+      else navigate('#/admin/articles');
+    }
+  };
 
   const handleDelete = async () => {
     if (!articleId) return;
@@ -74,7 +138,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           .filter((t: string) => !t.startsWith('cat:'))
           .join(', ');
 
-        setForm({
+        const initialData: FormData = {
           title: data.title || '', excerpt: data.excerpt || '', content: data.content || '',
           image_url: data.image_url || '',
           category_id: data.category_id || '',
@@ -82,7 +146,9 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           is_featured: data.is_featured, is_breaking: data.is_breaking,
           author: data.author || 'संपादक', tags: userTags,
           published_at: data.published_at ? new Date(data.published_at).toISOString().slice(0, 16) : EMPTY_FORM.published_at,
-        });
+        };
+        setForm(initialData);
+        setInitialForm(initialData);
       }
       setLoading(false);
     });
@@ -141,7 +207,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     <div className="max-w-5xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate('#/admin/articles')}
+          <button onClick={() => attemptExit()}
             className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
             <ArrowLeft className="w-5 h-5 text-gray-700 dark:text-gray-300" />
           </button>
@@ -286,6 +352,19 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           </div>
         </div>
       </div>
+
+      <UnsavedChangesModal
+        isOpen={showExitModal}
+        onStay={() => setShowExitModal(false)}
+        onExit={() => {
+          setShowExitModal(false);
+          if (pendingNavRef.current) {
+            pendingNavRef.current();
+          } else {
+            navigate('#/admin/articles');
+          }
+        }}
+      />
     </div>
   );
 }
