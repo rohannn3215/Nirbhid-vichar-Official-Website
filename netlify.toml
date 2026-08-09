@@ -11,8 +11,10 @@
   from = "/article/:id"
   to = "/.netlify/functions/og?id=:id"
   status = 200
+  conditions = {User-Agent = ["*facebookexternalhit*", "*WhatsApp*", "*Twitterbot*", "*LinkedInBot*", "*TelegramBot*", "*Slackbot*", "*Discordbot*", "*Pinterest*", "*Googlebot*", "*bingbot*", "*bot*", "*crawler*", "*spider*", "*curl*", "*wget*"]}
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+

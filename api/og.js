@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://xsbarbrqvqkwxkyqeyuh.supabase.co';
 const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzYmFyYnJxdnFrd3hreXFleXVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1Njg2MDgsImV4cCI6MjA5OTE0NDYwOH0.oNq-r7WjNk0n4vZ1UBrnPB9ie7P4CWjJYyZNxN0FoeU';
 const SITE_NAME = 'निर्भीड विचार';
@@ -25,10 +28,21 @@ export default async function handler(req, res) {
   const id = req.query.id || (req.url ? req.url.split('/').pop()?.split('?')[0] : null);
   const userAgent = req.headers['user-agent'] || '';
 
-  // If real user (human browser), redirect directly to SPA hash route to prevent infinite redirect loops
+  // If real user (human browser), serve index.html directly so React SPA loads on /article/:id cleanly
   const isBot = BOT_UA_REGEX.test(userAgent);
-  if (!isBot && id) {
-    res.setHeader('Location', `/#/article/${id}`);
+  if (!isBot) {
+    try {
+      const indexPath = path.join(process.cwd(), 'dist', 'index.html');
+      if (fs.existsSync(indexPath)) {
+        const html = fs.readFileSync(indexPath, 'utf8');
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.status(200).send(html);
+      }
+    } catch (err) {
+      console.error('Error reading index.html in api/og:', err);
+    }
+    // Fallback: Redirect to hash route if index.html is unreadable
+    res.setHeader('Location', id ? `/#/article/${id}` : '/#/');
     return res.status(302).end();
   }
 
@@ -61,7 +75,6 @@ export default async function handler(req, res) {
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';
   const imageUrl = article?.image_url || DEFAULT_LOGO;
   const canonicalUrl = id ? `${BASE_URL}/article/${id}` : BASE_URL;
-  const targetSpaUrl = id ? `/#/article/${id}` : '/#/';
 
   const html = `<!doctype html>
 <html lang="mr" dir="ltr">
@@ -94,7 +107,7 @@ export default async function handler(req, res) {
     <!-- Fallback Redirect for non-bot browser JS -->
     <script>
       if (typeof window !== 'undefined') {
-        window.location.replace('${targetSpaUrl}');
+        window.location.replace('${id ? `/#/article/${id}` : '/#/'}');
       }
     </script>
   </head>

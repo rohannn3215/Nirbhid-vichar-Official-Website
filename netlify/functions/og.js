@@ -1,3 +1,6 @@
+const fs = require('fs');
+const path = require('path');
+
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://xsbarbrqvqkwxkyqeyuh.supabase.co';
 const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzYmFyYnJxdnFrd3hreXFleXVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1Njg2MDgsImV4cCI6MjA5OTE0NDYwOH0.oNq-r7WjNk0n4vZ1UBrnPB9ie7P4CWjJYyZNxN0FoeU';
 const SITE_NAME = 'निर्भीड विचार';
@@ -27,13 +30,26 @@ exports.handler = async (event) => {
   const headers = event.headers || {};
   const userAgent = headers['user-agent'] || headers['User-Agent'] || '';
 
-  // If real user (human browser), redirect directly to SPA hash route to prevent infinite loops
+  // If real user (human browser), serve index.html directly so React SPA loads on /article/:id cleanly
   const isBot = BOT_UA_REGEX.test(userAgent);
-  if (!isBot && id) {
+  if (!isBot) {
+    try {
+      const indexPath = path.join(process.cwd(), 'dist', 'index.html');
+      if (fs.existsSync(indexPath)) {
+        const html = fs.readFileSync(indexPath, 'utf8');
+        return {
+          statusCode: 200,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+          body: html,
+        };
+      }
+    } catch (err) {
+      console.error('Error reading index.html in Netlify OG:', err);
+    }
     return {
       statusCode: 302,
       headers: {
-        Location: `/#/article/${id}`,
+        Location: id ? `/#/article/${id}` : '/#/',
       },
     };
   }
@@ -65,7 +81,6 @@ exports.handler = async (event) => {
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट.';
   const imageUrl = article?.image_url || DEFAULT_LOGO;
   const canonicalUrl = id ? `${BASE_URL}/article/${id}` : BASE_URL;
-  const targetSpaUrl = id ? `/#/article/${id}` : '/#/';
 
   const html = `<!doctype html>
 <html lang="mr" dir="ltr">
@@ -94,7 +109,7 @@ exports.handler = async (event) => {
     <!-- Fallback Redirect for non-bot browser JS -->
     <script>
       if (typeof window !== 'undefined') {
-        window.location.replace('${targetSpaUrl}');
+        window.location.replace('${id ? `/#/article/${id}` : '/#/'}');
       }
     </script>
   </head>

@@ -7,7 +7,18 @@
     },
     {
       "source": "/article/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|bot|crawler|spider|curl|wget|facebook|vkshare|outbrain|w3c_validator).*"
+        }
+      ],
       "destination": "/api/og?id=:id"
+    },
+    {
+      "source": "/article/:id",
+      "destination": "/index.html"
     },
     {
       "source": "/category/:slug",
@@ -19,3 +30,4 @@
     }
   ]
 }
+
