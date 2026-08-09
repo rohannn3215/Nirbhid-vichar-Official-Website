@@ -153,21 +153,31 @@ export function ArticlePage({ id }: { id: string }) {
 
     const updateProgress = () => {
       if (!articleRef.current) return;
+      const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
+
+      // Strictly 0% when at the top of the page
+      if (currentScroll <= 10) {
+        setReadProgress(0);
+        ticking = false;
+        return;
+      }
+
       const el = articleRef.current;
       const rect = el.getBoundingClientRect();
-      const elementHeight = rect.height;
+      const articleTop = rect.top + currentScroll;
+      const articleHeight = rect.height;
       const viewportHeight = window.innerHeight;
 
-      const scrolled = viewportHeight - rect.top;
-      const totalScrollable = elementHeight + viewportHeight * 0.1;
+      const scrollStart = Math.max(0, articleTop - 120);
+      const scrollEnd = Math.max(scrollStart + 10, articleTop + articleHeight - viewportHeight * 0.8);
 
-      if (scrolled <= 0) {
+      if (currentScroll <= scrollStart) {
         setReadProgress(0);
-      } else if (scrolled >= totalScrollable) {
+      } else if (currentScroll >= scrollEnd) {
         setReadProgress(100);
       } else {
-        const pct = Math.min(100, Math.max(0, (scrolled / totalScrollable) * 100));
-        setReadProgress(pct);
+        const pct = ((currentScroll - scrollStart) / (scrollEnd - scrollStart)) * 100;
+        setReadProgress(Math.min(100, Math.max(0, pct)));
       }
       ticking = false;
     };
@@ -275,11 +285,11 @@ export function ArticlePage({ id }: { id: string }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
-      {/* Reading Progress Bar (Fixed Bottom, 2px thin, starting from left 0%) */}
-      <div className="fixed bottom-0 left-0 right-0 z-[100] h-[2px] bg-black/10 dark:bg-white/10 pointer-events-none">
+      {/* Reading Progress Bar (Fixed Bottom, 2px thin, strictly starting at 0% from left) */}
+      <div className="fixed bottom-0 left-0 right-0 z-[100] h-[2px] bg-black/10 dark:bg-white/10 pointer-events-none overflow-hidden">
         <div
-          className="h-full bg-brand-red transition-all duration-150 ease-out origin-left shadow-sm"
-          style={{ width: `${readProgress}%` }}
+          className="h-full bg-brand-red w-full origin-left transition-transform duration-100 ease-out will-change-transform shadow-sm"
+          style={{ transform: `scaleX(${readProgress / 100})` }}
         />
       </div>
 
