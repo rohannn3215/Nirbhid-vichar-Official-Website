@@ -1,0 +1,4 @@
+-- PART 09: News PDFs (2 rows)
+
+INSERT INTO news_pdfs (id, title, description, file_url, cover_image_url, published_date, is_active, created_at, page_images) VALUES ('71f79976-9049-4748-a37c-080af2399acb', 'jully paper 18-2026', 'Paper 23jully 2026', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-pdfs/1784781223230.pdf', NULL, '2026-07-23', true, '2026-07-23T04:34:39.119568+00:00', ARRAY[]::text[]);
+INSERT INTO news_pdfs (id, title, description, file_url, cover_image_url, published_date, is_active, created_at, page_images) VALUES ('129fc557-c365-4250-a9e0-3e1f4cebdf7a', 'nanasaheb 2026', NULL, 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-pdfs/1783960001723.pdf', NULL, '2026-07-13', true, '2026-07-13T16:26:48.488288+00:00', ARRAY[]::text[]);
