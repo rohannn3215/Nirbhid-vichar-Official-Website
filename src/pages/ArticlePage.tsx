@@ -97,15 +97,16 @@ export function ArticlePage({ id }: { id: string }) {
     const load = async () => {
       setLoading(true);
 
-      const [{ data }, newViews] = await Promise.all([
-        supabase.from('articles').select('*, categories(*)').eq('id', id).maybeSingle(),
-        registerArticleView(id),
-      ]);
+      // 1. Increment view count first (POST request to Supabase)
+      const newViews = await registerArticleView(id);
+
+      // 2. Fetch fresh article data
+      const { data } = await supabase.from('articles').select('*, categories(*)').eq('id', id).maybeSingle();
 
       if (data) {
         const art = data as ArticleWithCategory;
         if (newViews !== null && typeof newViews === 'number') {
-          art.views = newViews;
+          art.views = Math.max(art.views || 0, newViews);
         }
         setArticle(art);
 
