@@ -12,7 +12,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 
 याशिवाय, "नोटीस दिल्याशिवाय आयोग कोणताही निर्णय घेऊ शकत नाही," असे ठाम मतही त्यांनी कोर्टात मांडले.
 
-या युक्तिवादानंतर आता न्यायालय पुढे काय निर्णय देणार? पक्ष-चिन्हाच्या या महत्त्वाच्या लढतीवर संपूर्ण राज्याचे लक्ष लागले आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786684780515.jpg', NULL, true, 85, 1, '2026-08-14T05:19:47.663667+00:00', '2026-08-14T05:19:47.663667+00:00');
+या युक्तिवादानंतर आता न्यायालय पुढे काय निर्णय देणार? पक्ष-चिन्हाच्या या महत्त्वाच्या लढतीवर संपूर्ण राज्याचे लक्ष लागले आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786684780515.jpg', NULL, true, 85, 1, '2026-08-14T05:19:47.663667+00:00', '2026-08-14T05:19:47.663667+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('b7ceefd1-2473-4233-859d-53527841bf3c', 'गडचिरोली हादरले! सर्पदंशानंतर आश्रमशाळेच्या कारभारावर गंभीर प्रश्नचिन्ह', 'गडचिरोली हादरले! सर्पदंशानंतर आश्रमशाळेच्या कारभारावर गंभीर प्रश्नचिन्ह
 
 
@@ -21,7 +21,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 गडचिरोली जिल्ह्यातील जपतलाई निवासी आश्रमशाळेत घडलेल्या सर्पदंशाच्या दुर्दैवी घटनेने संपूर्ण राज्य हादरले आहे. मध्यरात्री सापाने दंश केल्याने तीन विद्यार्थिनींचा मृत्यू झाला असून आणखी तीन विद्यार्थिनींवर उपचार सुरू आहेत. त्यापैकी एका गंभीर विद्यार्थिनीला पुढील उपचारासाठी हेलिकॉप्टरद्वारे नागपूर येथे हलविण्यात आले आहे.
 या घटनेनंतर आश्रमशाळेतील शिक्षकांनी संस्थेच्या कारभारावर गंभीर आरोप केले आहेत. संस्थेला शासनाकडून मोठ्या प्रमाणात अनुदान मिळत असतानाही विद्यार्थ्यांसाठी आवश्यक सुविधा उपलब्ध करून दिल्या जात नसल्याचा आरोप करण्यात आला आहे. विद्यार्थिनींना बेडऐवजी जमिनीवर चटई टाकून झोपवले जात असल्यानेच ही दुर्दैवी घटना घडल्याचा दावा करण्यात येत आहे.
 या प्रकरणाची मुख्यमंत्री देवेंद्र फडणवीस यांनी तातडीने दखल घेत संबंधित आश्रमशाळेचा परवाना कायमस्वरूपी रद्द करण्याचे निर्देश दिले आहेत. तसेच शाळेची तपासणी करून अनुकूल अहवाल देणाऱ्या संबंधित अधिकाऱ्याला निलंबित करण्याचे आदेशही त्यांनी दिले आहेत. शाळेत शिक्षक, वॉर्डन आणि मूलभूत सुविधा नसतानाही शासकीय अनुदान घेतल्याप्रकरणी चौकशीचे आदेश देण्यात आले आहेत.
-या घटनेमुळे राज्यातील आश्रमशाळांमधील विद्यार्थ्यांच्या सुरक्षिततेचा प्रश्न पुन्हा एकदा ऐरणीवर आला असून, जबाबदारांवर कठोर कारवाईची मागणी जोर धरत आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786465831083.png', NULL, true, 84, 1, '2026-08-11T16:30:38.418374+00:00', '2026-08-11T16:30:38.418374+00:00');
+या घटनेमुळे राज्यातील आश्रमशाळांमधील विद्यार्थ्यांच्या सुरक्षिततेचा प्रश्न पुन्हा एकदा ऐरणीवर आला असून, जबाबदारांवर कठोर कारवाईची मागणी जोर धरत आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786465831083.png', NULL, true, 84, 1, '2026-08-11T16:30:38.418374+00:00', '2026-08-11T16:30:38.418374+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('c6690402-8f9c-4c10-a544-7ffa4e439f7b', 'शिवसेना कुणाची? सुप्रीम कोर्टात कपिल सिब्बल यांचा निवडणूक आयोगावर सवाल', 'शिवसेना कुणाची? सुप्रीम कोर्टात कपिल सिब्बल यांचा निवडणूक आयोगावर सवाल
 
 नवी दिल्ली : 
@@ -34,7 +34,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 
 सिब्बल यांनी पुढे म्हटले की, उद्धव ठाकरे यांच्या पक्षघटनेत "मुख्य नेता" अशी कोणतीही पदरचना नसून "पक्षप्रमुख" हीच अधिकृत संकल्पना आहे. तसेच, पक्षात दुसरा गट निर्माण होणे म्हणजे पक्षात फूट पडली, असा अर्थ आपोआप होत नाही, असेही त्यांनी न्यायालयाच्या निदर्शनास आणून दिले.
 
-त्यामुळे या प्रकरणाची पुढील सुनावणीही महत्त्वाची ठरणार असून, शिवसेना पक्ष आणि धनुष्यबाण चिन्हाबाबत सर्वोच्च न्यायालयाचा अंतिम निर्णय काय येतो, याकडे संपूर्ण महाराष्ट्राचे लक्ष लागले आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786461832885.png', NULL, true, 83, 0, '2026-08-11T15:23:55.882164+00:00', '2026-08-11T15:23:55.882164+00:00');
+त्यामुळे या प्रकरणाची पुढील सुनावणीही महत्त्वाची ठरणार असून, शिवसेना पक्ष आणि धनुष्यबाण चिन्हाबाबत सर्वोच्च न्यायालयाचा अंतिम निर्णय काय येतो, याकडे संपूर्ण महाराष्ट्राचे लक्ष लागले आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786461832885.png', NULL, true, 83, 0, '2026-08-11T15:23:55.882164+00:00', '2026-08-11T15:23:55.882164+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('94511f2b-ad14-4477-9dbb-d1a080e002ab', 'महाराष्ट्रात 526 शाळा अनधिकृत! RTIमधून धक्कादायक माहिती उघड', 'महाराष्ट्रात 526 शाळा अनधिकृत! RTIमधून धक्कादायक माहिती उघड
 
 बातमी
@@ -54,7 +54,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 @MaharashtraGovernment
 @SchoolEducationDepartment
 @MaharashtraNews
-@RTIIndia', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786335346530.png', NULL, true, 82, 2, '2026-08-10T04:15:52.804438+00:00', '2026-08-10T04:15:52.804438+00:00');
+@RTIIndia', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786335346530.png', NULL, true, 82, 2, '2026-08-10T04:15:52.804438+00:00', '2026-08-10T04:15:52.804438+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('ea102db5-ca6c-413f-b36b-0d7a00f5a147', 'नाशिक शहर व जिल्ह्यात भूकंपाचे तीव्र धक्के, नागरिकांमध्ये भीतीचे वातावरण', 'नाशिक शहर व जिल्ह्यात भूकंपाचे तीव्र धक्के,
 नागरिकांमध्ये भीतीचे वातावरण
 नाशिक शहर आणि ग्रामीण भागात सलग काही दिवसांपासून
@@ -64,7 +64,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 घरातील भांडी खाली पडल्याच्या घटना घडल्या. आधी केवळ
 ग्रामीण भागात मर्यादित असलेले हे धक्के आता शहरातही
 जाणबू लागल्यामुळे लोकांमध्ये भीतीचे वातावरण निर्माण
-झाले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786251316558.png', NULL, true, 81, 5, '2026-08-09T04:55:21.748132+00:00', '2026-08-09T04:55:21.748132+00:00');
+झाले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786251316558.png', NULL, true, 81, 5, '2026-08-09T04:55:21.748132+00:00', '2026-08-09T04:55:21.748132+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('92e839f3-442f-4f5b-848a-5335eede4410', 'कृषी विभागात 21 कोटींचा घोटाळा', 'कृषी विभागात 21 कोटींचा घोटाळा
 
 धाराशिवमध्ये कृषी विभागातील 21 कोटींचा मोठा घोटाळा
@@ -74,7 +74,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 अधिकाऱ्यांना कृषी मंत्री दत्ता भरणे यांनी निलंबित केले
 आहे. आमदार कैलास पाटील यांच्या तक्रारीनंतर ही कारवाई
 करण्यात आली असून, मुख्य सूत्रधारांचा शोध घेण्याची मागणी
-होत आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786200400438.png', NULL, true, 80, 3, '2026-08-08T14:46:48.955903+00:00', '2026-08-08T14:46:48.955903+00:00');
+होत आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786200400438.png', NULL, true, 80, 3, '2026-08-08T14:46:48.955903+00:00', '2026-08-08T14:46:48.955903+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('8cca9907-9a44-440a-9c18-8a6514dddd48', 'SC/ST आरक्षणात क्रिमी लेयर लागू होणार नाही, केंद्र सरकारची सुप्रीम कोर्टात ठाम भूमिका', 'SC/ST आरक्षणात क्रिमी लेयर लागू होणार नाही, केंद्र
 सरकारची सुप्रीम कोर्टात ठाम भूमिका
 
@@ -85,7 +85,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 शकत नाहीं. केंद्र सरकारने सुप्रीम कोर्टाला सांगितले की,
 आरक्षण धोरण केवळ आर्थिक स्थितीवर आधारित नसून
 ते आदिवासी ओळख, सामाजिक मागासलेपण व जात
-यांसारख्या सामाजिक निकषांवर आधारलेले आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786179473029.png', NULL, true, 79, 2, '2026-08-08T08:57:55.530004+00:00', '2026-08-08T08:57:55.530004+00:00');
+यांसारख्या सामाजिक निकषांवर आधारलेले आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786179473029.png', NULL, true, 79, 2, '2026-08-08T08:57:55.530004+00:00', '2026-08-08T08:57:55.530004+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a95e8650-c93b-4ee4-9ce4-38bb00c0bdc6', 'आम्ही तयार आहोत, भाजप हिशोब देणार का?', 'आम्ही तयार आहोत, भाजप हिशोब देणार का?
 CJP ला निधी कुठून येतो? यावरुन बराच वाद निर्माण झाला
 होता. आता यावर CJPचे प्रवक्ते सौरव दास यांनी प्रतिक्रिया
@@ -94,7 +94,7 @@ CJP ला निधी कुठून येतो? यावरुन बर�
 ऑडिट झालेच पाहिजे. भाजपला नेमका निधी कुठून मिळतो,
 याबाबतही पारदर्शकता असावी. भाजपने देखील संबंधित
 कागदपत्रे देशवासियांसमोर मांडावीत, असे वक्तव्य त्याने केले.
-मंडळी, यावर तुमचं मत काय?', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786012064757.png', NULL, true, 78, 2, '2026-08-06T10:27:54.741685+00:00', '2026-08-06T10:27:54.741685+00:00');
+मंडळी, यावर तुमचं मत काय?', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1786012064757.png', NULL, true, 78, 2, '2026-08-06T10:27:54.741685+00:00', '2026-08-06T10:27:54.741685+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a33412cb-6740-4e5b-8f6d-2aa54dcbf1df', 'धुळ्व्यात भरधाव कंटेनरची चार वाहनांना जोरदार धडक, एक जण ठार', 'धुळ्व्यात भरधाव कंटेनरची चार वाहनांना जोरदार
 धडक, एक जण ठार
 धुळ्याजवळोील चाळीसगाव चौफुलीवर मंगळवारी
@@ -104,7 +104,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 आरटीओ कर्मचाऱ्याने कंटेनर थांबवायचा प्रयत्न केला असता
 वाहन पुढे नेताना चालकाचे नियंत्रण सुटले. चुकीच्या जागी
 कंटेनर थांबवायचा प्रयत्न केल्याचा आरोप करत संतप्त
-नागरिकांनी आरटीओ कर्मचाऱ्यांवर कारवाईची मागणी केली.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785906474106.png', NULL, true, 77, 2, '2026-08-05T05:07:58.737371+00:00', '2026-08-05T05:07:58.737371+00:00');
+नागरिकांनी आरटीओ कर्मचाऱ्यांवर कारवाईची मागणी केली.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785906474106.png', NULL, true, 77, 2, '2026-08-05T05:07:58.737371+00:00', '2026-08-05T05:07:58.737371+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a5fad1c2-f6f3-4519-a12b-0a35c8294335', 'मी स्कॉलरशीप लेटर दाखवतो तुम्ही डिग्री दाखवा- अभिजीत', 'मी स्कॉलरशीप लेटर दाखवतो तुम्ही डिग्री दाखवा-
 अभिजीत
 माझ्या लक्षात आले आहे की, एका भाजप कार्यकर्त्याने
@@ -114,7 +114,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 का?, असा सवाल अभिजीत दीपकेने केला. तसेच मी माझे
 शिष्यवृत्तीचे पत्र आणि शैक्षणिक कर्जाशी संबंधित कागदपत्रे
 दाखवायला तयार आहे. पण तुमचे नेते त्यांच्या खञ्या पदव्या
-दाखवतील का?, असे तो म्हणाला,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785815885247.png', NULL, true, 76, 2, '2026-08-04T03:58:09.915439+00:00', '2026-08-04T03:58:09.915439+00:00');
+दाखवतील का?, असे तो म्हणाला,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785815885247.png', NULL, true, 76, 2, '2026-08-04T03:58:09.915439+00:00', '2026-08-04T03:58:09.915439+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('30a96ff1-ba60-413a-98ed-c019cb237ba9', 'नागपुरात कंद्रीय मंत्री नितीन गडकरींच्या घराबाहेर युवक काँग्रेसचा जनआक्रोश मोर्चा', 'नागपुरात कंद्रीय मंत्री नितीन गडकरींच्या घराबाहेर
 युवक काँग्रेसचा जनआक्रोश मोर्चा
 इथेनॉलमिश्रित ''£20" पेट्रोलमुळे वाहने खराब होत
@@ -123,7 +123,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 काढला चिटणीस पार्क चौकात पोलिसांनी बॅरिकेट्स लावून
 आंदोलकांची धरपकड सुरू केल्याने पोलीस आणि काँग्रेस
 पदाधिकाऱ्यांमध्ये जोरदार संघर्ष पाहायला मिळाला, ज्यामुळे
-परिसरात मोठा हायव्होल्टेज ड्रामा रंगला.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785815090260.png', NULL, true, 75, 2, '2026-08-04T03:44:56.435332+00:00', '2026-08-04T03:44:56.435332+00:00');
+परिसरात मोठा हायव्होल्टेज ड्रामा रंगला.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785815090260.png', NULL, true, 75, 2, '2026-08-04T03:44:56.435332+00:00', '2026-08-04T03:44:56.435332+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('6f435af3-9965-498b-8c99-487780726133', 'नाशिकमध्ये युरियाचा काळा बाजार उघडकीस; ८ लाखांच्या मुद्देमालासह दोघांना अटक', 'नाशिकमध्ये युरियाचा काळा बाजार उघडकीस; ८
 लाखांच्या मुद्देमालासह दोघांना अटक
 नाशिक जिल्ह्यातील विंचूरजवळील विष्णुनगर येथे लासलगाव
@@ -133,7 +133,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 ३६ हजारांचा मुद्देमाल जप्त केला आहे. या प्रकरणी ज्ञानेश्वर
 पवार आणि सागर गरड या दोघांना अटक केली असून
 यात एका माजी जिल्हा परिषद सदस्यांचा समावेश आहे.
-लासलगाव पोलीस पुढील तपास करतायत.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785814300764.png', NULL, true, 74, 2, '2026-08-04T03:31:45.704022+00:00', '2026-08-04T03:31:45.704022+00:00');
+लासलगाव पोलीस पुढील तपास करतायत.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785814300764.png', NULL, true, 74, 2, '2026-08-04T03:31:45.704022+00:00', '2026-08-04T03:31:45.704022+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('30b8704c-d721-4ff9-a5c6-be397ff7047d', 'नागपुरात लग्नाचे आमिष दाखवून गुजरातच्या तरुणाला लुबाडणाऱ्या ''लुटेरी दुल्हन''चा पर्दाफाश', 'नागपुरात लग्नाचे आमिष दाखवून गुजरातच्या
 तरुणाला लुबाडणाऱ्या ''लुटेरी दुल्हन''चा पर्दाफाश
 
@@ -145,7 +145,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 सुरू असताना एका व्यक्तीने नवरी मुलगी ही त्याची पत्नी
 असल्याचा दावा करत गोंधळ घातला. आपली फसवणूक
 झाल्याचे लक्षात येताच आकाशने पोलिसांत तक्रार दिली
-होती.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785664008260.png', NULL, true, 73, 2, '2026-08-02T09:46:51.188745+00:00', '2026-08-02T09:46:51.188745+00:00');
+होती.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785664008260.png', NULL, true, 73, 2, '2026-08-02T09:46:51.188745+00:00', '2026-08-02T09:46:51.188745+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('cd86888c-02fc-4b26-b22f-fa8898caaae2', 'केंद्र सरकारचं महाराष्ट्रला मोठं गिफ्ट, तब्बल ''७ हजार २२ कोटींचा दिला अतिरिक्त निधी', 'केंद्र सरकारचं महाराष्ट्रला मोठं गिफ्ट, तब्बल ''७ हजार
 २२ कोटींचा दिला अतिरिक्त निधी
 महाराष्ट्रतील विकासकामे व पायाभूत सुविधांना गती
@@ -155,7 +155,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 हा मोठा वाटा मिळाला आहे. नियमित हप्त्याव्यतिरिक्त
 मिळालेल्या या निधीमुळे राज्याच्या तिजोरीत भर पडली आहे
 यामुळे रस्त्यांची कामे, भांडवली खर्च व विविध योजनांच्या
-अंमलबजावणीला हातभार लाभणार आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785662381933.png', NULL, true, 72, 2, '2026-08-02T09:19:45.489148+00:00', '2026-08-02T09:19:45.489148+00:00');
+अंमलबजावणीला हातभार लाभणार आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785662381933.png', NULL, true, 72, 2, '2026-08-02T09:19:45.489148+00:00', '2026-08-02T09:19:45.489148+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('08348eb0-950a-4c5d-a406-ff6b1877c502', 'गुलवीर एकाच CWG मधील दोन वेगवेगळ्या ऑथलेटिक्स इन्हेंटमध्ये पदक जिंकणारा ठरला पहिला भारतीय', 'गुलवीर एकाच CWG मधील दोन वेगवेगळ्या
 ऑथलेटिक्स इन्हेंटमध्ये पदक जिंकणारा ठरला पहिला
 भारतीय
@@ -165,7 +165,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 भारतीय ठरला आहे. यापूर्वी १०,००० मीटर शर्यतीत सिल्हर
 जिंकलेला २८ वर्षीय गुलवीर एकाच कॉमनवेल्थ गेम्समधील
 दोन वेगवेगळ्या ऑथलेटिक्स स्पर्धेत पदक जिंकणारा पहिला
-भारतीयसुद्धा बनला आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785661908408.png', NULL, true, 71, 2, '2026-08-02T09:11:51.368356+00:00', '2026-08-02T09:11:51.368356+00:00');
+भारतीयसुद्धा बनला आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785661908408.png', NULL, true, 71, 2, '2026-08-02T09:11:51.368356+00:00', '2026-08-02T09:11:51.368356+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('354876d5-2c4f-4e4b-b88f-200be5a5b768', 'अमळनेर येथे 16 हजार क्विंटल धान्याचे नुकसान', 'अमळनेर येथे 16 हजार क्विंटल धान्याचे नुकसान
 जळगावच्या अमळनेर येथील बाजार समितीमध्ये पावसामुळे
 नाल्याला आलेल्या पुराच्या पाण्यामुळे तब्बल 15 ते 16 हजार
@@ -173,7 +173,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 पाण्यामुळे बाजार समितीतील संरक्षण भिंत पडल्याने गह
 हरभरा, बाजरी, ज्वारी, मका अशा 15 ते 16 हजार क्विंटल
 एवन्या धान्याचा माल पूर्णपणे भिजला असून मोठे नुकसान
-झाले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785661373420.png', NULL, true, 70, 2, '2026-08-02T09:02:56.623544+00:00', '2026-08-02T09:02:56.623544+00:00');
+झाले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785661373420.png', NULL, true, 70, 2, '2026-08-02T09:02:56.623544+00:00', '2026-08-02T09:02:56.623544+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('fae2651b-eb86-4724-ba32-ea919087556a', 'पंतप्रधानांना सांगतो, दुसऱ्यांनाही आया असतात..; राज ठाकरेंनी भाजपला सुनावले', 'पंतप्रधानांना सांगतो, दुसऱ्यांनाही आया असतात..;
 राज ठाकरेंनी भाजपला सुनावले
 मनसे प्रमुख राज ठाकरे यांनी ''जेनझी'' आंदोलनावरून भाजप
@@ -183,7 +183,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 भान ठेवत पंतप्रधानांनी आपल्या पक्षातील लोकांनाही मर्यादा
 पाळण्याचे आदेश द्यावेत." गेल्या १२ वर्षांत भाजपच्या ट्रोल
 टीमने जे पेरले, तेच आता त्यांच्या अंगाशी आल्याचा टोलाही
-त्यांनी लगावला.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785640701033.png', NULL, true, 69, 2, '2026-08-02T03:18:25.781283+00:00', '2026-08-02T03:18:25.781283+00:00');
+त्यांनी लगावला.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785640701033.png', NULL, true, 69, 2, '2026-08-02T03:18:25.781283+00:00', '2026-08-02T03:18:25.781283+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('d3109bf2-fa4b-4143-b359-29c3c7690cac', 'चंद्रकांत पाटील यांना नोबेल पुरस्कार द्या, जागतिक विज्ञान विद्यापीठाचं कुलगुरू करा: राऊत', 'चंद्रकांत पाटील यांना नोबेल पुरस्कार द्या, जागतिक
 विज्ञान विद्यापीठाचं कुलगुरू करा: राऊत
 दगडावरचे ठसे आधार कार्डाशी लिंक करून तपास
@@ -192,7 +192,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 टीका केली आहे. पाटील यांच्या या ''नव्या संशोधना''साठी
 मुख्यमंत्री फडणवीस यांनी त्यांना विज्ञानातील नोबेल पुरस्कार
 देण्याची शिफारस करावी किंवा जागतिक विज्ञान विद्यापीठाचे
-कुलगुरू करावे, असा खोचक टोला राऊतांनी लगावला', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785638388990.png', NULL, true, 68, 3, '2026-08-02T02:39:53.482745+00:00', '2026-08-02T02:39:53.482745+00:00');
+कुलगुरू करावे, असा खोचक टोला राऊतांनी लगावला', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785638388990.png', NULL, true, 68, 3, '2026-08-02T02:39:53.482745+00:00', '2026-08-02T02:39:53.482745+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('8b720949-7530-40d4-85ad-269779d911f0', 'लोकसभेत ''जन्म-मृत्यू नोंदणी सुधारणा विधेयक मंजूर', 'लोकसभेत ''जन्म-मृत्यू नोंदणी सुधारणा विधेयक
 मंजूर
 जन्म आणि मृत्यू नोंदणी (सुधारणा) विधेयक, २०२६ शुक्रवारी
@@ -202,7 +202,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 आवश्यकता असेल. त्याच वेळी, ते२ वर्षांच्या कालावधीने
 होणाऱ्या नोंदणीसाठी जिल्हा दंडाधिकारी, उप-विभागीय
 दंडाधिकारी किंवा कार्यकारी दंडाधिकारी यांची मंजुरी
-अनिवार्य असेल.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785636727215.png', NULL, true, 67, 2, '2026-08-02T02:12:11.254239+00:00', '2026-08-02T02:12:11.254239+00:00');
+अनिवार्य असेल.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785636727215.png', NULL, true, 67, 2, '2026-08-02T02:12:11.254239+00:00', '2026-08-02T02:12:11.254239+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('d217269f-e7c7-412a-b5d2-e364949cccb8', 'मासेमारीदरम्यान नदीला पूर, बचावासाठी झाडावर चढलेल्या तरुणाची सापांसोबत ७ तास मृत्यूशी झुंज', 'मासेमारीदरम्यान नदीला पूर, बचावासाठी झाडावर
 चढलेल्या तरुणाची सापांसोबत ७ तास मृत्यूशी झुंज
 
@@ -213,7 +213,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 फणा कादून ठाण मांडून बसलेल्या एका मोठ्या सापाला
 खाली फेकण्याचे धाडस सुरेशला करता आले नाहीं. अखेर
 प्रशासनाने धरणाचे दरवाजे बंद केल्याने पाणी ओसरल्यावर ७
-तासांनी पोहत सुरेश सुरक्षित बाहेर आला,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785636012178.png', NULL, true, 66, 3, '2026-08-02T02:00:18.050672+00:00', '2026-08-02T02:00:18.050672+00:00');
+तासांनी पोहत सुरेश सुरक्षित बाहेर आला,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785636012178.png', NULL, true, 66, 3, '2026-08-02T02:00:18.050672+00:00', '2026-08-02T02:00:18.050672+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a7daf3f9-bc69-439f-b428-c552e746bb5d', 'केंद्रीय गृहमंत्री अमित शाह यांच्या राजीनाम्याची अभिजीत दीपके यांची मागणी', 'केंद्रीय गृहमंत्री अमित शाह यांच्या राजीनाम्याची
 अभिजीत दीपके यांची मागणी
 आंदोलकांवरील गोळीबारास केंद्रीय गृहमंत्री अमित शाह
@@ -222,7 +222,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 छत्रपती संभाजीनगर येथे केली. आंदोलनातील दगडफेकीचा
 प्लॅन पोलिसांचाच होता, असा दावा करत त्यांनी भाजप आणि
 सरकारच्या धोरणांवर कडाडून टीका केली. तसेच आपल्याला
-भाजपमधून धमक्या येत असल्याचा आरोपही त्यांनी केला', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785431626316.png', NULL, true, 65, 3, '2026-07-30T17:13:50.05891+00:00', '2026-07-30T17:13:50.05891+00:00');
+भाजपमधून धमक्या येत असल्याचा आरोपही त्यांनी केला', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785431626316.png', NULL, true, 65, 3, '2026-07-30T17:13:50.05891+00:00', '2026-07-30T17:13:50.05891+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('dc6b3042-63a8-4dc8-a0b8-3bd2a5275c0f', 'देशाला या प्रश्नांची उत्तरे पाहिजेत- खरगे', 'देशाला या प्रश्नांची उत्तरे पाहिजेत- खरगे
 खरगे यांनी विचारले हे प्रश्न
 - लाठीचार्ज कोणी केला, अश्रूधूर कोणी सोडला, पेलेट गन
@@ -232,7 +232,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 - दिल्ली पोलीस कोणाच्या अखत्यारीत काम करते?
 - सीआरपीएफचे आरएएफ (रॅपिड अक्शन फोर्स) कोणाच्या
 आदेशानुसार काम करते
-- या संपूर्ण घटनाक्रमामागे मुख्य सूत्रधार कोण होता?', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785431067391.png', NULL, true, 64, 2, '2026-07-30T17:04:30.407453+00:00', '2026-07-30T17:04:30.407453+00:00');
+- या संपूर्ण घटनाक्रमामागे मुख्य सूत्रधार कोण होता?', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785431067391.png', NULL, true, 64, 2, '2026-07-30T17:04:30.407453+00:00', '2026-07-30T17:04:30.407453+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('21d9e709-6668-4a09-bf38-050ec650ef5f', 'हे बरोबर नाही''- हाय कोर्टाने तुकाराम मुंेंना सुनावले', '''हे बरोबर नाही''- हाय कोर्टाने तुकाराम मुंेंना
 सुनावले
 तुकाराम मुंढे यांच्या नेतृत्वाखाली FDA ने सुरू केलेल्या
@@ -242,7 +242,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 सरकारी आस्थापनांवर कारवाई केली? त्यामुळे FDA ने आता
 शासकीय- निमशासकीय इमारतीतील कॅन्टीनची पाहणी व
 व्हिडिओग्राफीही करुन शुक्रवारी अहवाल सादर करावा, असा
-आदेश कोर्टाने दिल', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785424944344.png', NULL, true, 63, 3, '2026-07-30T15:22:28.161396+00:00', '2026-07-30T15:22:28.161396+00:00');
+आदेश कोर्टाने दिल', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785424944344.png', NULL, true, 63, 3, '2026-07-30T15:22:28.161396+00:00', '2026-07-30T15:22:28.161396+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('03433a83-7dd3-4b44-9a3f-dbf65bcac3a4', 'हजारो महिलांचा लाडकी बहीण योजनेला नकार', 'हजारो महिलांचा लाडकी बहीण योजनेला नकार
 ई-केवायसीचा त्रास, सततची पडताळणी आणि कठोर पात्रता
 निकषांमुळे जळगाव जिल्ह्यातील सुमारे दोन हजार महिलांनी
@@ -250,7 +250,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 अर्ज सादर केले आहेत. वारंवार चकरा मारूनही काम होत
 नसल्यामुळे आणि नको त्या किटकिटमुळे त्रस्त झालेल्या
 महिलांनी स्वतःहून या योजनेतून बाहेर पडण्याचा निर्णय
-घेतल्याने प्रशासनात खळबळ उडाली आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785424168828.png', NULL, true, 62, 3, '2026-07-30T15:09:33.094371+00:00', '2026-07-30T15:09:33.094371+00:00');
+घेतल्याने प्रशासनात खळबळ उडाली आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785424168828.png', NULL, true, 62, 3, '2026-07-30T15:09:33.094371+00:00', '2026-07-30T15:09:33.094371+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('feb9775a-6e0e-4b78-a8a4-410ca0a8a818', 'कंगनावर रेणुका चौधरींचा जोरदार पलटवार', 'कंगनावर रेणुका चौधरींचा जोरदार पलटवार
 खासदार कंगना रनौत यांनी Gen-Z बाबत ''जनरेशन गटार
 आणि महिलांबद्दलच्या वादग्रस्त वक्तव्यावर काँग्रेस खासदार
@@ -259,7 +259,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 म्हणाल्या की, "गटारातून कोण आलंय आणि कोण नाही,
 हे फक्त तेच ओळखू शकतात जे गटारातून आले आहेत."
 कंगनाच्या विधानावर तीव्र आक्षेप घेत त्यांनी भाजप आणि
-कंगनाला धारेवर धरले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785328027439.png', NULL, true, 61, 3, '2026-07-29T12:27:10.253474+00:00', '2026-07-29T12:27:10.253474+00:00');
+कंगनाला धारेवर धरले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785328027439.png', NULL, true, 61, 3, '2026-07-29T12:27:10.253474+00:00', '2026-07-29T12:27:10.253474+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('c74a623e-9c0d-45dc-92da-9e0b9e1f060e', 'महागाईचा मोठा फटका! डाळी, तेल, साखरेसह किराणा महाग', 'महागाईचा मोठा फटका! डाळी, तेल, साखरेसह
 किराणा महाग
 
@@ -272,7 +272,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 डाळ ₹ं80 वरून रं95, गहू र34-38 वरून ₹40-48, तर
 नारळ र30-35 वरून ₹40-60 झाला आहे., इंधन दरवाढ,
 वाहतूक खर्च, कमी उत्पादन आणि पावसामुळे पुरठा घटल्याने
-भाव वाढल्याचे व्यापाऱ्यांनी सांगितले,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785326502116.png', NULL, true, 60, 3, '2026-07-29T12:01:44.692214+00:00', '2026-07-29T12:01:44.692214+00:00');
+भाव वाढल्याचे व्यापाऱ्यांनी सांगितले,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785326502116.png', NULL, true, 60, 3, '2026-07-29T12:01:44.692214+00:00', '2026-07-29T12:01:44.692214+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('0308d19d-baf1-446f-bb3f-591e3439f843', 'कंगनाने GenZ महिला आंदोलनकर्त्याना म्हटलं ''गटर छाप'',', 'कंगनाने GenZ महिला आंदोलनकर्त्याना म्हटलं ''गटर
 छाप'', 
 
@@ -284,7 +284,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 म्हणाल्या, "हे कसले विद्यार्थी आहेत आणि किती अश्लील
 भाषेचा वापर करत आहेत." आंदोलकांनी ७५ वर्षीय पंतप्रधान
 नरेंद्र मोदी यांच्या दिवंगत आईबद्दल अश्लील वक्तव्ये
-केल्याचा आरोपही त्यांनी केला', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785255211932.png', NULL, true, 59, 3, '2026-07-28T16:13:34.464745+00:00', '2026-07-28T16:13:34.464745+00:00');
+केल्याचा आरोपही त्यांनी केला', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785255211932.png', NULL, true, 59, 3, '2026-07-28T16:13:34.464745+00:00', '2026-07-28T16:13:34.464745+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('822531a7-7d1b-407c-a185-c9495699bcef', 'विद्यार्थी आंदोलनादरम्यान तरुणांवर दाखल झालेले गुन्हे मागे घ्या, मुख्यमंत्र्ांचे आदेश', 'विद्यार्थी आंदोलनादरम्यान तरुणांवर दाखल झालेले
 गुन्हे मागे घ्या, मुख्यमंत्र्ांचे आदेश
 
@@ -293,7 +293,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 झालेल्या विद्यार्थी आंदोलनांदरम्यान तरुणांवर दाखल झालेले
 गुन्हे मागे घेण्याचे आदेश गृह विभागाला दिले. संबंधित
 न्यायालयांची आवश्यक ती परवानगी मिळाल्यानंतर हे गुन्हे
-मागे घेतले जातील, असे राज्य सरकारने म्हटले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785250635024.png', NULL, true, 58, 4, '2026-07-28T14:57:17.205171+00:00', '2026-07-28T14:57:17.205171+00:00');
+मागे घेतले जातील, असे राज्य सरकारने म्हटले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785250635024.png', NULL, true, 58, 4, '2026-07-28T14:57:17.205171+00:00', '2026-07-28T14:57:17.205171+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('bda37a26-0f79-4660-913f-21b4fdc18368', 'अल्पवयीनांना सोडा, क्राईम रेकॉर्डवरील आंदोलकांना दिलासा मिळणार नाही, CJP आंदोलनावर SC', 'अल्पवयीनांना सोडा, क्राईम रेकॉर्डवरील आंदोलकांना
 दिलासा मिळणार नाही, CJP आंदोलनावर SC
 
@@ -303,7 +303,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 कारवाई केली जाऊ नये. न्यायालयाने १८ वर्षापेक्षा कमी
 वयाच्या आंदोलकांची तात्काळ सुटका करण्याचे आदेशही
 दिले. न्यायालयाच्या म्हणण्यानुसार, गुन्हेगारी पार्श्वभूमी
-असलेल्या आंदोलकांना कोणताही दिलासा मिळणार नाही', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785250116473.png', NULL, true, 57, 3, '2026-07-28T14:48:40.564048+00:00', '2026-07-28T14:48:40.564048+00:00');
+असलेल्या आंदोलकांना कोणताही दिलासा मिळणार नाही', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785250116473.png', NULL, true, 57, 3, '2026-07-28T14:48:40.564048+00:00', '2026-07-28T14:48:40.564048+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('7926df9c-67dc-4a72-966b-c4c9e729038c', 'महाराष्ट्रातील ५ जिल्ह्यात विशेष कोर्ट अन् शेतीत एआय; राज्य मंत्रिमंडळाचे धडाकेबाज निर्णय', 'महाराष्ट्रातील ५ जिल्ह्यात विशेष कोर्ट अन् शेतीत
 एआय; राज्य मंत्रिमंडळाचे धडाकेबाज निर्णय
 
@@ -314,7 +314,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 ड्रग्ज प्रकरणांसाठी न्यायालय स्थापन करण्याचा निर्णय
 घेतला. तसेच MRVC च्या भांडवलात 4०० कोटींपर्यत वाढ,
 शेतीत AI वापरासाठी केंद्र व लोकप्रतिनिधींना जात वैधता
-प्रमाणपत्र सादर करण्यास मुदतवाढ दिली,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785249516538.png', NULL, true, 56, 3, '2026-07-28T14:38:41.346983+00:00', '2026-07-28T14:38:41.346983+00:00');
+प्रमाणपत्र सादर करण्यास मुदतवाढ दिली,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785249516538.png', NULL, true, 56, 3, '2026-07-28T14:38:41.346983+00:00', '2026-07-28T14:38:41.346983+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('4fea286c-5e5e-49c1-86f3-c3627f5968f7', 'प्रधानां'' ना हटवून ''प्रधानमंत्र्यां''ना वाचवले - अखिलेश यादव', '''प्रधानां'' ना हटवून ''प्रधानमंत्र्यां''ना वाचवले -
 अखिलेश यादव
 NEET-UG पेपरफुटीवरून समाजवादी पक्षाचे अध्यक्ष
@@ -323,7 +323,7 @@ NEET-UG पेपरफुटीवरून समाजवादी पक्�
 प्रधानमंत्रयां''ना वाचवले," असा टोला त्यांनी लगावला
 विद्यार्थयाच्या आंदोलनामुळेच सरकारला माघार घ्यावी लागली.
 भाजपने नियत साफ ठेवून काम करावे, केवळ कायदे बदलून
-पेपरफुटी थांबणार नाही, असा घणाघात त्यांनी केला,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785248635683.png', NULL, true, 55, 3, '2026-07-28T14:23:58.973314+00:00', '2026-07-28T14:23:58.973314+00:00');
+पेपरफुटी थांबणार नाही, असा घणाघात त्यांनी केला,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785248635683.png', NULL, true, 55, 3, '2026-07-28T14:23:58.973314+00:00', '2026-07-28T14:23:58.973314+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('39da63e4-d255-45fe-9d2d-120b9e780cf4', 'पेलेट गनचा वापर कुणाच्या आदेशाने? - प्रियांका गांधी', 'पेलेट गनचा वापर कुणाच्या आदेशाने? - प्रियांका
 गांधी
 
@@ -334,7 +334,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 का करण्यात आला? ते काय दहशतवादी होते का? असा
 संतप्त सवाल त्यांनी उपस्थित केला. तसेच, पेपरफुटी आणि
 शिक्षण व्यवस्थेतील त्रुटंवरून पंतप्रधान मोदी आणि गृहमंत्री
-अमित शहांनी उत्तर देण्याची मागणी केली.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785248064521.png', NULL, true, 54, 2, '2026-07-28T14:14:31.367021+00:00', '2026-07-28T14:14:31.367021+00:00');
+अमित शहांनी उत्तर देण्याची मागणी केली.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785248064521.png', NULL, true, 54, 2, '2026-07-28T14:14:31.367021+00:00', '2026-07-28T14:14:31.367021+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('206e7c8e-5703-422f-8404-71e9cc31b403', 'लाडकी बहीण'' योजनेच्या e-KYC साठी ६ महिन्यांची मुदत; अदिती तटकरेंची मोठी घोषणा', '''लाडकी बहीण'' योजनेच्या e-KYC साठी ६ महिन्यांची
 मुदत; अदिती तटकरेंची मोठी घोषणा
 मुख्यमंत्री लाडकी बहीण योजनेतील लाभार्थी महिलांना मंत्री
@@ -343,7 +343,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 दिली असून त्ुटी दुरुस्त करण्याची संधीही उपलब्ध करून
 दिली आहे. त्यामुळे पात्र महिला लाभापासून वंचित राहणार
 नाहीत. तर योजनेच्या हप्तावाढीबाबतचा अंतिम निर्णय
-मुख्यमंत्री घेतील, असेही त्यांनी स्पष्ट केले.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785132283171.png', NULL, true, 53, 2, '2026-07-27T06:04:47.589464+00:00', '2026-07-27T06:04:47.589464+00:00');
+मुख्यमंत्री घेतील, असेही त्यांनी स्पष्ट केले.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785132283171.png', NULL, true, 53, 2, '2026-07-27T06:04:47.589464+00:00', '2026-07-27T06:04:47.589464+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('d2e45830-c81b-48ea-8418-49827aa93277', 'E 20 इंधनाविरोधात 4 ऑगस्टला दिल्लीत संसद', '£20 इंधनाविरोधात 4 ऑगस्टला दिल्लीत संसद मार्च
 E20 इंधन धोरणाविरोधात दिल्लीतील टॅक्सी संघटनांनी 4
 ऑगस्ट रोजी संसद मार्च काढण्याची घोषणा केली आहे, या
@@ -351,7 +351,7 @@ E20 इंधन धोरणाविरोधात दिल्लीती�
 सहभागी होणार आहेत. £20 इंधनाचा पुनर्विचार, टोल
 टॅक्समध्ये कपात आणि ष80 किमी वेगमर्यादेचा फेरविचार
 यासह 6 प्रमुख मागण्या सरकारसमोर ठेवल्या आहेत. हे
-आंदोलन शांततापूर्ण असेल असे संघटनेने स्पष्ट केले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785129804580.png', NULL, true, 52, 3, '2026-07-27T05:23:29.813977+00:00', '2026-07-27T05:23:29.813977+00:00');
+आंदोलन शांततापूर्ण असेल असे संघटनेने स्पष्ट केले आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785129804580.png', NULL, true, 52, 3, '2026-07-27T05:23:29.813977+00:00', '2026-07-27T05:23:29.813977+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('ea885848-3a9e-47b3-bb25-e7aa6ddd8470', 'धुळ्यात लोकांच्या डोळ्यासमोर पुराच्या पाण्यात व्यक्ती वाहून गेला, लाईव्ह थरार कॅमेरात कैद', 'धुळ्यात लोकांच्या डोळ्यासमोर पुराच्या पाण्यात
 व्यक्ती वाहून गेला, लाईव्ह थरार कॅमेरात कैद
 नांदवण (ता. साक्री, जि. धुळे) येथील पुलावरून पुराच्या
@@ -360,7 +360,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 त्यांच्याजवळील मोबाईल सुरू असल्याने ओळख पटवणे
 शक्य झाले. या घटनेचा व्हिडीओ व्हायरल झाला आहे. दरवर्षी
 अशा दुर्घटना घडत असूनही उंच पूल न बांधल्याने ग्रामस्थांनी
-प्रशासनाविरोधात तीव्र संताप व्यक्त केला आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785080902900.png', NULL, true, 51, 2, '2026-07-26T15:48:26.62928+00:00', '2026-07-26T15:48:26.62928+00:00');
+प्रशासनाविरोधात तीव्र संताप व्यक्त केला आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785080902900.png', NULL, true, 51, 2, '2026-07-26T15:48:26.62928+00:00', '2026-07-26T15:48:26.62928+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('0053e4eb-b61b-49da-949d-3309555e2487', 'NEET पेपरफुटी प्रकरण: धर्ेंद्रप्रधान यांचा राजीनामा;, अण्णा हजारेंची प्रतिक्रिया आली समोर', 'NEET पेपरफुटी प्रकरण: धर्ेंद्रप्रधान यांचा
 राजीनामा;, अण्णा हजारेंची प्रतिक्रिया आली समोर
 NEET पेपरफुटीप्रकरणी शिक्षणमंत्री धर्में्रप्रधान यांनी
@@ -369,7 +369,7 @@ NEET पेपरफुटीप्रकरणी शिक्षणमंत�
 म्हणाले, ''कुठलेही प्रश्च संवादाने सुटतात. माझी २२ उपोषणे
 झाली, पण मी कधी हिंसा केली नाही. या राजीनाम्यानंतर
 कोण जिंकले किंवा हरले हे मी मानत नाही;, समाजाच्या
-भलाईसाठी काम करत राहावे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785080190693.png', NULL, true, 50, 1, '2026-07-26T15:36:34.361758+00:00', '2026-07-26T15:36:34.361758+00:00');
+भलाईसाठी काम करत राहावे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785080190693.png', NULL, true, 50, 1, '2026-07-26T15:36:34.361758+00:00', '2026-07-26T15:36:34.361758+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('40e95788-5f19-4810-92b7-f6a4f4ae7472', 'जेन झी''ने सरकारच्या झिंज्या उपटल्या, अभिनंदन करण्यासाठी मोर्चा होणारच: राज ठाकरे', '''जेन झी''ने सरकारच्या झिंज्या उपटल्या, अभिनंदन
 करण्यासाठी मोर्चा होणारच: राज ठाकरे
 नीट पेपरफुटीविरोधात जंतरमंतरवर महिन्याभरापासून सुरू
@@ -378,7 +378,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 मनसे प्रमुख राज ठाकरे यांनी ''तरुणांनी सरकारच्या झिंज्या
 उपटून त्याला जमिनीवर आणले,'' असा टोला लगावला. उद्या
 शिवाजी पार्क येथे उद्धव व राज ठाकरे यांच्या नेतृत्वाखाली
-विद्यार्थ्याच्या पािंब्यासाठी भव्य विजय मोर्चा निघणार आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785079707198.png', NULL, true, 49, 2, '2026-07-26T15:28:31.623649+00:00', '2026-07-26T15:28:31.623649+00:00');
+विद्यार्थ्याच्या पािंब्यासाठी भव्य विजय मोर्चा निघणार आहे', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785079707198.png', NULL, true, 49, 2, '2026-07-26T15:28:31.623649+00:00', '2026-07-26T15:28:31.623649+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('55b19179-1522-43a7-897a-f877f144b05d', '२२ जणांनी जीवन संपवले याबाबत खंत नाही, प्रकाश आंबेडकरांकडून प्रधानांच्या राजीनाम्यावर टीका', '२२ जणांनी जीवन संपवले याबाबत खंत नाही, प्रकाश
 आंबेडकरांकडून प्रधानांच्या राजीनाम्यावर टीका
 नीट पेपरफुटीप्रकरणी विद्यार्थ्यांच्या आंदोलनामुळे केंद्रीय
@@ -388,7 +388,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 आगीत तेल टाकलंय. २२ विद्यार्थयाच्या आत्महत्या आणि
 पोलिसांच्या अत्याचाराबाबत राजीनाम्यात खंत व्यक्त केली
 नाही. नुकसानभरपाई व परीक्षेतील सुधारणा याबाबत स्पष्टता
-यायला हवी होती', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785079036264.png', NULL, true, 48, 2, '2026-07-26T15:17:20.166281+00:00', '2026-07-26T15:17:20.166281+00:00');
+यायला हवी होती', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785079036264.png', NULL, true, 48, 2, '2026-07-26T15:17:20.166281+00:00', '2026-07-26T15:17:20.166281+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('abfd296b-4534-4399-8926-d729d18464ce', 'शेतकरी कर्जमाफी योजनेच्या पडताळणीत २ लाख शेतकरी अपात्र, संख्या वाढण्याची शक्यता', 'शेतकरी कर्जमाफी योजनेच्या पडताळणीत २ लाख
 शेतकरी अपात्र, संख्या वाढण्याची शक्यता
 राज्य सरकारच्या शेतकरी कर्जमुक्ती योजनेअंतर्गत ३१
@@ -398,7 +398,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 पात्र, तर योजनेतील निकषांमुळे सुमारे २ लाख शेतकरी
 अपात्र ठरले आहेत. उर्वरित १२ ते १३ लाख अर्जाची
 पडताळणी सुरू असून, अपात्र लाभार्थयाची संख्या अजून
-वाढण्याची शक्यता वर्तवण्यात येत आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785077479995.png', NULL, true, 47, 2, '2026-07-26T14:51:24.742958+00:00', '2026-07-26T14:51:24.742958+00:00');
+वाढण्याची शक्यता वर्तवण्यात येत आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785077479995.png', NULL, true, 47, 2, '2026-07-26T14:51:24.742958+00:00', '2026-07-26T14:51:24.742958+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('4a339fae-5832-4be9-b67a-77fd9b99b010', 'विद्यार्थ्यांना पेलेट गनसह मारण्याचा आदेश कोणी दिला?" राहुल गांधींचं अमित शाहांना पत्र', '''विद्यार्थ्यांना पेलेट गनसह मारण्याचा आदेश कोणी
 दिला?" राहुल गांधींचं अमित शाहांना पत्र
 कँग्रेस नेते राहुल गांधी यांनी जंतर-मंतर येथील लाठीचार्ज
@@ -408,7 +408,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 विद्यर्ी जखमी झाले. पोलिसांकडून विद्यर्थिनींनाही मारहाण
 करण्यात आली व त्यांच्या गुप्तांगांना लक्ष्य करण्यात आले.
 पेलेट गनसह प्राणघातक बळाचा वापर करण्यास तु्ही
-परवानगी दिली होती का?"', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785072664853.png', NULL, true, 46, 2, '2026-07-26T13:31:13.780931+00:00', '2026-07-26T13:31:13.780931+00:00');
+परवानगी दिली होती का?"', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785072664853.png', NULL, true, 46, 2, '2026-07-26T13:31:13.780931+00:00', '2026-07-26T13:31:13.780931+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('e42efbce-4b56-469e-b422-100d772fa6fe', 'अंधभक्तांविरुद्ध देशभक्त जिंकले, झुरळाने हुकमूशहाला नमवलं: उद्धव ठाकरे', 'अंधभक्तांविरुद्ध देशभक्त जिंकले, झुरळाने
 हुकमूशहाला नमवलं: उद्धव ठाकरे
 NEET पेपरफुटी प्रकरणी जंतर-मंतरवरील आंदोलनाला यश
@@ -417,7 +417,7 @@ NEET पेपरफुटी प्रकरणी जंतर-मंतरव
 सभा आयोजित केली. सभेत बोलताना उद्धव ठाकरे म्हणाले,
 अंधभक्तांविरोधात देशभक्त जिंकले असून भाजपविरुद्ध
 भारत असा संघर्ष सुरू झाला आहे. काल एका झुरळाने
-हुकमूशहाला नमवलं असून हा खरा विष्णूचा अवतार आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785072218439.png', NULL, true, 45, 2, '2026-07-26T13:23:42.668385+00:00', '2026-07-26T13:23:42.668385+00:00');
+हुकमूशहाला नमवलं असून हा खरा विष्णूचा अवतार आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785072218439.png', NULL, true, 45, 2, '2026-07-26T13:23:42.668385+00:00', '2026-07-26T13:23:42.668385+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('1322080a-3796-451a-9adc-c2a96c52f5da', 'हाच दिल्ली अन् महाराष्ट्र पोलिसांमध्ये फरक- राज ठाकरे', 'हाच दिल्ली अन् महाराष्ट्र पोलिसांमध्ये फरक- राज
 ठाकरे
 ''मुंबईच्या सर्व पोलिसांचे मी आभार मानतो. त्यांनी उत्तमरित्या
@@ -426,7 +426,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 आहेत आणि दिल्लीचे पोलीस कसे आहेत, हे जगाला कळलं,
 मी संपूर्ण पोलीस यंतरणेचे आभार मानतो'', असं मनसे अध्यक्ष
 राज ठाकरे यांनी म्हटले. मुंबईतील मोर्चात राज ठाकरे बोलत
-होते.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785071422922.png', NULL, true, 44, 2, '2026-07-26T13:10:27.487742+00:00', '2026-07-26T13:10:27.487742+00:00');
+होते.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785071422922.png', NULL, true, 44, 2, '2026-07-26T13:10:27.487742+00:00', '2026-07-26T13:10:27.487742+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('79f0e7b2-488f-43fb-bd10-7f2e965bed4b', 'आंदोलनावेळी धमक्या आल्या, आम्ही घर सोडलं, पण मुलाने संघर्ष थांबवला नाही; अभिजीतची आई रडली', 'आंदोलनावेळी धमक्या आल्या, आम्ही घर सोडलं, पण
 मुलाने संघर्ष थांबवला नाही; अभिजीतची आई रडली
 धर्ेंर प्रधानांच्या राजीनाम्यानंतर मुलांना मिळालेल्या
@@ -436,7 +436,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 होता आणि झोपही लागत नव्हती. पण देशभरातील मुलांनी
 अभिजीतला साथ दिली, लोकशाहीच्या रक्षणासाठी लढले, ते
 पाहून अभिजीतचा अभिमान वाटतो, अशा भावना (JP प्रमुख
-अभिजीत दिपकेंच्या आईने व्यक्त केल्या आहेत', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785070982274.png', NULL, true, 43, 2, '2026-07-26T13:03:06.738701+00:00', '2026-07-26T13:03:06.738701+00:00');
+अभिजीत दिपकेंच्या आईने व्यक्त केल्या आहेत', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785070982274.png', NULL, true, 43, 2, '2026-07-26T13:03:06.738701+00:00', '2026-07-26T13:03:06.738701+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('db6b8ab5-4d82-4241-9aff-f37db8457f2d', 'प्रधान यांचा राजीनामा १५ दिवसांपूर्वीच व्हायला हवा होता; छगन भुजबळांचा सरकारला ''घरचा आहेर', 'प्रधान यांचा राजीनामा १५ दिवसांपूर्वीच व्हायला हवा
 होता; छगन भुजबळांचा सरकारला ''घरचा आहेर
 नीट पेपरफुटी प्रकरण आणि वाढत्या आंदोलनानंतर धरमेंद्र
@@ -446,7 +446,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 लाठीचार्ज आणि देशातील संतापाची लाट टळली असती,
 असे भुजबळ म्हणाले. तसेच लोकांनी व्यक्त केलेला संताप
 शांत करण्यासाठी आता सर्वांशी संवाद साधण्याची गरज
-असल्याचेही त्यांनी स्पष्ट केले.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785070344890.jpg', NULL, true, 42, 2, '2026-07-26T12:52:27.938285+00:00', '2026-07-26T12:52:27.938285+00:00');
+असल्याचेही त्यांनी स्पष्ट केले.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785070344890.jpg', NULL, true, 42, 2, '2026-07-26T12:52:27.938285+00:00', '2026-07-26T12:52:27.938285+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('5511ca3f-2c74-467e-aa08-825b6796af02', 'विजय दिवस! देशासाठी लढणाऱ्या महान योद्धांना अभिवादन', 'विजय दिवस! देशासाठी लढणाऱ्या महान योद्धांना
 अभिवादन
 देशासाठी छातीवर सगळे वार झेलू. रक्त सांडू पण मायभूमीला
@@ -456,7 +456,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 दोन दिवस कारगिलचे युद्ध लढले गेले. पाकिस्तानी लष्कर व
 दहशतवाद्यांचे मनसुबे इंडियन आर्मीने उलथून लावले. यात
 भारताचे 527 जवान शहीद झाले. आज विजय दिवस आहे,
-तुमच्या त्यागाला शत शत नमन.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785069669639.jpg', NULL, true, 41, 3, '2026-07-26T12:41:14.085496+00:00', '2026-07-26T12:41:14.085496+00:00');
+तुमच्या त्यागाला शत शत नमन.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785069669639.jpg', NULL, true, 41, 3, '2026-07-26T12:41:14.085496+00:00', '2026-07-26T12:41:14.085496+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('4b5181d5-c693-4dbc-ac0f-98c60dbd3943', 'BREAKING- CJP ची आणखी मोठी घोषणा', 'BREAKING- CJP ची आणखी मोठी घोषणा
 CJP चे प्रवक्ते सौरव दास यांनी मोठी घोषणा केली आहे. ते
 म्हणाले की, जरी आंदोलन संपले असले तरी, 20 जुलै रोजी
@@ -465,7 +465,7 @@ CJP चे प्रवक्ते सौरव दास यांनी म�
 डोक्यावर लाठ्यांनी प्रहार करताना आणि बळाचा अतिवापर
 करताना दिसलेल्या पोलीस कर्मचाऱ्यांविरुद्ध तसेच RSS
 कार्यकर्त्यविरुद्ध लवकरच आम्ही कायदेशीर कारवाई सुरु
-करणार आहोत', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785069042729.jpg', NULL, true, 40, 2, '2026-07-26T12:30:47.14481+00:00', '2026-07-26T12:30:47.14481+00:00');
+करणार आहोत', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1785069042729.jpg', NULL, true, 40, 2, '2026-07-26T12:30:47.14481+00:00', '2026-07-26T12:30:47.14481+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a3abc3f7-3bab-4dda-959b-3d7cf716a763', 'हे असेच चालू राहू देऊ शकत नाही: नीट पेपरफुटीप्रकरणी सुप्रीम कोर्टाची केंद्र सरकारला तंबी', 'हे असेच चालू राहू देऊ शकत नाही: नीट
 पेपरफुटीप्रकरणी सुप्रीम कोर्टाची केंद्र सरकारला तंबी
 NEET-UG परीक्षेचा पेपर फुटल्यानंतर सुधारणांच्या
@@ -474,7 +474,7 @@ NEET-UG परीक्षेचा पेपर फुटल्यानंत�
 आणि नॅशनल टेस्टिंग एजन्सीला (NTA) दिले आहेत.
 सध्याची परिस्थिती अशीच चालू ठेवता येणार नाही, असे
 नमूद करत कोर्टीने केंद्र सरकारला ''चुकांचे सत्र" थांबवण्यास
-सांगितले आहे,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992897293.jpg', NULL, true, 39, 3, '2026-07-25T15:21:41.453954+00:00', '2026-07-25T15:21:41.453954+00:00');
+सांगितले आहे,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992897293.jpg', NULL, true, 39, 3, '2026-07-25T15:21:41.453954+00:00', '2026-07-25T15:21:41.453954+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('d787b828-d473-4ee8-8dd2-3bb00b9951de', 'प्रधान यांच्या राजीनाम्यावर वांगचुक यांची प्रतिक्रिया,', 'प्रधान यांच्या राजीनाम्यावर वांगचुक यांची प्रतिक्रिया,
 म्हणाले- CJP आणि Gen Z चे अभिनंदन
 शिक्षणमंत्रीपदाचा धर्मंद्र प्रधान यांनी राजीनामा दिल्यानंतर
@@ -483,7 +483,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 चिकाटीचा विजय आहे. सीजेपी (CJP) आणि देशातील
 ''जनरेशन झेड''चे (Gen Z) अभिनंदन; तसेच, ज्या
 नागरिकांनी भीती झुगारून देशाच्या कानाकोपऱ्यातून आपला
-आवाज उठवला, त्या सर्वाचे आभार.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992818686.webp', NULL, true, 38, 2, '2026-07-25T15:20:21.09805+00:00', '2026-07-25T15:20:21.09805+00:00');
+आवाज उठवला, त्या सर्वाचे आभार.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992818686.webp', NULL, true, 38, 2, '2026-07-25T15:20:21.09805+00:00', '2026-07-25T15:20:21.09805+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('0fe51595-e00d-4ecf-b35d-fb344cdd40ca', 'Gen Z'' म्हणजे काय?', '''Gen Z'' म्हणजे काय? जाणून घ्या या पिढीचे नाव,
 वैशिष्ट्ये आणि डिजिटल जगतातील महत्त्व
 १९९७ ते २०१२ दरम्यान जन्मलेल्या पिढीला ''Generation
@@ -493,7 +493,7 @@ Z'' किंवा ''Gen Z'' म्हटले जाते. Generation Y न�
 ''डिजिटल नेटिव्ह'' म्हणून ओळखली जाते. फ्रीलान्सिंग,
 स्टार्टअप्स, मानसिक आरोग्य आणि सामाजिक विषयांबाबत
 ही पिढी अधिक जागरुक आणि खुला दृष्टिकोन ठेवणारी
-आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992750241.jpg', NULL, true, 37, 2, '2026-07-25T15:19:14.478948+00:00', '2026-07-25T15:19:14.478948+00:00');
+आहे.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992750241.jpg', NULL, true, 37, 2, '2026-07-25T15:19:14.478948+00:00', '2026-07-25T15:19:14.478948+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('bac2de2b-0cf2-4bb4-b022-0a200db8be85', 'NEET लढ्यावर शरद पवारांची मोठी प्रतिक्रिया', 'NEET लढ्यावर शरद पवारांची मोठी प्रतिक्रिया
 NEET पेपरफुटीप्रकरणी जंतर-मंतरवर 28 दिवस तरुणांनी
 दिलेला लढा वाखाणण्याजोगा आहे. विद्यार्थयाच्या मागणीमुळे
@@ -501,7 +501,7 @@ NEET पेपरफुटीप्रकरणी जंतर-मंतरव�
 राहून सरकारला नमवणारा हा लढा लोकशाहीच्या ताकदीचे
 प्रतीक आहे. युवकांना पाठबळ देणाऱ्या विरोधी खासदारांचे
 आभार. देशातील लोकशाहीने कात टाकली असून याचे श्रेय
-युवा पिढीला जाते, असे शरद पवार यांनी ट्वीट करून म्हणले,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992671748.jpg', NULL, true, 36, 2, '2026-07-25T15:18:00.114755+00:00', '2026-07-25T15:18:00.114755+00:00');
+युवा पिढीला जाते, असे शरद पवार यांनी ट्वीट करून म्हणले,', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784992671748.jpg', NULL, true, 36, 2, '2026-07-25T15:18:00.114755+00:00', '2026-07-25T15:18:00.114755+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('6d6ae008-8291-43f6-9eaa-684e8a771dc0', 'शिक्षणमंत्र्ांच्या राजीनामा, रोहित पवारांचेट्वीट', 'शिक्षणमंत्र्ांच्या राजीनामा, रोहित पवारांचेट्वीट
 शिक्षणमंत्री धर्में् प्रधान यांच्या राजीनाम्यानंतर आमदार
 रोहित पवार यांनी ट्वीट करत विद्दयर्थ्याचे कौतुक केले. 12
@@ -509,7 +509,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 झुकवले. लाठ्या-काठ्या सोसून विद्यर्थयानी ''मिशन राजीनामा
 यशस्वी केले, आंदोलकांना दहशतवादी व परदेशी हस्तक
 म्हणणाऱ्या सत्ताधाञ्यांना या राजीनाम्याने चोख प्रत्युत्तर दिले
-आहे, असे ते म्हणाले,', NULL, NULL, true, 35, 2, '2026-07-25T15:16:34.504418+00:00', '2026-07-25T15:16:34.504418+00:00');
+आहे, असे ते म्हणाले,', NULL, NULL, true, 35, 2, '2026-07-25T15:16:34.504418+00:00', '2026-07-25T15:16:34.504418+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('6bad0f45-5aa6-4fea-9620-7c451997bef9', 'महिला आंदोलकाला मारणाऱ्या DCP ला ड्युटीवरून हटवलं', 'महिला आंदोलकाला मारणाऱ्या DCP ला ड्युटीवरून
 हटले
 जंतर-मंतर येथे नीट पेपरफुटीविरोधात सुरू असलेल्या
@@ -519,7 +519,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 तेथील ड्युटीवरून हटवून त्यांच्या मूळ ठिकाणी पाठवले
 आहे. या घटनेची दिल्ली उच्च न्यायालयाने गंभीर दखल घेत
 पोलिसांकडून स्पष्टीकरण मागवले आहे, आंदोलनादरम्यान
-पोलिसांच्या लाठीचार्चमुळे तणाव वाढला होता.', NULL, NULL, true, 34, 3, '2026-07-23T15:59:21.942942+00:00', '2026-07-23T15:59:21.942942+00:00');
+पोलिसांच्या लाठीचार्चमुळे तणाव वाढला होता.', NULL, NULL, true, 34, 3, '2026-07-23T15:59:21.942942+00:00', '2026-07-23T15:59:21.942942+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('611afeb5-feee-42d7-8a49-a040ebb5f8a0', 'आतापर्यत कोणत्या चित्रपट कलाकारांनी विद्यार्थ्यांच्या निदर्शनांना पाठिंबा दिला?', 'आतापर्यत कोणत्या चित्रपट कलाकारांनी विद्यार्थ्यांच्या
 निदर्शनांना पाठिंबा दिला?
 नीट परीक्षेची प्रनपत्रिका फुटल्याप्रकरणी विद्यर्थयानी केलेल्या
@@ -529,7 +529,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 पाठिंबा दर्शवला. त्याचबरोबर, हुमा कुरेशी, साकिब सलीम,
 रचित सिंग, आयशा खान, शबाना आझमी आणि प्रकाश राज
 हे आंदोलनात सहभागी होऊन विद्यार्थयाच्या समर्थनार्थ उभे
-राहिलेले दिसले', NULL, NULL, true, 33, 3, '2026-07-23T15:58:35.190015+00:00', '2026-07-23T15:58:35.190015+00:00');
+राहिलेले दिसले', NULL, NULL, true, 33, 3, '2026-07-23T15:58:35.190015+00:00', '2026-07-23T15:58:35.190015+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('73e9bd91-f82b-4f3f-a7eb-69564b248421', 'NEET पेपरफुटी: "कॉकरोच जनता पार्टी''ची २४ जुलैला देशव्यापी आंदोलनाची हाक', 'NEET पेपरफुटी: "कॉकरोच जनता पार्टी''ची २४
 जुलैला देशव्यापी आंदोलनाची हाक
 NEET पेपरफुटी व विद्यार्थयंच्या मागण्यांसाठी ''कॉकरोच
@@ -538,7 +538,7 @@ NEET पेपरफुटी व विद्यार्थयंच्या 
 प्रत्येक जिल्ह्यात हे शंततापूर्ण आंदोलन होणार असून यात
 केंद्रीय शिक्षणमंत्री धर्में् प्रधान यांच्या राजीनाम्याची मागणी
 केली जाईल. या आंदोलनात मोठ्या संख्येने सहभागी होण्याचे
-आवाहन सीजेपीने ''एक्स''वर पोस्टर शेअर करत केले आहे,', NULL, NULL, true, 32, 3, '2026-07-23T15:58:07.039486+00:00', '2026-07-23T15:58:07.039486+00:00');
+आवाहन सीजेपीने ''एक्स''वर पोस्टर शेअर करत केले आहे,', NULL, NULL, true, 32, 3, '2026-07-23T15:58:07.039486+00:00', '2026-07-23T15:58:07.039486+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('79c2ddef-3063-4e92-bbc1-ee847fb78d7d', 'राजीनाम्याशिवाय चर्चा नाही, CJP ठाम', 'राजीनाम्याशिवाय चर्चा नाही, CJP ठाम
 दिल्लीतील जंतर-मंतरवर सीजेपी पक्षाचे आंदोलन सुरूच
 आहे. केंद्र सरकारने चर्चेचे दिलेले निमंत्रण सीजेपीने फेटाळले
@@ -546,7 +546,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 मागणीवर पक्ष ठाम आहे. पीएम मोदी यांनी ''नीट'' पेपर लीक
 प्रकरण फास्ट ्रेक कोर्टात चालवण्याची घोषणा केली आहे
 तरीही प्रधान यांच्या राजीनाम्याशिवाय सरकारशी कोणतीही
-चर्चा करणार नाही, असा इशारा सीजेपीने दिला आहे,', NULL, NULL, true, 31, 3, '2026-07-23T15:57:27.384768+00:00', '2026-07-23T15:57:27.384768+00:00');
+चर्चा करणार नाही, असा इशारा सीजेपीने दिला आहे,', NULL, NULL, true, 31, 3, '2026-07-23T15:57:27.384768+00:00', '2026-07-23T15:57:27.384768+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('ce99c8ef-4508-4b2b-9eb7-d4882c181f3e', 'मोठी बातमी! शरद पवार थेट जंतर-मंतरवर;, अभिजित दिपकेंची घेतली भेट', 'मोठी बातमी! शरद पवार थेट जंतर-मंतरवर;, अभिजित
 दिपकेंची घेतली भेट
 नवी दिल्लीतील जंतर-मंतरवर NEET पेपरफुटीविरोधात
@@ -556,7 +556,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 पवारांना दिली. लाखो विद्यार्थ्याचे भवितव्य अंधारात असताना
 शिक्षणमंत्रांवर कारवाई का नाही, असा प्रश्न विद्यार्थयानी
 उपस्थित केला. पवारांनी पोलिसांच्या अत्याचारावर चिंता
-व्यक्त केली', NULL, NULL, true, 30, 12, '2026-07-21T12:18:37.414088+00:00', '2026-07-21T12:18:37.414088+00:00');
+व्यक्त केली', NULL, NULL, true, 30, 12, '2026-07-21T12:18:37.414088+00:00', '2026-07-21T12:18:37.414088+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a24f37c8-4369-4011-ad62-fa441ea86353', 'विद्यार्थ्याना पाटिंबा द्यायला राहुल गांधी खासदार घेऊन थेट पीएम मोदींच्या घरावर धडकले', 'विद्यार्थ्याना पाटिंबा द्यायला राहुल गांधी खासदार
 घेऊन थेट पीएम मोदींच्या घरावर धडकले
 दिल्लीत नीट पेपर लीक प्रकरणी CJP च्या मोर्चादरम्यान
@@ -566,7 +566,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 पंतप्रधानांच्या निवासाबाहेर ठिय्या आंदोलन केले. यावेळी
 काँग्रेस नेत्यांनी जोरदार घोषणाबाजी करत पंतप्रधान नरें्र
 मोदी, अमित शाह व धर्में्र प्रधान यांच्या राजीनाम्याची मागणी
-केली.', NULL, NULL, true, 29, 8, '2026-07-21T12:18:09.864252+00:00', '2026-07-21T12:18:09.864252+00:00');
+केली.', NULL, NULL, true, 29, 8, '2026-07-21T12:18:09.864252+00:00', '2026-07-21T12:18:09.864252+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('d4b1e172-4ad4-4322-ac56-aa29302e8075', 'CJP आंदोलनावर मुंबई पोलिसांची मोठी कारवाई', 'CJP आंदोलनावर मुंबई पोलिसांची मोठी कारवाई
 ९०० हून अधिक आंदोलकांवर FIR दाखल
 मुंबईत (JP आंदोलनाप्रकरणी पोलिसांनी विविध ठाण्यांत
@@ -576,7 +576,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 दादर (७0+), सायन (४०+), वरळी, काळाचौकी, भोईवाडा
 व वडाळा टीटी येथे गुन्हे दाखल झाले. चैत्यभूमीवरील
 आंदोलनाप्रकरणी 4० हून अधिक जणांवर स्वतंत्र ३ गुन्हे
-दाखल करून पुढील तपास सुरू आहे.', NULL, NULL, true, 28, 8, '2026-07-21T12:17:39.089364+00:00', '2026-07-21T12:17:39.089364+00:00');
+दाखल करून पुढील तपास सुरू आहे.', NULL, NULL, true, 28, 8, '2026-07-21T12:17:39.089364+00:00', '2026-07-21T12:17:39.089364+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('7a014eaf-bb6a-4641-941f-83b1e92de9c2', 'दिल्लीत पोलिसांचा विद्यर्थ्यावर बेछूट लाठीमार, राज ठाकरेंनी केंद्र सरकारला सुनावलं', 'दिल्लीत पोलिसांचा विद्यर्थ्यावर बेछूट लाठीमार, राज
 ठाकरेंनी केंद्र सरकारला सुनावलं
 दिल्लीत आंदोलक विद्यार्थयांवरील लाठीमारावरून मनसे
@@ -587,7 +587,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 मोदींनी ''परीक्षा पे चर्चा'' ऐवजी विद्यर्थयांशी थेट संवाद साधून
 आंदोलकांचा संताप समजून घ्यावा, असे आवाहन राज
 =
-ठाकरेंनी केले.', NULL, NULL, true, 27, 8, '2026-07-21T12:17:09.537897+00:00', '2026-07-21T12:17:09.537897+00:00');
+ठाकरेंनी केले.', NULL, NULL, true, 27, 8, '2026-07-21T12:17:09.537897+00:00', '2026-07-21T12:17:09.537897+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('3a7d000b-d6c8-49eb-b261-4bf19d280785', 'महाराष्ट्राचे दादा-वहिनी आंदोलक विद्यार्थ्यासाठी मैदानात, रितेश-जेनेलियाचा उघड पाठिंबा', 'महाराष्ट्राचे दादा-वहिनी आंदोलक विद्यार्थ्यासाठी
 मैदानात, रितेश-जेनेलियाचा उघड पाठिंबा
 नीट पेपरफुटी व शिक्षण व्यवस्थेतील अव्यवस्थेविरोधात
@@ -597,7 +597,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 देशातील तरुणांच्या पाठीशी खंबीरपणे उभे आहोत, त्यांचा
 आवाज ऐकला गेला पाहिजे. हे तरुणच आपल्या लोकशाहीचे
 स्पंदन व भविष्याचे शिल्पकार आहेत, त्यांना सक्षम करूया,
-अशी भूमिका मांडली.', NULL, NULL, true, 26, 8, '2026-07-21T12:16:31.711257+00:00', '2026-07-21T12:16:31.711257+00:00');
+अशी भूमिका मांडली.', NULL, NULL, true, 26, 8, '2026-07-21T12:16:31.711257+00:00', '2026-07-21T12:16:31.711257+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('c7f883ed-81c7-4b67-b37b-54ac83ab1184', 'BIG BREAKING- महाराष्र्रबंदची हाक', 'BIG BREAKING- महाराष्र्रबंदची हाक
 काल दिल्लीत शांततापूर्ण आंदोलन करणाऱ्या विद्यार्थयावर
 झालेल्या अमानुष हल्ल्याच्या आणि लाठीचार्जच्या
@@ -605,7 +605,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 दडपशाहीचा निषेध करण्यासाठी ''वंचित बहुजन आघाडी''ने
 23 जुलै रोजी ''महाराष्ट्रबंद''ची हाक दिली आहे. प्रकाश
 आंबेडकर यांनी पोस्ट करत याची माहिती दिली. 23 जुलैच्या
-''महाराष्ट्रबंद ''ला पारठिंबा द्यावा, असे आवाहन केले', NULL, NULL, true, 25, 6, '2026-07-21T12:15:49.677545+00:00', '2026-07-21T12:15:49.677545+00:00');
+''महाराष्ट्रबंद ''ला पारठिंबा द्यावा, असे आवाहन केले', NULL, NULL, true, 25, 6, '2026-07-21T12:15:49.677545+00:00', '2026-07-21T12:15:49.677545+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('4b97d8e0-e598-47f2-853d-ca067f5e15c2', 'माझी मोदींना विनंती आहे की त्यांनी...राज ठाकरे', 'माझी मोदींना विनंती आहे की त्यांनी...राज ठाकरे
 माझी पंतप्रधान नरें्र मोदींना विनंती आहे. ती ''परीक्षा पे चर्चा
 इत्यादी करता ना मग आता विद्यार्थ्याशी चर्चा करा. त्यांच्या
@@ -613,7 +613,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 यापेक्षा या देशातील विद्यार्थ्याचा आक्रोश महत्वाचा आहे, असे
 राज ठाकरे म्हणाले. तसेच या आंदोलनाला, या मागण्यांना
 पाठींबा आधीपासून होता आणि यापुढे राहील, असे म्हटले.
-वाचा राज ठाकरेंची पोस्ट', NULL, NULL, true, 24, 6, '2026-07-21T12:15:24.512733+00:00', '2026-07-21T12:15:24.512733+00:00');
+वाचा राज ठाकरेंची पोस्ट', NULL, NULL, true, 24, 6, '2026-07-21T12:15:24.512733+00:00', '2026-07-21T12:15:24.512733+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('1dba6836-debf-4638-bd52-7fd072e3815e', 'सरकारलाच रुग्णालयात भरती करण्याची गरज- राज ठाकरे', 'सरकारलाच रुग्णालयात भरती करण्याची गरज- राज
 ठाकरे
 सरकारने सोनम वांगचुक यांना जबरदस्तीने उचलून रुग्णालयात
@@ -623,7 +623,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 काळजी नव्हती हे नक्की. काल आंदोलकांवर केलेला
 लाठीचार्ज, हे पाहून हे सरकारच मानसिक रुग्ण झालं आहे
 आणि त्यांना रुग्णालयात भरती करण्याची गरज आहे असं
-दिसतंय, असे राज ठाकरे म्हणाले.', NULL, NULL, true, 23, 5, '2026-07-21T12:14:57.875976+00:00', '2026-07-21T12:14:57.875976+00:00');
+दिसतंय, असे राज ठाकरे म्हणाले.', NULL, NULL, true, 23, 5, '2026-07-21T12:14:57.875976+00:00', '2026-07-21T12:14:57.875976+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('8df9096b-557f-400c-9522-7c687624dbd7', 'मुलींवर अमानुषपणे लाठीचार्ज! ठाकरेचे ट्वीट', 'मुलींवर अमानुषपणे लाठीचार्ज! ठाकरेचे ट्वीट
 दिल्लीतील जंतर-मंतरवर पोलिसांनी मुलींवरही अमानुषपणे
 लाठीचार्ज केला, याचा एक व्हिडिओ आ दित्य ठाकरेंनी ट्वीट
@@ -632,7 +632,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 एखादा दुसरा देश आहे का जिथे इतकी दडपशाही करणारी
 आंणि क्रूर राजवट सत्तेवर आहे? असा सवाल त्यांनी मोदी
 सरकारला विचारला आहे. आता यावर भाजप काय उत्तर देणार
-ते पाहावं लागेल,', NULL, NULL, true, 22, 3, '2026-07-21T12:14:25.442583+00:00', '2026-07-21T12:14:25.442583+00:00');
+ते पाहावं लागेल,', NULL, NULL, true, 22, 3, '2026-07-21T12:14:25.442583+00:00', '2026-07-21T12:14:25.442583+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a55db81b-0d75-4a82-a64e-9e1ebb1b267f', 'अमित शाह-मोदींनी राजीनामा द्यावा', 'अमित शाह-मोदींनी राजीनामा द्यावा
 जंतर-मंतरवरील आंदोलनादरम्यान, पोलिसांकडून विद्यर्थयावर
 लाठीमार केला गेला. यावर राहुल गांधींनी तीव्र संताप व्यक्त
@@ -641,7 +641,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 मागणी केली आहे. गृहमंत्री अमित शाह आणि पंतप्रधान नरें्र
 मोदींनी राजीनामा द्यावा, असेही ते म्हणाले. अदानी, अंबानी,
 १SS मुळे भविष्य नाही असं विद्यार्थी म्हणतायेत, असेही ते
-म्हणाले', NULL, NULL, true, 21, 3, '2026-07-21T12:13:30.508243+00:00', '2026-07-21T12:13:30.508243+00:00');
+म्हणाले', NULL, NULL, true, 21, 3, '2026-07-21T12:13:30.508243+00:00', '2026-07-21T12:13:30.508243+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('48b20f0b-6fd4-4767-946c-d9f431524ae3', 'मुलींचे कपडे फाडले, छातीवर पाय देऊन मारलं', '''मुलींचे कपडे फाडले, छातीवर पाय देऊन मारलं
 CJP चे संस्थापक अभिजीत दीपके यांनी दिल्ली पोलिसांवर
 गंभीर आरोप लावले आहेत. ते म्हणाले की, आंदोलन उधळून
@@ -650,7 +650,7 @@ CJP चे संस्थापक अभिजीत दीपके यां
 पोलिसांनी महिला आंदोलकांचे कपडे फाडले आणि त्यांच्या
 छातीवर पाय देऊन मारले. त्यांच्यावर अत्याचारही केला,
 इतर विद्यार्थयांचीही डोकी फोडली, असे धक्कादायक आरोप
-लावण्यात आले आहेत', NULL, NULL, true, 19, 3, '2026-07-21T12:12:20.429391+00:00', '2026-07-21T12:12:20.429391+00:00');
+लावण्यात आले आहेत', NULL, NULL, true, 19, 3, '2026-07-21T12:12:20.429391+00:00', '2026-07-21T12:12:20.429391+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('eeb2e0f2-d8bc-4f46-b97b-19a7febb6378', 'मुलींचे कपडे फाडले, छातीवर पाय देऊन मारलं', '''मुलींचे कपडे फाडले, छातीवर पाय देऊन मारलं
 CJP चे संस्थापक अभिजीत दीपके यांनी दिल्ली पोलिसांवर
 गंभीर आरोप लावले आहेत. ते म्हणाले की, आंदोलन उधळून
@@ -659,7 +659,7 @@ CJP चे संस्थापक अभिजीत दीपके यां
 पोलिसांनी महिला आंदोलकांचे कपडे फाडले आणि त्यांच्या
 छातीवर पाय देऊन मारले. त्यांच्यावर अत्याचारही केला,
 इतर विद्यार्थयांचीही डोकी फोडली, असे धक्कादायक आरोप
-लावण्यात आले आहेत', NULL, NULL, true, 19, 3, '2026-07-21T12:12:20.150624+00:00', '2026-07-21T12:12:20.150624+00:00');
+लावण्यात आले आहेत', NULL, NULL, true, 19, 3, '2026-07-21T12:12:20.150624+00:00', '2026-07-21T12:12:20.150624+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('edf21a9d-8d86-4846-9225-f3df589c6c99', 'चलो दिल्ली! विद्यार्थ्यांनंतर आता शेतकरी', 'चलो दिल्ली! विद्यार्थ्यांनंतर आता शेतकरी
 दिल्लीतील जंतर-मंतरवर नीट पेपरफुटी प्रकरणावरुन
 विद्यार्थ्याचे आंदोलन सुरु आहे. मात्र, त्यातच आता शेतकऱ्यांनी
@@ -667,7 +667,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 प्रलंबित मागण्यांसाठी पंजाब-हरियाणातील शेतकरी दिल्लीच्या
 दिशेने निघाले आहेत. सध्या ते शंभू बॉर्डरर दाखल झाले
 असून इथे पोलिसांचा मोठा फौजफाटा पाहायला मिळतोय,
-त्यामुळे कं्र सरकारसमोर आता मोठा पेच निर्माण झाला आहे', NULL, NULL, true, 18, 3, '2026-07-21T12:11:46.701185+00:00', '2026-07-21T12:11:46.701185+00:00');
+त्यामुळे कं्र सरकारसमोर आता मोठा पेच निर्माण झाला आहे', NULL, NULL, true, 18, 3, '2026-07-21T12:11:46.701185+00:00', '2026-07-21T12:11:46.701185+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('b234e65c-2516-4e1d-bc14-3d6b0c8c69da', 'राजीनामा द्यावाच लागणार! आंदोलकांची ठाम भूमेका', 'राजीनामा द्यावाच लागणार! आंदोलकांची ठाम
 भूमेका
 नीट पेपरफुटी प्रकरणाचा मुद्दा आता चांगलाच पेटला आहे
@@ -677,7 +677,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 पोलिसांनी आंदोलनस्थळापासून 150 मीटरआधी बॅरेकेट्स
 लावल्या आहेत. राजीनामा घेऊनच राहणार, अशी ठाम भूमिका
 आंदोलकांनी घेतली. पोलिसांनी विद्यर्थयांना मारहाण केली,
-त्यांची डोकी फोडली, असा आरोप आंदोलकांनी केला आहे', NULL, NULL, true, 17, 3, '2026-07-21T12:11:11.146355+00:00', '2026-07-21T12:11:11.146355+00:00');
+त्यांची डोकी फोडली, असा आरोप आंदोलकांनी केला आहे', NULL, NULL, true, 17, 3, '2026-07-21T12:11:11.146355+00:00', '2026-07-21T12:11:11.146355+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('1a571a49-7b6a-4bd3-8de1-ada7d2dd6b1b', 'मोदी इतिहासातील सर्वात तरुण-विरोधी पंतप्रधान- राहुल', 'मोदी इतिहासातील सर्वात तरुण-विरोधी पंतप्रधान-
 राहुल
 पंतप्रधान मोदी हे भारताच्या इतिहासातील सर्वात तरुण-विरोधी
@@ -685,7 +685,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 शिक्षणमंत्री धर्मेद्रप्रधान यांचा राजीनामादेखील मिळवू शकत
 नाहीत, असे राहुल गांधींनी म्हटले. तसेच 152 पेपर लीक. 7.5
 कोटी पीडित विद्यार्थी. आणि शिक्षा एकालाही नाही. शिक्षा
-कोणाला मिळाली तर मेहनती तरूणांना, असे ते म्हणाले', NULL, 'Way to news', true, 16, 3, '2026-07-20T15:41:31.031208+00:00', '2026-07-20T15:41:31.031208+00:00');
+कोणाला मिळाली तर मेहनती तरूणांना, असे ते म्हणाले', NULL, 'Way to news', true, 16, 3, '2026-07-20T15:41:31.031208+00:00', '2026-07-20T15:41:31.031208+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('4e39f4d4-5c8d-4302-aa01-5cc8aa00789e', 'सोनम वांगचुक म्हणाले, मी माझे उपोषण सुरुच ठेवणार', 'सोनम वांगचुक म्हणाले, मी माझे उपोषण सुरुच
 ठेवणार; शेअर केली हाताने लिहिलेली चि्ठी
 सफदरजंग रु्णालयात दाखल असलेल्या सोनम वांगचुक
@@ -695,7 +695,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 आली.. जोपर्यत तरुण नेत्यांना संसद भवनात जाऊन
 खासदारांची भेट घेण्याची किंवा मला रुग्णालयात त्यांची भेट
 धेण्याची परवानगी मिळत नाही, तोपर्यत हे उपोषण सुरुच
-राहील.', NULL, 'Nirbhidvicharnews', true, 15, 3, '2026-07-20T15:35:22.779334+00:00', '2026-07-20T15:35:22.779334+00:00');
+राहील.', NULL, 'Nirbhidvicharnews', true, 15, 3, '2026-07-20T15:35:22.779334+00:00', '2026-07-20T15:35:22.779334+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('3c6d1c7a-712d-41e7-9723-5acca467789c', 'पालघरमध्ये भरदिवसा सोन्याच्या दुकानात बंदुकीच्या धाकावर दरोडा, लाखोंचे दागिने लंपास', 'पालघरमध्ये भरदिवसा सोन्याच्या दुकानात बंदुकीच्या
 धाकावर दरोडा, लाखोंचे दागिने लंपास
 पालघरच्या डहाणूच्या इराणीनगर परिसरातील ''लक्ष्मी ज्वेलर्स''
@@ -705,7 +705,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 सोन्याचे दागिने पोत्यात भरुन पळ काढला. या थरारक
 घटनेचा व्हिडीओ सोशल मीडियावर व्हायरल झाला असून
 डहाणू पोलीस आणि स्थानिक गुन्हे शाखा आरोपींचा शोध घेत
-आहेत.', NULL, NULL, true, 14, 2, '2026-07-20T15:34:37.471304+00:00', '2026-07-20T15:34:37.471304+00:00');
+आहेत.', NULL, NULL, true, 14, 2, '2026-07-20T15:34:37.471304+00:00', '2026-07-20T15:34:37.471304+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a480be54-81fe-410c-a39f-73261ad14d67', 'अभिजीत दीपके यांनी वांगचुक यांच्या आवाहनानंतर उपोषण घेतले मागे,', 'अभिजीत दीपके यांनी वांगचुक यांच्या आवाहनानंतर
 उपोषण घेतले मागे,
  संसद मार्चमध्ये झाले सामील
@@ -715,7 +715,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 संसद मार्चमध्ये सहभागी होण्यासाठी अभिजीत यांना ऊर्जेची
 गरज आहे, असे वांगचुक यांच्या पत्नीने सांगितले. वांगचुक
 यांना दिल्ली पोलिसांनी रुग्णालयात नेल्यानंतर दीपके यांनी
-शनिवारी उपोषण सुरू केले होते,', NULL, 'Nirbhd vichar', true, 13, 2, '2026-07-20T15:33:55.427756+00:00', '2026-07-20T15:33:55.427756+00:00');
+शनिवारी उपोषण सुरू केले होते,', NULL, 'Nirbhd vichar', true, 13, 2, '2026-07-20T15:33:55.427756+00:00', '2026-07-20T15:33:55.427756+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('fef090ea-c4ec-42be-b48b-d3428e1576c5', 'सरकार पोरांना घाबरलेय, 56 इंचवाल्यांची हातभर फा#$; संजय राऊतांचा मोदी सरकारवर हल्लाबोल', 'सरकार पोरांना घाबरलेय, 56 इंचवाल्यांची हातभर
 फा#$; संजय राऊतांचा मोदी सरकारवर हल्लाबोल
 
@@ -726,7 +726,7 @@ X वर म्हणाले, ''सरकार पोरांना घा�
 नाकारली; शक्य असते तर जंतर-मंतरवरील लाखो लोकांना
 ED लावली असती. पण ते कठीण आहे. मोर्चाचा मार्ग ED
 च्या दिशेने वळवायला हवा. Ed, सुप्रीम कोर्ट या सारख्या
-संस्था मोदी, शाहांच्या गुलाम झाल्या आहेत.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784560590289.png', 'Nirbhidvicharnews', true, 12, 2, '2026-07-20T15:16:40.575331+00:00', '2026-07-20T15:16:40.575331+00:00');
+संस्था मोदी, शाहांच्या गुलाम झाल्या आहेत.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784560590289.png', 'Nirbhidvicharnews', true, 12, 2, '2026-07-20T15:16:40.575331+00:00', '2026-07-20T15:16:40.575331+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('1d860025-6394-4307-a438-0bab831249e4', 'अभिजीत दीपके यांनी वांगचुक यांच्या आवाहनानंतर उपोषण घेतले मागे', 'अभिजीत दीपके यांनी वांगचुक यांच्या आवाहनानंतर
 उपोषण घेतले मागे, संसद मार्चमध्ये झाले सामील
 कॉकरोच जनता पार्टीचे ((JP) संस्थापक अभिजीत दीपके
@@ -735,7 +735,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 संसद मार्चमध्ये सहभागी होण्यासाठी अभिजीत यांना ऊर्जेची
 गरज आहे, असे वांगचुक यांच्या पत्नीने सांगितले. वांगचुक
 यांना दिल्ली पोलिसांनी रुग्णालयात नेल्यानंतर दीपके यांनी
-शनिवारी उपोषण सुरू केले होते,', NULL, 'Nirbhidvicharnews', true, 11, 2, '2026-07-20T15:14:19.724122+00:00', '2026-07-20T15:14:19.724122+00:00');
+शनिवारी उपोषण सुरू केले होते,', NULL, 'Nirbhidvicharnews', true, 11, 2, '2026-07-20T15:14:19.724122+00:00', '2026-07-20T15:14:19.724122+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('165e83b3-324a-4db3-9161-283713b00bc2', 'खलील डोख प्रकरणात धंगेकरांचा शोध; अटकपूर्व जामिनासाठी धावपळ', 'खलील डोख प्रकरणात धंगेकरांचा शोध; अटकपूर्व
 जामिनासाठी धावपळ
 
@@ -749,7 +749,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 दरम्यान, दोघांच्या शजोधासाठी पुणे पोलिसांची पथके रवाना
 झाली आहेत. खलील शेख यांनी आत्महत्येपूर्वी व्हिडिओ व
 चिठ्ठीत धंगेकरांसह इतरांना जबाबदार धरल्याने या प्रकरणात
-14 जणांविरोधात गुन्हा दाखल करण्यात आला आहे', NULL, 'Self', true, 10, 10, '2026-07-19T09:55:47.515884+00:00', '2026-07-19T09:55:47.515884+00:00');
+14 जणांविरोधात गुन्हा दाखल करण्यात आला आहे', NULL, 'Self', true, 10, 10, '2026-07-19T09:55:47.515884+00:00', '2026-07-19T09:55:47.515884+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('e2dfa83c-570a-4883-b839-6c83a6ec3fb8', 'भेसळ नाही थेट इंजेक्शन्स! FDA ची कडक कारवाई', 'भेसळ नाही थेट इंजेक्शन्स! FDA ची कडक कारवाई
 आपण रोज पित असलेले दूध खरोखरच शुद्ध आहे का?
 कारण, उल्हासनगरात FDA ने टाकलेल्या धाडीत एक
@@ -758,7 +758,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 इंजेक्शन्स'' देत होते. तुकाराम मुंढेंच्या नेतृत्वात FDA ने 612
 बेकायदेशीर इंजेक्शन्स जप्त केली. या प्रतिबंधित औषधाच्या
 वापरामुळे नागरिकांच्या आरोग्याशी खेळ केला जात असल्याचे
-उघड झाले आहे', NULL, 'निर्भीड विचार न्यूज', true, 9, 3, '2026-07-19T04:31:03.510454+00:00', '2026-07-19T04:31:03.510454+00:00');
+उघड झाले आहे', NULL, 'निर्भीड विचार न्यूज', true, 9, 3, '2026-07-19T04:31:03.510454+00:00', '2026-07-19T04:31:03.510454+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('a93c75b7-acb2-4d04-b166-051591e83ce3', 'आज होणार सर्वपक्षीय बैठक', 'आज होणार सर्वपक्षीय बैठक
 संसदेच्या पावसाळी अधिवेशनापूर्वी संसदीय कामकाज
 मंत्रालयाने विविध पक्षांच्या सभागृहातील नेत्यांची बैठक
@@ -766,7 +766,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 खासदार सुदीप बंडोपाध्याय यांना या बैठकीला उपस्थित
 राहण्याचे निमंत्रण दिले., ही बैठक आज म्हणजेच 19 जुलैला
 होणार आहे. या बैठकीत पावसाळी अधिवेशनादरम्यान
-विधिमंडळाच्या कामकाजाबाबत चर्चा केली जाईल.', NULL, NULL, true, 8, 1, '2026-07-19T04:30:30.256946+00:00', '2026-07-19T04:30:30.256946+00:00');
+विधिमंडळाच्या कामकाजाबाबत चर्चा केली जाईल.', NULL, NULL, true, 8, 1, '2026-07-19T04:30:30.256946+00:00', '2026-07-19T04:30:30.256946+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('2f75eb2f-428b-43e1-a86d-ec741ac6e2be', 'दररोज 30 मिनिटे पायी चालण्याचे फायदे', 'दररोज 30 मिनिटे पायी चालण्याचे फायदे
 *ै पायी फिरण्याने वादू शकते आपले आयुष्य.
 * पायी फिरणाऱ्यांना मधुमेह होण्याची शक्यता कमी होते
@@ -775,14 +775,14 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 *ै वजन वाढण्यावर नियंत्रण.
 *ै पचनशक्ती सुधारते आणि जास्त कॅलरीज खर्च होतात
 * पायी चालणे हा हृदयासाठीही सोपा व्यायाम मानला जातो.
-ै चालण्यामुळे मासिक पाळी दरम्यानच्या वेदना कमी होते,', NULL, 'Nirbhidvicharnews', true, 7, 1, '2026-07-19T04:30:02.958458+00:00', '2026-07-19T04:30:02.958458+00:00');
+ै चालण्यामुळे मासिक पाळी दरम्यानच्या वेदना कमी होते,', NULL, 'Nirbhidvicharnews', true, 7, 1, '2026-07-19T04:30:02.958458+00:00', '2026-07-19T04:30:02.958458+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('5c7bf381-f240-4114-ac59-a22510d5b575', 'SIR ची मुदत वाढवली', 'SIR ची मुदत वाढवली
 भारत निवडणूक आयोगाने राज्यातील मतदार याद्यांच्या विशेष
 सखोल पुनरीक्षण (SIR) कार्यक्रमाचे सुधारित वेळापत्रक
 जाहीर केले. सुधारित कार्यक्रमानुसार, मतदान केद्रसतरीय
 अधिकान्यांमार्फत गृहभेटीची मोहीम 30 जून ते 8 ऑगस्ट
 या कालावधीत राबविण्यात येणार असून, मतदान केंद्राचे
-सुसूत्रीकरण व पुनर्रचना 8 ऑगस्टपर्यंत पूर्ण करण्यात येईडल.,', NULL, NULL, true, 6, 1, '2026-07-19T04:29:06.514005+00:00', '2026-07-19T04:29:06.514005+00:00');
+सुसूत्रीकरण व पुनर्रचना 8 ऑगस्टपर्यंत पूर्ण करण्यात येईडल.,', NULL, NULL, true, 6, 1, '2026-07-19T04:29:06.514005+00:00', '2026-07-19T04:29:06.514005+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('008608e9-576a-4153-a3e2-331fb6732c92', 'तोपर्यत सोडणार नाही- उद्धव ठाकरे', '..तोपर्यत सोडणार नाही- उद्धव ठाकरे
 -मंदिर लुटीचा विषय जोपर्यत धसास लागत नाही, तोपर्यत
 सोडणार नाही. राज्यभर आणि बाहेरच्या राज्यात अगदी
@@ -791,7 +791,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 हिंदुत्वाचं रक्त असेल तर मंदिरातील पैसे चोरणान्या चोरांबाबत
 आपली भूमिका स्पष्ट करावी.
 - एका साधूंनी म्हटलेय, भाजपसाठी मंदिर म्हणजे पैसा गोळा
-करायचे केंद्र झाले आहे', NULL, 'Self', true, 5, 1, '2026-07-19T04:27:43.121094+00:00', '2026-07-19T04:27:43.121094+00:00');
+करायचे केंद्र झाले आहे', NULL, 'Self', true, 5, 1, '2026-07-19T04:27:43.121094+00:00', '2026-07-19T04:27:43.121094+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('12ed0c30-5554-4f90-a8a3-667e103f88b7', 'कार आणि ट्रकचा भीषण अपघात;', 'धुळे जिल्ह्यात कार आणि ट्रकचा भीषण अपघात;
 नाशिकच्या २ भाविकांचा मृत्यू, ५ गंभीर
 अजमेरहून देवदर्शन उरकून नाशिककडे परतणाऱ्या
@@ -800,7 +800,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 चालकाचे नियंत्रण सुटल्याने कार दुभाजक ओलांडून विरुद्ध
 दिशेच्या ट्रकला धडकली. या दुर्टनेत २ जणांचा जागीच मृत्यू
 झाला, तर ५ जण गंभीर जखमी झाले. जखमींवर स्थानिक
-रुग्णालयात उपचार सुरू असून पोलीस तपास करत आहेत', NULL, NULL, true, 4, 4, '2026-07-18T17:29:01.937258+00:00', '2026-07-18T17:29:01.937258+00:00');
+रुग्णालयात उपचार सुरू असून पोलीस तपास करत आहेत', NULL, NULL, true, 4, 4, '2026-07-18T17:29:01.937258+00:00', '2026-07-18T17:29:01.937258+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('6d3334ba-1c08-42ce-bb3e-0b95ee3f6f46', 'नाशिक हादरले! ''पीजी''मध्ये राहणाऱ्या तरुणीची माथेफिरूने केली चाकूने वार करून निर्शृण हत्या', 'नाशिक हादरले! ''पीजी''मध्ये राहणाऱ्या तरुणीची
 माथेफिरूने केली चाकूने वार करून निर्शृण हत्या
 नाशिकच्या इंदिरानगर येथील वनसंपदा सोसायटीमधील
@@ -810,7 +810,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 सोसायटीत पेईग गेस्ट म्हणून राहत होती. एका माथेफिरूने
 वैष्णवीवर हल्ला केला आणिती रक्ताच्या थारोळ्यात
 निपचित पडल्यानंतर तो फरार झाला. प्रेमप्रकरणातून ही हत्या
-झाल्याचा पोलिसांचा प्राथमिक संशय असून तपास सुरू आहे.', NULL, NULL, true, 3, 2, '2026-07-18T17:08:00.280222+00:00', '2026-07-18T17:08:00.280222+00:00');
+झाल्याचा पोलिसांचा प्राथमिक संशय असून तपास सुरू आहे.', NULL, NULL, true, 3, 2, '2026-07-18T17:08:00.280222+00:00', '2026-07-18T17:08:00.280222+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('14a52f1c-9a99-4470-84a8-1d2a1d6f5b55', 'तेव्हा अर्थतज्ञ सुट्टीवर होते का?- वडेट्टीवार', 'तेव्हा अर्थतज्ञ सुट्टीवर होते का?- वडेट्टीवार
 लाडकी बहीण योजनेवरून विजय वडेट्टीवार यांनी सरकारवर
 निशाणा साधला. 92 लाख लाडक्या बहिणींची नावे यातून
@@ -818,7 +818,7 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 ''जर एखादी योजना राज्यावर इतका आर्थिक भार टाकणार
 होती, तर तिची घोषणा करताना हा हिशोब कुठे गेला
 होता? तेव्हा अर्थतज्ज्ञ सुट्टीवर होते का? की निवडणुकीच्या
-रणधुमाळीत आर्थिक शिस्तलाही सुट्टी देण्यात आली होती?', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784365252641.jpg', 'निर्भीड विचार', true, 2, 10, '2026-07-18T09:00:56.634221+00:00', '2026-07-18T09:00:56.634221+00:00');
+रणधुमाळीत आर्थिक शिस्तलाही सुट्टी देण्यात आली होती?', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784365252641.jpg', 'निर्भीड विचार', true, 2, 10, '2026-07-18T09:00:56.634221+00:00', '2026-07-18T09:00:56.634221+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('66fef187-6528-4b84-9a35-16b74d664221', 'एसटीच्या तिकीट दरात १३.५६ टक्क्यांची भाडेवाढ, सर्व सामान्यांच्या खिशाला कात्री', 'एसटीच्या तिकीट दरात १३.५६ टक्क्यांची भाडेवाढ,
 सवेसामान्यांच्या खिशाला कात्री
 वाढत्या इंधनाच्या दरांचा थेट फटका आता सर्वसामान्य
@@ -827,6 +827,6 @@ INSERT INTO short_news (id, headline, summary, image_url, source, is_active, dis
 महारार्ट्रराज्य मार्ग परिवहन महामंडळाने एक मोठा निर्णय
 घेतला आहे. एसटी महामंडळाने १३.५६ टक्के भाडेवाढीच्या
 प्रस्तावास मान्यता दिली आहे. या भाडेवाढीमुळे यापूर्वी
-केलेली साध्या बसेसची १० टक्के हंगामी भाडेवाढ रद्द होईल.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784360251539.png', 'Nirbhidvicharnews', true, 1, 5, '2026-07-18T07:38:14.324052+00:00', '2026-07-18T07:38:14.324052+00:00');
+केलेली साध्या बसेसची १० टक्के हंगामी भाडेवाढ रद्द होईल.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784360251539.png', 'Nirbhidvicharnews', true, 1, 5, '2026-07-18T07:38:14.324052+00:00', '2026-07-18T07:38:14.324052+00:00') ON CONFLICT DO NOTHING;
 INSERT INTO short_news (id, headline, summary, image_url, source, is_active, display_order, views, created_at, updated_at) VALUES ('fcaa4e48-8c2e-42b6-a212-0fd7a9e38ba6', 'अहिल्यापूर आत्महत्या प्रकरण : जनआक्रोशानंतर पोलिसांचे तीन दिवसांत कारवाईचे आश्वासन', 'शिरपूर तालुक्यातील अहिल्यापूर येथील युवक संदीप पराजपुत यांच्या आत्महत्या प्रकरणामुळे संपूर्ण तालुक्यात तीव्र संतापाची लाट उसळली आहे. आत्महत्येपूर्वी मयताने सोशल मीडियावर एक व्हिडिओ प्रसिद्ध केल्याचा दावा करण्यात आला असून, त्यामध्ये काही व्यक्तींवर गंभीर आरोप केल्याचे सांगितले जात आहे. या प्रकरणातील संबंधितांवर तात्काळ गुन्हा दाखल करून कठोर कारवाई करण्यात यावी, या मागणीसाठी पीडित कुटुंबीय, नातेवाईक आणि समाजबांधवांनी मोठे आंदोलन उभारले.
-या मागणीसंदर्भात शिरपूर शहर पोलीस स्टेशनचे पोलीस निरीक्षक यांना निवेदन देण्यात आले. निवेदनात, आत्महत्येस प्रवृत्त केल्याचा आरोप असलेल्या संबंधित व्यक्तींवर तातडीने गुन्हा दाखल करून निष्पक्ष तपास करण्याची मागणी करण्यात आली.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784317973857.jpg', 'NirbhidVichar', true, 0, 19, '2026-07-17T19:52:56.477535+00:00', '2026-07-17T19:52:56.477535+00:00');
+या मागणीसंदर्भात शिरपूर शहर पोलीस स्टेशनचे पोलीस निरीक्षक यांना निवेदन देण्यात आले. निवेदनात, आत्महत्येस प्रवृत्त केल्याचा आरोप असलेल्या संबंधित व्यक्तींवर तातडीने गुन्हा दाखल करून निष्पक्ष तपास करण्याची मागणी करण्यात आली.', 'https://xsbarbrqvqkwxkyqeyuh.supabase.co/storage/v1/object/public/news-images/1784317973857.jpg', 'NirbhidVichar', true, 0, 19, '2026-07-17T19:52:56.477535+00:00', '2026-07-17T19:52:56.477535+00:00') ON CONFLICT DO NOTHING;
