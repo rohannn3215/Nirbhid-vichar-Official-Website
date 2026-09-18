@@ -9,10 +9,12 @@ const DEFAULT_LOGO = `${BASE_URL}/images/logo.png`;
 
 function isSocialBot(userAgent) {
   if (!userAgent) return false;
-  const isMozillaBrowser = /mozilla/i.test(userAgent) && /applewebkit|chrome|safari|firefox|edge/i.test(userAgent);
-  const isExplicitCrawler = /facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator/i.test(userAgent);
-  if (isExplicitCrawler) return true;
-  if (isMozillaBrowser) return false;
+  const ua = userAgent.toLowerCase();
+  if (ua.includes('facebookexternalhit')) return true;
+  if (ua.includes('twitterbot') || ua.includes('linkedinbot') || ua.includes('telegrambot') || ua.includes('slackbot') || ua.includes('discordbot') || ua.includes('pinterest') || ua.includes('googlebot') || ua.includes('bingbot')) return true;
+  if (ua.includes('mozilla') && (ua.includes('applewebkit') || ua.includes('chrome') || ua.includes('safari') || ua.includes('firefox') || ua.includes('edge'))) {
+    return false;
+  }
   return true;
 }
 

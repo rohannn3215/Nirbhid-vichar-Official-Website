@@ -1,12 +1,8 @@
 import { supabase } from './supabase';
 
 const BOT_PATTERNS = [
-  /bot/i, /crawler/i, /spider/i, /slurp/i,
-  /whatsapp/i, /facebookexternalhit/i, /twitterbot/i,
-  /telegrambot/i, /linkedinbot/i, /discordbot/i,
-  /googlebot/i, /bingbot/i, /yandexbot/i, /duckduckbot/i,
-  /embedly/i, /quora link preview/i, /showyouhave/i, /outbrain/i,
-  /pinterest/i, /slackbot/i, /vkshare/i, /w3c_validator/i
+  /googlebot/i, /bingbot/i, /yandexbot/i, /duckduckbot/i, /baiduspider/i,
+  /headlesschrome/i, /lighthouse/i, /screaming frog/i
 ];
 
 export function isBotUserAgent(): boolean {

@@ -42,12 +42,12 @@ $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 
 function isSocialCrawler($ua) {
     if (empty($ua)) return false;
-    // Explicit crawlers
-    if (preg_match('/(facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator)/i', $ua)) {
+    $lower = strtolower($ua);
+    if (strpos($lower, 'facebookexternalhit') !== false) return true;
+    if (preg_match('/(twitterbot|linkedinbot|telegrambot|slackbot|discordbot|pinterest|googlebot|bingbot|yandex|baiduspider|duckduckbot|w3c_validator)/i', $lower)) {
         return true;
     }
-    // Real mobile/desktop browser sends Mozilla/5.0 + AppleWebKit/Chrome/Safari
-    if (preg_match('/mozilla/i', $ua) && preg_match('/(applewebkit|chrome|safari|firefox|edge)/i', $ua)) {
+    if (preg_match('/mozilla/i', $lower) && preg_match('/(applewebkit|chrome|safari|firefox|edge)/i', $lower)) {
         return false;
     }
     return true;
