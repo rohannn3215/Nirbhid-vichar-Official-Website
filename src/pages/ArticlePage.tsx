@@ -94,21 +94,30 @@ export function ArticlePage({ id }: { id: string }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let isMounted = true;
+
     const load = async () => {
       setLoading(true);
 
-      // 1. Increment view count first (POST request to Supabase)
-      const newViews = await registerArticleView(id);
+      const { data } = await supabase
+        .from('articles')
+        .select('*, categories(*)')
+        .eq('id', id)
+        .maybeSingle();
 
-      // 2. Fetch fresh article data
-      const { data } = await supabase.from('articles').select('*, categories(*)').eq('id', id).maybeSingle();
-
-      if (data) {
+      if (data && isMounted) {
         const art = data as ArticleWithCategory;
-        if (newViews !== null && typeof newViews === 'number') {
-          art.views = Math.max(art.views || 0, newViews);
-        }
+        // Optimistically increment view count on screen immediately (+1)
+        art.views = (art.views || 0) + 1;
         setArticle(art);
+        setLoading(false);
+
+        // Register view count in Supabase DB asynchronously
+        registerArticleView(id).then((serverViews) => {
+          if (isMounted && serverViews !== null && typeof serverViews === 'number' && serverViews > art.views) {
+            setArticle(prev => prev ? { ...prev, views: serverViews } : null);
+          }
+        });
 
         // Inject Google NewsArticle Schema
         injectJsonLd(
