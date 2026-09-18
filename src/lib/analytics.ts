@@ -15,36 +15,15 @@ export function isBotUserAgent(): boolean {
   return BOT_PATTERNS.some(pattern => pattern.test(ua));
 }
 
-const recordedArticleViews = new Set<string>();
-const recordedShortViews = new Set<string>();
-const recordedPosterViews = new Set<string>();
-
 /**
  * Safely registers an atomic view for a main news article.
  * - Filters out bots & social preview crawlers
- * - Prevents duplicate counts within the same browser session or React re-renders
+ * - Increments view count on every user visit & page reload
  * - Invokes atomic Supabase RPC increment function
  */
 export async function registerArticleView(articleId: string): Promise<number | null> {
   if (!articleId) return null;
   if (isBotUserAgent()) return null;
-
-  const sessionKey = `nv_viewed_art_${articleId}`;
-  try {
-    if (sessionStorage.getItem(sessionKey) || recordedArticleViews.has(articleId)) {
-      return null;
-    }
-  } catch {
-    if (recordedArticleViews.has(articleId)) return null;
-  }
-
-  // Deduplicate in memory and sessionStorage
-  recordedArticleViews.add(articleId);
-  try {
-    sessionStorage.setItem(sessionKey, '1');
-  } catch {
-    // Ignore storage issues
-  }
 
   try {
     const { data, error } = await supabase.rpc('increment_article_views', {
@@ -52,7 +31,9 @@ export async function registerArticleView(articleId: string): Promise<number | n
     });
 
     if (error) {
-      // Fallback in case RPC is not yet applied to database
+      console.error('Supabase RPC increment_article_views error:', error.message, error);
+      
+      // Fallback: direct table update (requires RLS permission)
       const { data: current } = await supabase
         .from('articles')
         .select('views')
@@ -60,15 +41,20 @@ export async function registerArticleView(articleId: string): Promise<number | n
         .maybeSingle();
 
       const newViews = ((current?.views || 0) + 1);
-      await supabase
+      const { error: updateError } = await supabase
         .from('articles')
         .update({ views: newViews })
         .eq('id', articleId);
 
+      if (updateError) {
+        console.error('Fallback article view update failed due to Supabase RLS policy:', updateError.message);
+        return current?.views ?? null;
+      }
+
       return newViews;
     }
 
-    return data;
+    return typeof data === 'number' ? data : (data !== null && data !== undefined ? Number(data) : null);
   } catch (err) {
     console.error('Failed to register article view:', err);
     return null;
@@ -82,26 +68,13 @@ export async function registerShortNewsView(shortNewsId: string): Promise<number
   if (!shortNewsId) return null;
   if (isBotUserAgent()) return null;
 
-  const sessionKey = `nv_viewed_sn_${shortNewsId}`;
-  try {
-    if (sessionStorage.getItem(sessionKey) || recordedShortViews.has(shortNewsId)) {
-      return null;
-    }
-  } catch {
-    if (recordedShortViews.has(shortNewsId)) return null;
-  }
-
-  recordedShortViews.add(shortNewsId);
-  try {
-    sessionStorage.setItem(sessionKey, '1');
-  } catch {}
-
   try {
     const { data, error } = await supabase.rpc('increment_short_news_views', {
       news_id_param: shortNewsId,
     });
 
     if (error) {
+      console.error('Supabase RPC increment_short_news_views error:', error.message, error);
       const { data: current } = await supabase
         .from('short_news')
         .select('views')
@@ -109,16 +82,22 @@ export async function registerShortNewsView(shortNewsId: string): Promise<number
         .maybeSingle();
 
       const newViews = ((current?.views || 0) + 1);
-      await supabase
+      const { error: updateError } = await supabase
         .from('short_news')
         .update({ views: newViews })
         .eq('id', shortNewsId);
 
+      if (updateError) {
+        console.error('Fallback short news view update failed:', updateError.message);
+        return current?.views ?? null;
+      }
+
       return newViews;
     }
 
-    return data;
-  } catch {
+    return typeof data === 'number' ? data : (data !== null && data !== undefined ? Number(data) : null);
+  } catch (err) {
+    console.error('Failed to register short news view:', err);
     return null;
   }
 }
@@ -130,26 +109,13 @@ export async function registerPosterNewsView(posterId: string): Promise<number |
   if (!posterId) return null;
   if (isBotUserAgent()) return null;
 
-  const sessionKey = `nv_viewed_poster_${posterId}`;
-  try {
-    if (sessionStorage.getItem(sessionKey) || recordedPosterViews.has(posterId)) {
-      return null;
-    }
-  } catch {
-    if (recordedPosterViews.has(posterId)) return null;
-  }
-
-  recordedPosterViews.add(posterId);
-  try {
-    sessionStorage.setItem(sessionKey, '1');
-  } catch {}
-
   try {
     const { data, error } = await supabase.rpc('increment_poster_news_views', {
       poster_id_param: posterId,
     });
 
     if (error) {
+      console.error('Supabase RPC increment_poster_news_views error:', error.message, error);
       const { data: current } = await supabase
         .from('poster_news')
         .select('views')
@@ -157,16 +123,24 @@ export async function registerPosterNewsView(posterId: string): Promise<number |
         .maybeSingle();
 
       const newViews = ((current?.views || 0) + 1);
-      await supabase
+      const { error: updateError } = await supabase
         .from('poster_news')
         .update({ views: newViews })
         .eq('id', posterId);
 
+      if (updateError) {
+        console.error('Fallback poster news view update failed:', updateError.message);
+        return current?.views ?? null;
+      }
+
       return newViews;
     }
 
-    return data;
-  } catch {
+    return typeof data === 'number' ? data : (data !== null && data !== undefined ? Number(data) : null);
+  } catch (err) {
+    console.error('Failed to register poster news view:', err);
     return null;
   }
 }
+
+

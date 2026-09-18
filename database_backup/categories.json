@@ -1,0 +1,51 @@
+[
+  {
+    "id": "79d2c4d7-c56a-4d84-9915-2596c723e05a",
+    "name": "गुन्हेगारी",
+    "slug": "gunhegari",
+    "display_order": 8,
+    "created_at": "2026-07-14T06:00:22.489971+00:00"
+  },
+  {
+    "id": "87c01f13-175c-4ac0-9e83-5d9d349c4b7c",
+    "name": "मुख्य बातम्या",
+    "slug": "mukhy-batamya",
+    "display_order": 1,
+    "created_at": "2026-07-09T05:45:57.960114+00:00"
+  },
+  {
+    "id": "606e1c9a-0231-4854-874f-ccc5124bf6cf",
+    "name": "राजकारण",
+    "slug": "rajkaran",
+    "display_order": 2,
+    "created_at": "2026-07-09T05:45:57.960114+00:00"
+  },
+  {
+    "id": "735cf6ff-6a61-4934-bd59-e4cfad6d673e",
+    "name": "मुख्यपृष्ठ",
+    "slug": "mukhyaprastha",
+    "display_order": 0,
+    "created_at": "2026-07-09T05:45:57.960114+00:00"
+  },
+  {
+    "id": "e66aa9bd-990a-467e-b1a6-280800396e62",
+    "name": "संपादकीय",
+    "slug": "sampadkiya",
+    "display_order": 8,
+    "created_at": "2026-07-09T05:45:57.960114+00:00"
+  },
+  {
+    "id": "b40fb925-9281-439f-8db9-608032d7e823",
+    "name": "साप्ताहिक",
+    "slug": "saptahik",
+    "display_order": 10,
+    "created_at": "2026-07-09T05:45:57.960114+00:00"
+  },
+  {
+    "id": "62908441-631e-41d5-b165-892665be9d4c",
+    "name": "व्यवसाय",
+    "slug": "vyavsay",
+    "display_order": 3,
+    "created_at": "2026-07-09T05:45:57.960114+00:00"
+  }
+]

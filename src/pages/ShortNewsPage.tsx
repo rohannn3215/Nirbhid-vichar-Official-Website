@@ -144,10 +144,18 @@ export function ShortNewsPage() {
     if (viewedIds.has(item.id)) return;
     setViewedIds(prev => new Set(prev).add(item.id));
     if (item.type === 'article' && item.articleId) {
-      registerArticleView(item.articleId);
+      registerArticleView(item.articleId).then((newViews) => {
+        if (newViews !== null && typeof newViews === 'number') {
+          setFeed(prev => prev.map(f => f.id === item.id ? { ...f, views: newViews } : f));
+        }
+      });
     } else if (item.type === 'short') {
       const snId = item.id.replace('sn-', '');
-      registerShortNewsView(snId);
+      registerShortNewsView(snId).then((newViews) => {
+        if (newViews !== null && typeof newViews === 'number') {
+          setFeed(prev => prev.map(f => f.id === item.id ? { ...f, views: newViews } : f));
+        }
+      });
     }
   }, [currentIndex, feed, viewedIds]);
 

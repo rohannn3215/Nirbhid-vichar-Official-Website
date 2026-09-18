@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from 'react';
-import { Clock, Share2, Bookmark, ChevronLeft, Copy, MessageCircle, BookOpen } from 'lucide-react';
+import { Clock, Share2, Bookmark, ChevronLeft, Copy, MessageCircle, BookOpen, Eye } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { NewsCard } from '../components/NewsCard';
 import { AdSlot } from '../components/AdSlot';
@@ -96,11 +96,18 @@ export function ArticlePage({ id }: { id: string }) {
     window.scrollTo(0, 0);
     const load = async () => {
       setLoading(true);
-      const { data } = await supabase.from('articles').select('*, categories(*)').eq('id', id).maybeSingle();
+
+      const [{ data }, newViews] = await Promise.all([
+        supabase.from('articles').select('*, categories(*)').eq('id', id).maybeSingle(),
+        registerArticleView(id),
+      ]);
+
       if (data) {
         const art = data as ArticleWithCategory;
+        if (newViews !== null && typeof newViews === 'number') {
+          art.views = newViews;
+        }
         setArticle(art);
-        registerArticleView(id);
 
         // Inject Google NewsArticle Schema
         injectJsonLd(
@@ -415,6 +422,10 @@ export function ArticlePage({ id }: { id: string }) {
             <span className="flex items-center gap-1.5 text-brand-red font-semibold">
               <BookOpen className="w-4 h-4" />
               {getReadingTimeText(article.content, article.excerpt)}
+            </span>
+            <span className="flex items-center gap-1.5 font-medium text-gray-600 dark:text-gray-400">
+              <Eye className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+              {toMarathiDigits(article.views || 0)} व्ह्यूज
             </span>
             {article.author && (
               <span className="text-gray-600 dark:text-gray-400">
