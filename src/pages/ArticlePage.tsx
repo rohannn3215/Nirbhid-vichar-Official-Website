@@ -312,41 +312,16 @@ export function ArticlePage({ id }: { id: string }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <article ref={articleRef} className="lg:col-span-2">
-          {/* Breadcrumb navigation */}
-          <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-              <li>
-                <button onClick={() => navigate('#/')} className="hover:text-brand-red transition-colors">
-                  मुख्यपृष्ठ
-                </button>
-              </li>
-              <li>/</li>
-              {article.categories && (
-                <>
-                  <li>
-                    <button
-                      onClick={() => navigate(`#/category/${article.categories!.slug}`)}
-                      className="hover:text-brand-red transition-colors"
-                    >
-                      {article.categories.name}
-                    </button>
-                  </li>
-                  <li>/</li>
-                </>
-              )}
-              <li className="font-semibold text-gray-800 dark:text-gray-200 truncate max-w-[200px]">
-                {article.title}
-              </li>
-            </ol>
-          </nav>
-
           {/* Top action bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-200 dark:border-gray-800">
             <button
-              onClick={() => window.history.back()}
-              className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium"
+              type="button"
+              onClick={() => navigate('#/')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-gray-100 dark:bg-gray-800 hover:bg-brand-red hover:text-white dark:hover:bg-brand-red text-gray-700 dark:text-gray-200 transition-colors shadow-sm cursor-pointer"
+              title="Go Back to Home"
             >
-              <ChevronLeft className="w-4 h-4" />मागे जा
+              <ChevronLeft className="w-4 h-4" />
+              Go Back
             </button>
             <div className="flex items-center gap-2 flex-wrap">
               {/* Text Size Adjuster Controls */}
