@@ -86,8 +86,10 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
     const handlePopState = () => {
       if (isDirty) {
+        // Re-push state immediately so the trap stays active for repeated back clicks
+        window.history.pushState({ isEditor: true }, '');
         setShowExitModal(true);
-        pendingNavRef.current = () => window.history.back();
+        pendingNavRef.current = () => navigate('#/admin/articles');
       }
     };
 
@@ -196,13 +198,17 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
         const { error: err } = await supabase.from('articles').update(payload).eq('id', articleId);
         if (err) throw err;
         setSuccess('News article updated successfully!');
+        setInitialForm({ ...form }); // Reset dirty state
+        setTimeout(() => navigate('#/admin/articles'), 800);
       } else {
         const { data, error: err } = await supabase.from('articles').insert(payload).select().maybeSingle();
         if (err) throw err;
         setSuccess('News article added successfully!');
+        setForm(EMPTY_FORM);
+        setInitialForm(EMPTY_FORM); // Reset dirty state
         if (data) {
           targetId = data.id;
-          setTimeout(() => navigate(`#/admin/articles/${data.id}/edit`), 1000);
+          setTimeout(() => navigate('#/admin/articles'), 800);
         }
       }
 
@@ -239,6 +245,12 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">{articleId ? 'Edit News' : 'Upload News'}</h2>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={() => attemptExit(() => navigate('#/admin'))}
+            className="px-4 py-2.5 bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-200 rounded-xl font-bold hover:bg-brand-red hover:text-white transition-colors cursor-pointer text-sm shadow-sm"
+          >
+            Dashboard
+          </button>
           {articleId && (
             <button
               onClick={() => shareArticleToWhatsApp({ id: articleId, title: form.title, excerpt: form.excerpt })}

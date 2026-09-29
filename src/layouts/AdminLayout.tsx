@@ -158,6 +158,19 @@ export function AdminLayout({ children, route }: AdminLayoutProps) {
           <h1 className="font-black text-gray-900 dark:text-white text-lg flex-1">
             {PAGE_LABELS[route.page] ?? 'Admin Panel'}
           </h1>
+
+          {/* Go to Dashboard button */}
+          {route.page !== 'admin-dashboard' && (
+            <button
+              onClick={() => navigate('#/admin')}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-red text-white hover:bg-brand-red-dark transition-all shadow-sm cursor-pointer mr-1"
+              title="Go to Dashboard"
+            >
+              <LayoutDashboard className="w-4 h-4" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </button>
+          )}
+
           {/* Theme toggle */}
           <button
             onClick={toggleTheme}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, Eye, Star, Zap, Search, Bell } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, Star, Zap, Search, Bell, LayoutDashboard, ChevronDown } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
@@ -19,6 +19,7 @@ export function ArticleList() {
   const [deleting, setDeleting] = useState<string | null>(null);
   const [pushing, setPushing] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [loadStep, setLoadStep] = useState<number>(0);
 
   const loadArticles = async () => {
     setLoading(true);
@@ -69,20 +70,46 @@ export function ArticleList() {
     a.categories?.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Progressive Limit Logic:
+  // Step 0: 10 articles
+  // Step 1: 60 articles (+50)
+  // Step 2: 110 articles (+50)
+  // Step 3+: Show all articles
+  const getVisibleLimit = (step: number) => {
+    if (step === 0) return 10;
+    if (step === 1) return 60;
+    if (step === 2) return 110;
+    return Infinity;
+  };
+
+  const visibleLimit = getVisibleLimit(loadStep);
+  const visibleArticles = filtered.slice(0, visibleLimit);
+  const hasMore = visibleLimit < filtered.length;
+
   return (
     <div className="space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
         <div>
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">All News</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">{articles.length} articles</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Showing {visibleArticles.length} of {articles.length} articles</p>
         </div>
-        <button
-          onClick={() => navigate('#/admin/articles/new')}
-          className="flex items-center gap-2 px-5 py-2.5 bg-brand-red text-white rounded-xl font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20"
-        >
-          <Plus className="w-4 h-4" />Upload News
-        </button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={() => navigate('#/admin')}
+            className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-brand-red hover:text-white dark:hover:bg-brand-red dark:hover:text-white text-gray-800 dark:text-gray-200 rounded-xl font-bold text-sm transition-colors shadow-sm cursor-pointer"
+            title="Go to Dashboard"
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span>Dashboard</span>
+          </button>
+          <button
+            onClick={() => navigate('#/admin/articles/new')}
+            className="flex items-center gap-2 px-5 py-2.5 bg-brand-red text-white rounded-xl font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />Upload News
+          </button>
+        </div>
       </div>
 
       {/* Search */}
@@ -128,7 +155,7 @@ export function ArticleList() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100/50 dark:divide-white/5">
-                {filtered.map(article => (
+                {visibleArticles.map(article => (
                   <tr key={article.id} className="hover:bg-white/50 dark:hover:bg-white/5 transition-colors">
                     <td className="px-4 py-3 max-w-xs">
                       <div className="flex items-start gap-3">
@@ -187,6 +214,23 @@ export function ArticleList() {
                 ))}
               </tbody>
             </table>
+
+            {/* Load More Button */}
+            {hasMore && (
+              <div className="p-4 text-center border-t border-gray-100 dark:border-white/5 bg-gray-50/50 dark:bg-white/5">
+                <button
+                  onClick={() => setLoadStep(prev => prev + 1)}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-brand-red text-white hover:bg-brand-red-dark font-bold text-sm rounded-xl transition-all shadow-md shadow-brand-red/20 cursor-pointer active:scale-95"
+                >
+                  <ChevronDown className="w-4 h-4" />
+                  <span>
+                    {loadStep === 2
+                      ? `Show All Remaining Articles (${filtered.length - visibleArticles.length} more)`
+                      : `Load More Articles (+50)`}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

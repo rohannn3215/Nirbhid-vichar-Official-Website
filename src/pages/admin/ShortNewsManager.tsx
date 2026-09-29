@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { Plus, Trash2, Zap, Eye, X, Upload } from 'lucide-react';
+import { Plus, Trash2, Zap, Eye, X, Upload, LayoutDashboard } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { navigate } from '../../lib/router';
 import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 
 interface ShortNewsItem {
@@ -112,11 +113,21 @@ export function ShortNewsManager() {
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">Short News</h2>
           <p className="text-gray-500 dark:text-gray-400 text-sm">Manage Short News articles</p>
         </div>
-        <button onClick={toggleForm}
-          className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
-          {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          {showForm ? 'Cancel' : 'Add Short News'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => navigate('#/admin')}
+            className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-brand-red hover:text-white dark:hover:bg-brand-red dark:hover:text-white text-gray-800 dark:text-gray-200 rounded-xl font-bold text-sm transition-colors shadow-sm cursor-pointer"
+            title="Go to Dashboard"
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span>Dashboard</span>
+          </button>
+          <button onClick={toggleForm}
+            className="flex items-center gap-2 px-4 py-2.5 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20 cursor-pointer">
+            {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            {showForm ? 'Cancel' : 'Add Short News'}
+          </button>
+        </div>
       </div>
 
       {message && <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl px-4 py-3 text-sm">{message}</div>}
