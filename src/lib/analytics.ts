@@ -22,12 +22,20 @@ export async function registerArticleView(articleId: string): Promise<number | n
   if (isBotUserAgent()) return null;
 
   try {
-    const { data, error } = await supabase.rpc('increment_article_views', {
-      article_id_param: articleId,
+    // Try primary parameter name matching database function signature (article_uuid)
+    let res = await supabase.rpc('increment_article_views', {
+      article_uuid: articleId,
     });
 
-    if (error) {
-      console.error('Supabase RPC increment_article_views error:', error.message, error);
+    // If 404/parameter mismatch, try fallback parameter name (article_id_param)
+    if (res.error && res.error.code === 'PGRST202') {
+      res = await supabase.rpc('increment_article_views', {
+        article_id_param: articleId,
+      });
+    }
+
+    if (res.error) {
+      console.error('Supabase RPC increment_article_views error:', res.error.message, res.error);
       
       // Fallback: direct table update (requires RLS permission)
       const { data: current } = await supabase
@@ -50,7 +58,7 @@ export async function registerArticleView(articleId: string): Promise<number | n
       return newViews;
     }
 
-    return typeof data === 'number' ? data : (data !== null && data !== undefined ? Number(data) : null);
+    return typeof res.data === 'number' ? res.data : (res.data !== null && res.data !== undefined ? Number(res.data) : null);
   } catch (err) {
     console.error('Failed to register article view:', err);
     return null;
@@ -65,12 +73,18 @@ export async function registerShortNewsView(shortNewsId: string): Promise<number
   if (isBotUserAgent()) return null;
 
   try {
-    const { data, error } = await supabase.rpc('increment_short_news_views', {
-      news_id_param: shortNewsId,
+    let res = await supabase.rpc('increment_short_news_views', {
+      sn_uuid: shortNewsId,
     });
 
-    if (error) {
-      console.error('Supabase RPC increment_short_news_views error:', error.message, error);
+    if (res.error && res.error.code === 'PGRST202') {
+      res = await supabase.rpc('increment_short_news_views', {
+        news_id_param: shortNewsId,
+      });
+    }
+
+    if (res.error) {
+      console.error('Supabase RPC increment_short_news_views error:', res.error.message, res.error);
       const { data: current } = await supabase
         .from('short_news')
         .select('views')
@@ -91,7 +105,7 @@ export async function registerShortNewsView(shortNewsId: string): Promise<number
       return newViews;
     }
 
-    return typeof data === 'number' ? data : (data !== null && data !== undefined ? Number(data) : null);
+    return typeof res.data === 'number' ? res.data : (res.data !== null && res.data !== undefined ? Number(res.data) : null);
   } catch (err) {
     console.error('Failed to register short news view:', err);
     return null;
@@ -106,12 +120,18 @@ export async function registerPosterNewsView(posterId: string): Promise<number |
   if (isBotUserAgent()) return null;
 
   try {
-    const { data, error } = await supabase.rpc('increment_poster_news_views', {
-      poster_id_param: posterId,
+    let res = await supabase.rpc('increment_poster_news_views', {
+      pn_uuid: posterId,
     });
 
-    if (error) {
-      console.error('Supabase RPC increment_poster_news_views error:', error.message, error);
+    if (res.error && res.error.code === 'PGRST202') {
+      res = await supabase.rpc('increment_poster_news_views', {
+        poster_id_param: posterId,
+      });
+    }
+
+    if (res.error) {
+      console.error('Supabase RPC increment_poster_news_views error:', res.error.message, res.error);
       const { data: current } = await supabase
         .from('poster_news')
         .select('views')
@@ -132,7 +152,7 @@ export async function registerPosterNewsView(posterId: string): Promise<number |
       return newViews;
     }
 
-    return typeof data === 'number' ? data : (data !== null && data !== undefined ? Number(data) : null);
+    return typeof res.data === 'number' ? res.data : (res.data !== null && res.data !== undefined ? Number(res.data) : null);
   } catch (err) {
     console.error('Failed to register poster news view:', err);
     return null;
