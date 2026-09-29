@@ -360,3 +360,26 @@ body {
 .splash-fade-out { animation: splashFadeOut 0.3s ease-in forwards; }
 .splash-progress { animation: splashBarProgress 2.5s cubic-bezier(0.4,0,0.2,1) forwards; }
 
+/* ─── Admin Animated Ambient Background ──────────────────── */
+@keyframes floatBlob1 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33%      { transform: translate(80px, -50px) scale(1.25); }
+  66%      { transform: translate(-40px, 60px) scale(0.85); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33%      { transform: translate(-70px, 50px) scale(1.15); }
+  66%      { transform: translate(50px, -40px) scale(0.9); }
+}
+
+@keyframes floatBlob3 {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50%      { transform: translate(50px, 50px) scale(1.2); }
+}
+
+.animate-blob-1 { animation: floatBlob1 18s ease-in-out infinite; }
+.animate-blob-2 { animation: floatBlob2 24s ease-in-out infinite; }
+.animate-blob-3 { animation: floatBlob3 16s ease-in-out infinite; }
+
+

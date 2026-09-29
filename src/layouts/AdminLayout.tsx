@@ -57,11 +57,12 @@ export function AdminLayout({ children, route }: AdminLayoutProps) {
   const isActive = (pages: Route['page'][]) => pages.includes(route.page);
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-black flex transition-colors duration-300">
-      {/* Ambient background blobs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-brand-red/10 dark:bg-brand-red/20 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 -right-40 w-96 h-96 bg-gray-500/10 dark:bg-gray-700/20 rounded-full blur-3xl"></div>
+    <div className="min-h-screen bg-gray-100 dark:bg-black flex transition-colors duration-300 relative overflow-hidden">
+      {/* Animated Ambient background glowing blobs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-32 -left-32 w-[30rem] h-[30rem] bg-brand-red/15 dark:bg-brand-red/25 rounded-full blur-3xl animate-blob-1"></div>
+        <div className="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-rose-500/10 dark:bg-red-900/20 rounded-full blur-3xl animate-blob-2"></div>
+        <div className="absolute -bottom-32 left-1/3 w-[32rem] h-[32rem] bg-amber-500/10 dark:bg-red-600/15 rounded-full blur-3xl animate-blob-3"></div>
       </div>
 
       {/* Sidebar */}
