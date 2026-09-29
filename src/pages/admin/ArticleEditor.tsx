@@ -6,6 +6,7 @@ import { RichTextEditor } from '../../components/RichTextEditor';
 import type { Category } from '../../types/database';
 import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 import { sendPushNotification } from '../../lib/pushNotifications';
+import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -237,10 +238,20 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           </button>
           <h2 className="text-2xl font-black text-gray-900 dark:text-white">{articleId ? 'Edit News' : 'Upload News'}</h2>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 flex-wrap">
+          {articleId && (
+            <button
+              onClick={() => shareArticleToWhatsApp({ id: articleId, title: form.title, excerpt: form.excerpt })}
+              className="flex items-center gap-2 px-4 py-2.5 bg-[#25D366] text-white rounded-xl font-bold hover:bg-[#20ba5a] transition-colors shadow-lg shadow-[#25D366]/20 cursor-pointer"
+              title="WhatsApp वर शेअर करा"
+            >
+              <WhatsAppIcon className="w-4 h-4 fill-current" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </button>
+          )}
           {articleId && (
             <button onClick={handleDelete} disabled={saving || deleting}
-              className="flex items-center gap-2 px-6 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors disabled:opacity-60 shadow-lg shadow-red-600/20">
+              className="flex items-center gap-2 px-4 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors disabled:opacity-60 shadow-lg shadow-red-600/20">
               {deleting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Trash2 className="w-4 h-4" />}
               हटवा
             </button>
@@ -392,6 +403,30 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 pl-7 leading-relaxed">
               प्रसिद्ध केल्यावर सर्व सबस्क्राईब केलेल्या वाचकांच्या मोबाईलवर या बातमीचे नोटिफिकेशन पाठवले जाईल.
             </p>
+          </div>
+
+          {/* Bottom Form Action Buttons (Mobile & Desktop) */}
+          <div className="pt-4 border-t border-gray-200 dark:border-white/10 space-y-3">
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={saving || deleting}
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-brand-red text-white rounded-2xl font-black text-base hover:bg-brand-red-dark transition-all disabled:opacity-60 shadow-xl shadow-brand-red/25 cursor-pointer active:scale-[0.98]"
+            >
+              {saving ? <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> : <Save className="w-5 h-5" />}
+              <span>{saving ? 'प्रसिद्ध करत आहे...' : articleId ? 'Save & Update Article' : 'Post Article (बातमी प्रसिद्ध करा)'}</span>
+            </button>
+
+            {articleId && (
+              <button
+                type="button"
+                onClick={() => shareArticleToWhatsApp({ id: articleId, title: form.title, excerpt: form.excerpt })}
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-[#25D366] text-white rounded-2xl font-bold text-base hover:bg-[#20ba5a] transition-all shadow-lg shadow-[#25D366]/20 cursor-pointer active:scale-[0.98]"
+              >
+                <WhatsAppIcon className="w-5 h-5 fill-current" />
+                <span>WhatsApp वर शेअर करा</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

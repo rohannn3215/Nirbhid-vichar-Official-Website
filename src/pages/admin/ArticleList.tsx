@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
 import { sendPushNotification } from '../../lib/pushNotifications';
+import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -160,6 +161,10 @@ export function ArticleList() {
                     <td className="px-4 py-3 text-gray-500 dark:text-gray-400 text-sm whitespace-nowrap">{formatDate(article.published_at)}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-center gap-1">
+                        <button onClick={() => shareArticleToWhatsApp(article)}
+                          className="p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 text-[#25D366] transition-colors" title="WhatsApp वर शेअर करा">
+                          <WhatsAppIcon className="w-4 h-4 fill-current" />
+                        </button>
                         <button onClick={() => handleSendPush(article)} disabled={pushing === article.id}
                           className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-brand-red transition-colors disabled:opacity-50" title="नोटिफिकेशन पाठवा">
                           {pushing === article.id ? <span className="w-4 h-4 border-2 border-brand-red/30 border-t-brand-red rounded-full animate-spin"></span> : <Bell className="w-4 h-4" />}

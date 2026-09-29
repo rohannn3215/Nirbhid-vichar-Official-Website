@@ -3,6 +3,7 @@ import { FileText, Eye, TrendingUp, BarChart3, Users, MousePointerClick, Award, 
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
+import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
 
 function PdfIcon({ className }: { className?: string }) {
   return (
@@ -222,25 +223,30 @@ export function Dashboard() {
                 <div
                   key={article.id}
                   className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/60 dark:hover:bg-white/10 cursor-pointer group transition-colors"
-                  onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}
                 >
-                  <span className="text-2xl font-black text-gray-200 dark:text-gray-700 group-hover:text-brand-red transition-colors w-8 text-center">
+                  <span className="text-2xl font-black text-gray-200 dark:text-gray-700 group-hover:text-brand-red transition-colors w-8 text-center" onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}>
                     {i + 1}
                   </span>
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0" onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}>
                     <p className="font-semibold text-gray-900 dark:text-white text-sm line-clamp-1 group-hover:text-brand-red transition-colors">
                       {article.title}
                     </p>
                     <span className="text-xs text-gray-400">{article.categories?.name || 'Other'}</span>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                  <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mr-1">
                     <Eye className="w-3.5 h-3.5" />
                     {article.views.toLocaleString('en-IN')}
                   </div>
-                  {/* Mini bar */}
-                  <div className="hidden sm:block w-16 h-2 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
-                    <div className="h-full bg-brand-red rounded-full" style={{ width: `${(article.views / maxArticleViews) * 100}%` }} />
-                  </div>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      shareArticleToWhatsApp(article);
+                    }}
+                    className="p-2 rounded-lg bg-green-50 dark:bg-green-900/20 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all cursor-pointer flex-shrink-0"
+                    title="WhatsApp वर शेअर करा"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 fill-current" />
+                  </button>
                 </div>
               ))}
             </div>
@@ -270,16 +276,27 @@ export function Dashboard() {
                 <div
                   key={article.id}
                   className="flex items-start justify-between gap-3 p-3 rounded-xl hover:bg-white/60 dark:hover:bg-white/10 cursor-pointer group transition-colors"
-                  onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}
                 >
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0" onClick={() => navigate(`#/admin/articles/${article.id}/edit`)}>
                     <p className="font-semibold text-gray-900 dark:text-white text-sm line-clamp-1 group-hover:text-brand-red transition-colors">
                       {article.title}
                     </p>
                     <span className="text-xs text-gray-400">{article.categories?.name}</span>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-gray-400">
-                    <Eye className="w-3 h-3" />{article.views}
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="flex items-center gap-1 text-xs text-gray-400">
+                      <Eye className="w-3 h-3" />{article.views}
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        shareArticleToWhatsApp(article);
+                      }}
+                      className="p-1.5 rounded-lg bg-green-50 dark:bg-green-900/20 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all cursor-pointer"
+                      title="WhatsApp वर शेअर करा"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 fill-current" />
+                    </button>
                   </div>
                 </div>
               ))}
