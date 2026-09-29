@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const title = article ? `${article.title} | ${SITE_NAME}` : `Latest Marathi News | ${SITE_NAME}`;
+  const title = article ? `${article.title} | Nirbhid Vichar News` : `Nirbhid Vichar News`;
   const description = article
     ? article.excerpt || stripHtml(article.content).slice(0, 200)
     : 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.';

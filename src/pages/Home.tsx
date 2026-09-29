@@ -11,7 +11,7 @@ import { injectJsonLd, generateHomeSchema } from '../lib/seo';
 
 export function Home() {
   useDocumentMetadata({
-    title: 'Latest Marathi News | Nirbhid Vichar',
+    title: 'Nirbhid Vichar News',
     description: 'निर्भीड विचार - महाराष्ट्रातील अग्रगण्य मराठी बातम्या वेबसाइट. ताज्या बातम्या, राजकारण, क्रीडा, मनोरंजन, खान्देश आणि बरेच काही.',
     canonicalPath: '#/',
     pageType: 'home',
