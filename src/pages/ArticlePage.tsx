@@ -316,12 +316,15 @@ export function ArticlePage({ id }: { id: string }) {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-gray-200 dark:border-gray-800">
             <button
               type="button"
-              onClick={() => navigate('#/')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-gray-100 dark:bg-gray-800 hover:bg-brand-red hover:text-white dark:hover:bg-brand-red text-gray-700 dark:text-gray-200 transition-colors shadow-sm cursor-pointer"
-              title="Go Back to Home"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/');
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-brand-red text-white hover:bg-brand-red/90 transition-all shadow-md hover:shadow-lg cursor-pointer active:scale-95"
+              title="Go Back to Home Page"
             >
-              <ChevronLeft className="w-4 h-4" />
-              Go Back
+              <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+              <span>Go Back</span>
             </button>
             <div className="flex items-center gap-2 flex-wrap">
               {/* Text Size Adjuster Controls */}

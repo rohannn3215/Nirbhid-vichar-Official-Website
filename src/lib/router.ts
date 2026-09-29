@@ -25,13 +25,22 @@ export type Route =
 
 export function parsePathOrHash(pathname: string, hash: string): Route {
   let rawPath = '';
-  if (hash && hash.replace(/^#\/?/, '').trim()) {
-    rawPath = hash.replace(/^#\/?/, '').split('?')[0];
+
+  // Handle explicit home hashes (# or #/)
+  if (hash === '#' || hash === '#/') {
+    return { page: 'home' };
+  }
+
+  const cleanHash = hash ? hash.replace(/^#\/?/, '').split('?')[0].trim() : '';
+  if (cleanHash) {
+    rawPath = cleanHash;
   } else {
     rawPath = pathname.replace(/^\//, '').split('?')[0];
   }
 
   const parts = rawPath.split('/').filter(Boolean);
+
+  if (parts.length === 0) return { page: 'home' };
 
   if (parts[0] === 'admin') {
     if (!parts[1]) return { page: 'admin-dashboard' };
@@ -73,6 +82,16 @@ export function getArticleUrl(id: string): string {
 }
 
 export function navigate(path: string) {
+  if (path === '/' || path === '#/' || path === '#' || path === '') {
+    window.history.pushState(null, '', '/');
+    if (window.location.hash) {
+      window.history.replaceState(null, '', '/');
+    }
+    window.dispatchEvent(new Event('appnavigation'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
   if (path.startsWith('#/') || path.startsWith('#')) {
     window.location.hash = path;
   } else {
@@ -80,4 +99,5 @@ export function navigate(path: string) {
     window.history.pushState(null, '', formattedPath);
     window.dispatchEvent(new Event('appnavigation'));
   }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
