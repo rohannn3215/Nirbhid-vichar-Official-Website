@@ -65,7 +65,7 @@ export function UnsavedChangesModal({
             className="text-xs font-semibold text-red-500 hover:text-red-700 dark:hover:text-red-400 transition-colors pt-1 cursor-pointer flex items-center justify-center gap-1.5 mx-auto"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            <span>Discard Draft & Clear Cache (मसुदा कायमचा काढून टाका)</span>
+            <span>Discard Draft</span>
           </button>
         )}
       </div>

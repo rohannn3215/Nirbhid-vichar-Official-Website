@@ -186,7 +186,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   };
 
   const handleStartFresh = () => {
-    if (confirm('तुम्हाला हा मसुदा रद्द करून नवीन कोरी बातमी सुरू करायची आहे का? (Discard draft and start a fresh article?)')) {
+    if (confirm('Discard draft and start a fresh article?')) {
       clearArticleDraft(articleId);
       setForm(initialForm || EMPTY_FORM);
       setShowDraftBanner(false);
@@ -392,22 +392,22 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
       {/* Draft Restored Banner */}
       {showDraftBanner && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-brand-red/10 to-amber-500/15 border-2 border-amber-500/40 flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg shadow-amber-500/10 animate-fade-in">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold shadow-md shadow-amber-500/25 shrink-0">
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm animate-fade-in">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-black text-gray-900 dark:text-white">
-                  अपूर्ण बातमी मसुदा रिस्टोअर झाला (Draft Restored from Cache)
+                <span className="text-sm font-bold text-gray-900 dark:text-white">
+                  Draft Restored
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                  {lastAutoSaved ? formatDraftTime(lastAutoSaved) : 'Saved in Cache'}
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  Saved in draft
                 </span>
               </div>
-              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 truncate max-w-xl">
-                तुम्ही आधी जिथे थांबला होतात तिथून तुमची माहिती सुरक्षित परत मिळवली आहे.
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate max-w-xl">
+                Your previous progress has been restored.
               </p>
             </div>
           </div>
@@ -415,18 +415,18 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
             <button
               type="button"
               onClick={() => setShowDraftBanner(false)}
-              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-brand-red hover:bg-brand-red-dark text-white rounded-xl text-xs font-black shadow-md transition-all active:scale-95 cursor-pointer"
+              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-brand-red hover:bg-brand-red-dark text-white rounded-xl text-xs font-bold shadow-md transition-all active:scale-95 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>Continue Editing (पुढे सुरू ठेवा)</span>
+              <span>Continue Editing</span>
             </button>
             <button
               type="button"
               onClick={handleStartFresh}
-              className="px-3 py-2 bg-white/80 dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-bold transition-all border border-gray-200 dark:border-white/10 cursor-pointer flex items-center justify-center gap-1"
+              className="px-3 py-2 bg-white dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-semibold transition-all border border-gray-200 dark:border-white/10 cursor-pointer flex items-center justify-center gap-1"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Start Fresh (नवीन सुरू करा)</span>
+              <span>Start Fresh</span>
             </button>
           </div>
         </div>
@@ -437,15 +437,15 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           <div className={cardClass}>
             <label className={labelClass}>News Title *</label>
             <input type="text" value={form.title} onChange={e => setForm(prev => ({ ...prev, title: e.target.value }))}
-               placeholder="Write news title in Marathi..." className={inputClass + " text-lg font-bold"} />
+               placeholder="Write news title..." className={inputClass + " text-lg font-bold"} />
           </div>
           <div className={cardClass}>
             <div className="flex items-center justify-between mb-3">
               <label className={labelClass + " mb-0"}>News Content</label>
               {lastAutoSaved && (
-                <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/40 animate-fade-in">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/40 animate-fade-in">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Draft saved in cache ({formatDraftTime(lastAutoSaved)})</span>
+                  <span>Saved in draft</span>
                 </span>
               )}
             </div>
@@ -606,10 +606,10 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
       <UnsavedChangesModal
         isOpen={showExitModal}
-        stayText="Go Back to Article (बातमीवर परत जा)"
-        discardText="Save Draft & Exit (मसुदा सेव्ह करून बाहेर पडा)"
+        stayText="Go Back to Article"
+        discardText="Save Draft & Exit"
         title="Exit News Editor?"
-        message="Your news progress is safely stored in temporary cache. You can continue editing it anytime."
+        message="Your news progress is saved in draft. You can continue editing it anytime."
         onStay={() => setShowExitModal(false)}
         onExit={() => {
           setShowExitModal(false);
@@ -623,7 +623,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           }
         }}
         onDiscard={() => {
-          if (confirm('तुम्हाला हा मसुदा कायमचा काढून टाकायचा आहे का? (Discard draft permanently?)')) {
+          if (confirm('Are you sure you want to discard this draft?')) {
             clearArticleDraft(articleId);
             setShowExitModal(false);
             if (pendingNavRef.current) {

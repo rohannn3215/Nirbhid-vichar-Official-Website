@@ -133,22 +133,22 @@ export function ArticleList() {
 
       {/* Unfinished News Draft Found Banner */}
       {draft && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-brand-red/10 to-amber-500/15 border-2 border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg shadow-amber-500/5 animate-fade-in">
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-fade-in">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold shadow-md shadow-amber-500/25 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold shrink-0">
               <FileText className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-black text-gray-900 dark:text-white">
-                  अपूर्ण बातमी मसुदा (Unfinished News Draft)
+                <span className="text-sm font-bold text-gray-900 dark:text-white">
+                  Unfinished Draft
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                  कॅश सेव्ह (Saved in Cache)
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  Saved in draft
                 </span>
               </div>
-              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 truncate max-w-xl font-medium">
-                "{draft.title ? draft.title : 'शीर्षक नसलेली बातमी (Untitled News)'}" • {formatDraftTime(draft.updatedAt)}
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate max-w-xl font-medium">
+                "{draft.title ? draft.title : 'Untitled News'}" • {formatDraftTime(draft.updatedAt)}
               </p>
             </div>
           </div>
@@ -156,20 +156,20 @@ export function ArticleList() {
             <button
               type="button"
               onClick={() => navigate('#/admin/articles/new')}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark text-white rounded-xl text-xs font-black shadow-lg shadow-brand-red/25 transition-all active:scale-95 cursor-pointer"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark text-white rounded-xl text-xs font-bold shadow-md transition-all active:scale-95 cursor-pointer"
             >
               <Edit className="w-4 h-4" />
-              <span>Continue Editing (मसुदा सुरू ठेवा)</span>
+              <span>Continue Editing</span>
             </button>
             <button
               type="button"
               onClick={() => {
-                if (confirm('तुम्हाला हा मसुदा कायमचा काढून टाकायचा आहे का? (Are you sure you want to discard this draft?)')) {
+                if (confirm('Are you sure you want to discard this draft?')) {
                   clearArticleDraft();
                   setDraft(null);
                 }
               }}
-              className="px-3 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 text-gray-600 dark:text-gray-300 rounded-xl text-xs font-bold transition-all border border-gray-200 dark:border-white/10 cursor-pointer"
+              className="px-3 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 text-gray-600 dark:text-gray-300 rounded-xl text-xs font-semibold transition-all border border-gray-200 dark:border-white/10 cursor-pointer"
               title="Discard Draft"
             >
               <Trash2 className="w-4 h-4" />

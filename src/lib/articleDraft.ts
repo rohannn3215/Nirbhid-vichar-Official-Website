@@ -116,10 +116,10 @@ export function formatDraftTime(iso: string): string {
     const now = new Date();
     const diffMs = now.getTime() - d.getTime();
     const diffMins = Math.floor(diffMs / 60000);
-    if (diffMins < 1) return 'आत्ताच (Just now)';
-    if (diffMins < 60) return `${diffMins} मिनिटांपूर्वी (${diffMins} min ago)`;
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) return `${diffMins} min ago`;
     const diffHours = Math.floor(diffMins / 60);
-    if (diffHours < 24) return `${diffHours} तासांपूर्वी (${diffHours} hr ago)`;
+    if (diffHours < 24) return `${diffHours} hr ago`;
     return d.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   } catch (_) {
     return '';
