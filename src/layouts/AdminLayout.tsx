@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   LayoutDashboard, FileText,
   Tag, LogOut, Menu, X, ExternalLink, ChevronRight, Sun, Moon, Zap, Image, Plus, Award
@@ -8,6 +8,7 @@ import { navigate } from '../lib/router';
 import { Logo } from '../components/Logo';
 import { useTheme } from '../context/ThemeContext';
 import type { Route } from '../lib/router';
+import { loadArticleDraft } from '../lib/articleDraft';
 
 function PdfIcon({ className }: { className?: string }) {
   return (
@@ -48,6 +49,19 @@ interface AdminLayoutProps {
 export function AdminLayout({ children, route }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const [hasDraft, setHasDraft] = useState(() => !!loadArticleDraft());
+
+  useEffect(() => {
+    const checkDraft = () => setHasDraft(!!loadArticleDraft());
+    window.addEventListener('article_draft_updated', checkDraft);
+    window.addEventListener('storage', checkDraft);
+    window.addEventListener('focus', checkDraft);
+    return () => {
+      window.removeEventListener('article_draft_updated', checkDraft);
+      window.removeEventListener('storage', checkDraft);
+      window.removeEventListener('focus', checkDraft);
+    };
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -85,10 +99,14 @@ export function AdminLayout({ children, route }: AdminLayoutProps) {
           {/* New article CTA */}
           <button
             onClick={() => { navigate('#/admin/articles/new'); setSidebarOpen(false); }}
-            className="mx-4 mt-4 mb-3 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-black bg-brand-red text-white shadow-lg shadow-brand-red/30 hover:bg-brand-red-dark transition-colors"
+            className={`mx-4 mt-4 mb-3 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-black transition-all cursor-pointer ${
+              hasDraft
+                ? 'bg-gradient-to-r from-amber-600 to-brand-red text-white shadow-lg shadow-amber-600/30 ring-2 ring-amber-400/40 hover:opacity-95 animate-pulse'
+                : 'bg-brand-red text-white shadow-lg shadow-brand-red/30 hover:bg-brand-red-dark'
+            }`}
           >
             <Plus className="w-5 h-5" />
-            Upload News
+            <span>{hasDraft ? 'Continue Draft' : 'Upload News'}</span>
           </button>
 
           {/* Nav */}

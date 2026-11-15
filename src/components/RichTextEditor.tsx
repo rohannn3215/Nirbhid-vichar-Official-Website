@@ -55,7 +55,9 @@ export function RichTextEditor({ value, onChange, placeholder = 'Write content h
 
   useEffect(() => {
     if (editorRef.current && !isInternalUpdate.current) {
-      editorRef.current.innerHTML = value || '';
+      if (editorRef.current.innerHTML !== (value || '')) {
+        editorRef.current.innerHTML = value || '';
+      }
     }
   }, [value]);
 
@@ -324,6 +326,9 @@ export function RichTextEditor({ value, onChange, placeholder = 'Write content h
         contentEditable
         suppressContentEditableWarning
         onInput={handleInput}
+        onBlur={handleInput}
+        onKeyUp={handleInput}
+        onPaste={handleInput}
         className="min-h-[400px] p-4 text-gray-900 dark:text-gray-200 focus:outline-none leading-relaxed rich-content bg-transparent"
         style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontSize: '15px' }}
         data-placeholder={placeholder}

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Plus, Edit, Trash2, Eye, Star, Zap, Search, Bell, LayoutDashboard, ChevronDown } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, Star, Zap, Search, Bell, LayoutDashboard, ChevronDown, FileText } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import type { ArticleWithCategory } from '../../types/database';
 import { sendPushNotification } from '../../lib/pushNotifications';
 import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
+import { loadArticleDraft, clearArticleDraft, formatDraftTime, type ArticleDraft } from '../../lib/articleDraft';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -20,6 +21,19 @@ export function ArticleList() {
   const [pushing, setPushing] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [loadStep, setLoadStep] = useState<number>(0);
+  const [draft, setDraft] = useState<ArticleDraft | null>(() => loadArticleDraft());
+
+  useEffect(() => {
+    const checkDraft = () => setDraft(loadArticleDraft());
+    window.addEventListener('article_draft_updated', checkDraft);
+    window.addEventListener('storage', checkDraft);
+    window.addEventListener('focus', checkDraft);
+    return () => {
+      window.removeEventListener('article_draft_updated', checkDraft);
+      window.removeEventListener('storage', checkDraft);
+      window.removeEventListener('focus', checkDraft);
+    };
+  }, []);
 
   const loadArticles = async () => {
     setLoading(true);
@@ -105,12 +119,64 @@ export function ArticleList() {
           </button>
           <button
             onClick={() => navigate('#/admin/articles/new')}
-            className="flex items-center gap-2 px-5 py-2.5 bg-brand-red text-white rounded-xl font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20 cursor-pointer"
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold transition-all shadow-lg cursor-pointer ${
+              draft
+                ? 'bg-gradient-to-r from-amber-600 to-brand-red hover:from-amber-700 hover:to-brand-red-dark text-white shadow-amber-600/25 ring-2 ring-amber-400/40 animate-pulse'
+                : 'bg-brand-red hover:bg-brand-red-dark text-white shadow-brand-red/20'
+            }`}
           >
-            <Plus className="w-4 h-4" />Upload News
+            <Plus className="w-4 h-4" />
+            <span>{draft ? 'Continue Editing' : 'Upload News'}</span>
           </button>
         </div>
       </div>
+
+      {/* Unfinished News Draft Found Banner */}
+      {draft && (
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-brand-red/10 to-amber-500/15 border-2 border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg shadow-amber-500/5 animate-fade-in">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold shadow-md shadow-amber-500/25 shrink-0">
+              <FileText className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-sm font-black text-gray-900 dark:text-white">
+                  अपूर्ण बातमी मसुदा (Unfinished News Draft)
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
+                  कॅश सेव्ह (Saved in Cache)
+                </span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 truncate max-w-xl font-medium">
+                "{draft.title ? draft.title : 'शीर्षक नसलेली बातमी (Untitled News)'}" • {formatDraftTime(draft.updatedAt)}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => navigate('#/admin/articles/new')}
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark text-white rounded-xl text-xs font-black shadow-lg shadow-brand-red/25 transition-all active:scale-95 cursor-pointer"
+            >
+              <Edit className="w-4 h-4" />
+              <span>Continue Editing (मसुदा सुरू ठेवा)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (confirm('तुम्हाला हा मसुदा कायमचा काढून टाकायचा आहे का? (Are you sure you want to discard this draft?)')) {
+                  clearArticleDraft();
+                  setDraft(null);
+                }
+              }}
+              className="px-3 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 text-gray-600 dark:text-gray-300 rounded-xl text-xs font-bold transition-all border border-gray-200 dark:border-white/10 cursor-pointer"
+              title="Discard Draft"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Search */}
       <div className="relative">

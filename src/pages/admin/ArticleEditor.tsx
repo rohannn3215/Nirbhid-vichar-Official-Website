@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2, Bell, CheckCircle2 } from 'lucide-react';
+import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2, Bell, CheckCircle2, Sparkles, RotateCcw } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import { RichTextEditor } from '../../components/RichTextEditor';
@@ -7,8 +7,7 @@ import type { Category } from '../../types/database';
 import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 import { sendPushNotification } from '../../lib/pushNotifications';
 import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
-
-const DRAFT_CACHE_KEY_PREFIX = 'article_draft_content_';
+import { loadArticleDraft, saveArticleDraft, clearArticleDraft, hasMeaningfulContent, formatDraftTime } from '../../lib/articleDraft';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -32,7 +31,31 @@ const labelClass = "block text-sm font-bold text-gray-700 dark:text-gray-300 mb-
 const cardClass = "rounded-2xl p-5 bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10";
 
 export function ArticleEditor({ articleId }: ArticleEditorProps) {
-  const [form, setForm] = useState<FormData>(EMPTY_FORM);
+  // Load draft synchronously on initial state if creating a new article
+  const initialDraft = useMemo(() => (!articleId ? loadArticleDraft() : null), [articleId]);
+
+  const [form, setForm] = useState<FormData>(() => {
+    if (!articleId) {
+      const draft = loadArticleDraft();
+      if (draft) {
+        return {
+          title: draft.title || '',
+          excerpt: draft.excerpt || '',
+          content: draft.content || '',
+          image_url: draft.image_url || '',
+          category_id: draft.category_id || '',
+          category_ids: draft.category_ids || [],
+          is_featured: !!draft.is_featured,
+          is_breaking: !!draft.is_breaking,
+          author: draft.author || 'संपादक',
+          tags: draft.tags || '',
+          published_at: draft.published_at || EMPTY_FORM.published_at,
+        };
+      }
+    }
+    return EMPTY_FORM;
+  });
+
   const [initialForm, setInitialForm] = useState<FormData | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [saving, setSaving] = useState(false);
@@ -43,13 +66,9 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(!!articleId);
   const [showExitModal, setShowExitModal] = useState(false);
-  const [hasRestoredDraft, setHasRestoredDraft] = useState(false);
-  const [lastAutoSaved, setLastAutoSaved] = useState<Date | null>(null);
+  const [showDraftBanner, setShowDraftBanner] = useState<boolean>(() => !articleId && !!initialDraft);
+  const [lastAutoSaved, setLastAutoSaved] = useState<string | null>(() => initialDraft?.updatedAt || null);
   const pendingNavRef = useRef<(() => void) | null>(null);
-
-  const draftStorageKey = useMemo(() => {
-    return `${DRAFT_CACHE_KEY_PREFIX}${articleId || 'new'}`;
-  }, [articleId]);
 
   const isDirty = useMemo(() => {
     if (saving || deleting) return false;
@@ -84,13 +103,16 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       if (isDirtyRef.current) {
+        if (formRef.current && hasMeaningfulContent(formRef.current)) {
+          saveArticleDraft(articleId, formRef.current);
+        }
         e.preventDefault();
         e.returnValue = '';
       }
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, []);
+  }, [articleId]);
 
   // Intercept browser and mobile back button (popstate / hashchange)
   useEffect(() => {
@@ -101,6 +123,10 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       if (isDirtyRef.current) {
         // Prevent exiting immediately by pushing editor back into history stack
         window.history.pushState({ isEditor: true }, '');
+        // Save current draft state immediately!
+        if (formRef.current && hasMeaningfulContent(formRef.current)) {
+          saveArticleDraft(articleId, formRef.current);
+        }
         pendingNavRef.current = () => navigate('#/admin/articles');
         setShowExitModal(true);
       }
@@ -110,37 +136,61 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, []);
+  }, [articleId]);
 
-  // Temporary draft autosave: continuously cache rich text editor content (and title/excerpt)
+  // Auto-save draft continuously whenever form changes
   useEffect(() => {
-    if (loading) return;
-    const textContent = form.content;
-    const hasText = textContent && textContent.replace(/<[^>]*>/g, '').trim().length > 0;
-    
-    // Only cache if there is meaningful text or title
-    if (hasText || form.title.trim()) {
-      try {
-        localStorage.setItem(draftStorageKey, JSON.stringify({
-          content: form.content,
-          title: form.title,
-          excerpt: form.excerpt,
-          timestamp: new Date().toISOString()
-        }));
-        setLastAutoSaved(new Date());
-      } catch (err) {
-        console.warn('Draft save error:', err);
-      }
+    if (loading || saving || deleting) return;
+    if (hasMeaningfulContent(form)) {
+      saveArticleDraft(articleId, form);
+      setLastAutoSaved(new Date().toISOString());
     }
-  }, [form.content, form.title, form.excerpt, draftStorageKey, loading]);
+  }, [form, articleId, loading, saving, deleting]);
+
+  // Save draft immediately on tab switch, minimizing, or pressing home button
+  useEffect(() => {
+    const handleImmediateSave = () => {
+      if (formRef.current && hasMeaningfulContent(formRef.current)) {
+        saveArticleDraft(articleId, formRef.current);
+      }
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        handleImmediateSave();
+      }
+    };
+
+    window.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('pagehide', handleImmediateSave);
+    window.addEventListener('beforeunload', handleImmediateSave);
+
+    return () => {
+      window.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pagehide', handleImmediateSave);
+      window.removeEventListener('beforeunload', handleImmediateSave);
+    };
+  }, [articleId]);
 
   const attemptExit = (targetNav?: () => void) => {
+    if (formRef.current && hasMeaningfulContent(formRef.current)) {
+      saveArticleDraft(articleId, formRef.current);
+    }
     if (isDirty) {
       pendingNavRef.current = targetNav || (() => navigate('#/admin/articles'));
       setShowExitModal(true);
     } else {
       if (targetNav) targetNav();
       else navigate('#/admin/articles');
+    }
+  };
+
+  const handleStartFresh = () => {
+    if (confirm('तुम्हाला हा मसुदा रद्द करून नवीन कोरी बातमी सुरू करायची आहे का? (Discard draft and start a fresh article?)')) {
+      clearArticleDraft(articleId);
+      setForm(initialForm || EMPTY_FORM);
+      setShowDraftBanner(false);
+      setLastAutoSaved(null);
     }
   };
 
@@ -151,6 +201,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     try {
       const { error: err } = await supabase.from('articles').delete().eq('id', articleId);
       if (err) throw err;
+      clearArticleDraft(articleId);
       setSuccess('News article deleted successfully!');
       setTimeout(() => navigate('#/admin/articles'), 1000);
     } catch (err: unknown) {
@@ -168,24 +219,6 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
   useEffect(() => {
     if (!articleId) {
-      // Check for cached draft for new article
-      try {
-        const cached = localStorage.getItem(draftStorageKey);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed && (parsed.content || parsed.title || parsed.excerpt)) {
-            setForm(prev => ({
-              ...prev,
-              content: parsed.content || prev.content,
-              title: parsed.title || prev.title,
-              excerpt: parsed.excerpt || prev.excerpt,
-            }));
-            setHasRestoredDraft(true);
-          }
-        }
-      } catch (e) {
-        console.warn('Failed to parse cached draft', e);
-      }
       setLoading(false);
       return;
     }
@@ -215,19 +248,16 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
         };
 
         // Check if there is an unsaved cached draft for this existing article
-        try {
-          const cached = localStorage.getItem(draftStorageKey);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            if (parsed && parsed.content && parsed.content !== data.content) {
-              initialData.content = parsed.content;
-              if (parsed.title) initialData.title = parsed.title;
-              if (parsed.excerpt) initialData.excerpt = parsed.excerpt;
-              setHasRestoredDraft(true);
-            }
+        const existingDraft = loadArticleDraft(articleId);
+        if (existingDraft && existingDraft.updatedAt) {
+          if (existingDraft.content !== data.content || existingDraft.title !== data.title) {
+            initialData.content = existingDraft.content || initialData.content;
+            initialData.title = existingDraft.title || initialData.title;
+            initialData.excerpt = existingDraft.excerpt || initialData.excerpt;
+            if (existingDraft.image_url) initialData.image_url = existingDraft.image_url;
+            setShowDraftBanner(true);
+            setLastAutoSaved(existingDraft.updatedAt);
           }
-        } catch (e) {
-          console.warn('Failed to parse cached draft for article', e);
         }
 
         setForm(initialData);
@@ -235,7 +265,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       }
       setLoading(false);
     });
-  }, [articleId, draftStorageKey]);
+  }, [articleId]);
 
   const handleImageUpload = async (file: File) => {
     if (!file) return;
@@ -246,7 +276,12 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       const { error: uploadError } = await supabase.storage.from('news-images').upload(filename, file, { upsert: true });
       if (uploadError) throw uploadError;
       const { data: urlData } = supabase.storage.from('news-images').getPublicUrl(filename);
-      setForm(prev => ({ ...prev, image_url: urlData.publicUrl }));
+      setForm(prev => {
+        const updated = { ...prev, image_url: urlData.publicUrl };
+        saveArticleDraft(articleId, updated);
+        return updated;
+      });
+      setLastAutoSaved(new Date().toISOString());
     } catch (err: unknown) {
       setError('Image upload failed: ' + ((err as any)?.message || 'Unknown error'));
     } finally { setUploading(false); }
@@ -273,15 +308,15 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
         if (err) throw err;
         setSuccess('News article updated successfully!');
         setInitialForm({ ...form }); // Reset dirty state
-        try { localStorage.removeItem(draftStorageKey); } catch (_) {}
+        clearArticleDraft(articleId);
         setTimeout(() => navigate('#/admin/articles'), 800);
       } else {
         const { data, error: err } = await supabase.from('articles').insert(payload).select().maybeSingle();
         if (err) throw err;
         setSuccess('News article added successfully!');
+        clearArticleDraft(articleId);
         setForm(EMPTY_FORM);
         setInitialForm(EMPTY_FORM); // Reset dirty state
-        try { localStorage.removeItem(draftStorageKey); } catch (_) {}
         if (data) {
           targetId = data.id;
           setTimeout(() => navigate('#/admin/articles'), 800);
@@ -355,6 +390,48 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       {error && <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 text-sm">{error}</div>}
       {success && <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl px-4 py-3 text-sm">{success}</div>}
 
+      {/* Draft Restored Banner */}
+      {showDraftBanner && (
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-brand-red/10 to-amber-500/15 border-2 border-amber-500/40 flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg shadow-amber-500/10 animate-fade-in">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-bold shadow-md shadow-amber-500/25 shrink-0">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-sm font-black text-gray-900 dark:text-white">
+                  अपूर्ण बातमी मसुदा रिस्टोअर झाला (Draft Restored from Cache)
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
+                  {lastAutoSaved ? formatDraftTime(lastAutoSaved) : 'Saved in Cache'}
+                </span>
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-300 mt-1 truncate max-w-xl">
+                तुम्ही आधी जिथे थांबला होतात तिथून तुमची माहिती सुरक्षित परत मिळवली आहे.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowDraftBanner(false)}
+              className="flex-1 md:flex-none flex items-center justify-center gap-1.5 px-4 py-2 bg-brand-red hover:bg-brand-red-dark text-white rounded-xl text-xs font-black shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Continue Editing (पुढे सुरू ठेवा)</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleStartFresh}
+              className="px-3 py-2 bg-white/80 dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 text-gray-700 dark:text-gray-300 rounded-xl text-xs font-bold transition-all border border-gray-200 dark:border-white/10 cursor-pointer flex items-center justify-center gap-1"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Start Fresh (नवीन सुरू करा)</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="lg:col-span-2 space-y-5">
           <div className={cardClass}>
@@ -368,26 +445,10 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
               {lastAutoSaved && (
                 <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/40 animate-fade-in">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Draft saved in cache ({lastAutoSaved.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})</span>
+                  <span>Draft saved in cache ({formatDraftTime(lastAutoSaved)})</span>
                 </span>
               )}
             </div>
-            {hasRestoredDraft && (
-              <div className="mb-3 p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-800 dark:text-amber-300">
-                <span>पुन्हा स्वागत आहे! तुमचा आधीचा मसुदा (Draft Cache) आपोआप रिस्टोअर झाला आहे.</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    try { localStorage.removeItem(draftStorageKey); } catch (_) {}
-                    setHasRestoredDraft(false);
-                    setForm(initialForm || EMPTY_FORM);
-                  }}
-                  className="font-bold underline hover:text-amber-900 dark:hover:text-amber-200 whitespace-nowrap cursor-pointer"
-                >
-                  Clear Draft
-                </button>
-              </div>
-            )}
             <RichTextEditor value={form.content} onChange={content => setForm(prev => ({ ...prev, content }))} placeholder="Write full news content here..." />
           </div>
         </div>
@@ -545,18 +606,31 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
       <UnsavedChangesModal
         isOpen={showExitModal}
-        stayText="Go Back to Article"
-        discardText="Discard & Exit"
-        title="Discard Unsaved Article?"
-        message="Your news progress is not published yet. If you discard, all unsaved edits will be cleared and you will leave the editor."
+        stayText="Go Back to Article (बातमीवर परत जा)"
+        discardText="Save Draft & Exit (मसुदा सेव्ह करून बाहेर पडा)"
+        title="Exit News Editor?"
+        message="Your news progress is safely stored in temporary cache. You can continue editing it anytime."
         onStay={() => setShowExitModal(false)}
         onExit={() => {
           setShowExitModal(false);
-          try { localStorage.removeItem(draftStorageKey); } catch (_) {}
+          if (formRef.current && hasMeaningfulContent(formRef.current)) {
+            saveArticleDraft(articleId, formRef.current);
+          }
           if (pendingNavRef.current) {
             pendingNavRef.current();
           } else {
             navigate('#/admin/articles');
+          }
+        }}
+        onDiscard={() => {
+          if (confirm('तुम्हाला हा मसुदा कायमचा काढून टाकायचा आहे का? (Discard draft permanently?)')) {
+            clearArticleDraft(articleId);
+            setShowExitModal(false);
+            if (pendingNavRef.current) {
+              pendingNavRef.current();
+            } else {
+              navigate('#/admin/articles');
+            }
           }
         }}
       />
