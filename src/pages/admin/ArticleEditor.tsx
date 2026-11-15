@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2, Bell } from 'lucide-react';
+import { Save, ArrowLeft, Upload, X, Star, Zap, Image, Trash2, Bell, CheckCircle2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import { RichTextEditor } from '../../components/RichTextEditor';
@@ -7,6 +7,8 @@ import type { Category } from '../../types/database';
 import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 import { sendPushNotification } from '../../lib/pushNotifications';
 import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
+
+const DRAFT_CACHE_KEY_PREFIX = 'article_draft_content_';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -41,7 +43,13 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(!!articleId);
   const [showExitModal, setShowExitModal] = useState(false);
+  const [hasRestoredDraft, setHasRestoredDraft] = useState(false);
+  const [lastAutoSaved, setLastAutoSaved] = useState<Date | null>(null);
   const pendingNavRef = useRef<(() => void) | null>(null);
+
+  const draftStorageKey = useMemo(() => {
+    return `${DRAFT_CACHE_KEY_PREFIX}${articleId || 'new'}`;
+  }, [articleId]);
 
   const isDirty = useMemo(() => {
     if (saving || deleting) return false;
@@ -66,30 +74,35 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     );
   }, [form, initialForm, articleId, saving, deleting]);
 
-  // Intercept beforeunload (tab close)
+  // Keep a ref to isDirty and form so event handlers and callbacks always see latest values
+  const isDirtyRef = useRef(isDirty);
+  isDirtyRef.current = isDirty;
+  const formRef = useRef(form);
+  formRef.current = form;
+
+  // Intercept beforeunload (tab close / refresh)
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (isDirty) {
+      if (isDirtyRef.current) {
         e.preventDefault();
         e.returnValue = '';
       }
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [isDirty]);
+  }, []);
 
-  // Intercept browser back button (popstate / hashchange)
+  // Intercept browser and mobile back button (popstate / hashchange)
   useEffect(() => {
-    if (!isDirty) return;
-
+    // Push dummy history entry so back button can be intercepted
     window.history.pushState({ isEditor: true }, '');
 
-    const handlePopState = () => {
-      if (isDirty) {
-        // Re-push state immediately so the trap stays active for repeated back clicks
+    const handlePopState = (e: PopStateEvent) => {
+      if (isDirtyRef.current) {
+        // Prevent exiting immediately by pushing editor back into history stack
         window.history.pushState({ isEditor: true }, '');
-        setShowExitModal(true);
         pendingNavRef.current = () => navigate('#/admin/articles');
+        setShowExitModal(true);
       }
     };
 
@@ -97,7 +110,29 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [isDirty]);
+  }, []);
+
+  // Temporary draft autosave: continuously cache rich text editor content (and title/excerpt)
+  useEffect(() => {
+    if (loading) return;
+    const textContent = form.content;
+    const hasText = textContent && textContent.replace(/<[^>]*>/g, '').trim().length > 0;
+    
+    // Only cache if there is meaningful text or title
+    if (hasText || form.title.trim()) {
+      try {
+        localStorage.setItem(draftStorageKey, JSON.stringify({
+          content: form.content,
+          title: form.title,
+          excerpt: form.excerpt,
+          timestamp: new Date().toISOString()
+        }));
+        setLastAutoSaved(new Date());
+      } catch (err) {
+        console.warn('Draft save error:', err);
+      }
+    }
+  }, [form.content, form.title, form.excerpt, draftStorageKey, loading]);
 
   const attemptExit = (targetNav?: () => void) => {
     if (isDirty) {
@@ -132,7 +167,29 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   }, []);
 
   useEffect(() => {
-    if (!articleId) { setLoading(false); return; }
+    if (!articleId) {
+      // Check for cached draft for new article
+      try {
+        const cached = localStorage.getItem(draftStorageKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && (parsed.content || parsed.title || parsed.excerpt)) {
+            setForm(prev => ({
+              ...prev,
+              content: parsed.content || prev.content,
+              title: parsed.title || prev.title,
+              excerpt: parsed.excerpt || prev.excerpt,
+            }));
+            setHasRestoredDraft(true);
+          }
+        }
+      } catch (e) {
+        console.warn('Failed to parse cached draft', e);
+      }
+      setLoading(false);
+      return;
+    }
+
     supabase.from('articles').select('*').eq('id', articleId).maybeSingle().then(({ data }) => {
       if (data) {
         const categoryIdsFromTags = (data.tags || [])
@@ -156,12 +213,29 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
           author: data.author || 'संपादक', tags: userTags,
           published_at: data.published_at ? new Date(data.published_at).toISOString().slice(0, 16) : EMPTY_FORM.published_at,
         };
+
+        // Check if there is an unsaved cached draft for this existing article
+        try {
+          const cached = localStorage.getItem(draftStorageKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.content && parsed.content !== data.content) {
+              initialData.content = parsed.content;
+              if (parsed.title) initialData.title = parsed.title;
+              if (parsed.excerpt) initialData.excerpt = parsed.excerpt;
+              setHasRestoredDraft(true);
+            }
+          }
+        } catch (e) {
+          console.warn('Failed to parse cached draft for article', e);
+        }
+
         setForm(initialData);
         setInitialForm(initialData);
       }
       setLoading(false);
     });
-  }, [articleId]);
+  }, [articleId, draftStorageKey]);
 
   const handleImageUpload = async (file: File) => {
     if (!file) return;
@@ -199,6 +273,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
         if (err) throw err;
         setSuccess('News article updated successfully!');
         setInitialForm({ ...form }); // Reset dirty state
+        try { localStorage.removeItem(draftStorageKey); } catch (_) {}
         setTimeout(() => navigate('#/admin/articles'), 800);
       } else {
         const { data, error: err } = await supabase.from('articles').insert(payload).select().maybeSingle();
@@ -206,6 +281,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
         setSuccess('News article added successfully!');
         setForm(EMPTY_FORM);
         setInitialForm(EMPTY_FORM); // Reset dirty state
+        try { localStorage.removeItem(draftStorageKey); } catch (_) {}
         if (data) {
           targetId = data.id;
           setTimeout(() => navigate('#/admin/articles'), 800);
@@ -287,7 +363,31 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
                placeholder="Write news title in Marathi..." className={inputClass + " text-lg font-bold"} />
           </div>
           <div className={cardClass}>
-            <label className={labelClass + " mb-3"}>News Content</label>
+            <div className="flex items-center justify-between mb-3">
+              <label className={labelClass + " mb-0"}>News Content</label>
+              {lastAutoSaved && (
+                <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800/40 animate-fade-in">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Draft saved in cache ({lastAutoSaved.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})</span>
+                </span>
+              )}
+            </div>
+            {hasRestoredDraft && (
+              <div className="mb-3 p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-800 dark:text-amber-300">
+                <span>पुन्हा स्वागत आहे! तुमचा आधीचा मसुदा (Draft Cache) आपोआप रिस्टोअर झाला आहे.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    try { localStorage.removeItem(draftStorageKey); } catch (_) {}
+                    setHasRestoredDraft(false);
+                    setForm(initialForm || EMPTY_FORM);
+                  }}
+                  className="font-bold underline hover:text-amber-900 dark:hover:text-amber-200 whitespace-nowrap cursor-pointer"
+                >
+                  Clear Draft
+                </button>
+              </div>
+            )}
             <RichTextEditor value={form.content} onChange={content => setForm(prev => ({ ...prev, content }))} placeholder="Write full news content here..." />
           </div>
         </div>
@@ -445,9 +545,14 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
       <UnsavedChangesModal
         isOpen={showExitModal}
+        stayText="Go Back to Article"
+        discardText="Discard & Exit"
+        title="Discard Unsaved Article?"
+        message="Your news progress is not published yet. If you discard, all unsaved edits will be cleared and you will leave the editor."
         onStay={() => setShowExitModal(false)}
         onExit={() => {
           setShowExitModal(false);
+          try { localStorage.removeItem(draftStorageKey); } catch (_) {}
           if (pendingNavRef.current) {
             pendingNavRef.current();
           } else {

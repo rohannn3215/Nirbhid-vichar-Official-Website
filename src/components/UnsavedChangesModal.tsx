@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, LogOut } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Trash2 } from 'lucide-react';
 
 interface UnsavedChangesModalProps {
   isOpen: boolean;
@@ -6,14 +6,18 @@ interface UnsavedChangesModalProps {
   onExit: () => void;
   title?: string;
   message?: string;
+  stayText?: string;
+  discardText?: string;
 }
 
 export function UnsavedChangesModal({
   isOpen,
   onStay,
   onExit,
-  title = "Are you sure to exit?",
-  message = "Your entered information has not been saved yet. If you exit now, your progress will be lost."
+  title = "Are you sure you want to go back?",
+  message = "Your entered news data is not published yet. If you discard, all changes will be lost.",
+  stayText = "Go Back to Article",
+  discardText = "Discard & Leave"
 }: UnsavedChangesModalProps) {
   if (!isOpen) return null;
 
@@ -40,15 +44,15 @@ export function UnsavedChangesModal({
             className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-brand-red/20 active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Upload News
+            {stayText}
           </button>
           <button
             type="button"
             onClick={onExit}
-            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-gray-300 font-bold text-sm rounded-xl transition-all active:scale-95 border border-gray-200 dark:border-white/10 cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-gray-100 dark:bg-white/10 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 text-gray-700 dark:text-gray-300 font-bold text-sm rounded-xl transition-all active:scale-95 border border-gray-200 dark:border-white/10 cursor-pointer"
           >
-            <LogOut className="w-4 h-4" />
-            Exit
+            <Trash2 className="w-4 h-4" />
+            {discardText}
           </button>
         </div>
       </div>
