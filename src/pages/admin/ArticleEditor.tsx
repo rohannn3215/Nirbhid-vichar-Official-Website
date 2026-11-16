@@ -311,13 +311,28 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const handleSave = async () => {
     if (!form.title.trim()) { setError('Title is required'); return; }
     setSaving(true); setError(''); setSuccess('');
+
+    // Resolve any placeholder category IDs to real database UUIDs
+    const resolvedCategoryIds = [...form.category_ids];
+    for (let i = 0; i < resolvedCategoryIds.length; i++) {
+      const catId = resolvedCategoryIds[i];
+      if (catId.startsWith('cat-')) {
+        const slug = catId.replace('cat-', '').replace('-id', '');
+        const { data: realCat } = await supabase.from('categories').select('id').eq('slug', slug).maybeSingle();
+        if (realCat) {
+          resolvedCategoryIds[i] = realCat.id;
+        }
+      }
+    }
+    const validCategoryIds = resolvedCategoryIds.filter(id => !id.startsWith('cat-'));
+
     const userTags = form.tags.split(',').map(t => t.trim()).filter(Boolean);
-    const categoryTags = form.category_ids.map(id => `cat:${id}`);
+    const categoryTags = resolvedCategoryIds.map(id => `cat:${id}`);
     const combinedTags = [...categoryTags, ...userTags];
     const payload = {
       title: form.title.trim(), excerpt: form.excerpt.trim() || null, content: form.content || null,
       image_url: form.image_url.trim() || null,
-      category_id: form.category_ids[0] || null,
+      category_id: validCategoryIds[0] || null,
       is_featured: form.is_featured, is_breaking: form.is_breaking, author: form.author.trim() || 'संपादक',
       tags: combinedTags,
       published_at: new Date(form.published_at).toISOString(), updated_at: new Date().toISOString(),

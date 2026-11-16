@@ -67,6 +67,9 @@ async function generate() {
   if (!categories.some(c => c.slug === 'education')) {
     categories.push({ id: 'education', name: 'Education', slug: 'education' });
   }
+  if (!categories.some(c => c.slug === 'sports')) {
+    categories.push({ id: 'sports', name: 'Sports', slug: 'sports' });
+  }
 
   const now = new Date();
   const fortyEightHoursAgo = new Date(now.getTime() - (48 * 60 * 60 * 1000));

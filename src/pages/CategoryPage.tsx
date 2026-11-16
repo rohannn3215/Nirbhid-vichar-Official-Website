@@ -43,32 +43,38 @@ export function CategoryPage({ slug }: CategoryPageProps) {
       .eq('slug', slug)
       .maybeSingle()
       .then(({ data }) => {
-        if (data) {
-          setCategory(data);
+        const catData: Category = data || {
+          id: `cat-${slug}-id`,
+          name: getCategoryDisplayName(slug),
+          slug: slug,
+          display_order: 99,
+          created_at: new Date().toISOString(),
+        };
 
-          // Inject CollectionPage Schema
-          injectJsonLd('category-jsonld', {
-            '@context': 'https://schema.org',
-            '@type': 'CollectionPage',
-            name: `${data.name} News`,
-            description: `${data.name} बातम्या | निर्भीड विचार`,
-            url: `https://nirbhidvichar.com/#/category/${slug}`,
-            isPartOf: {
-              '@type': 'WebSite',
-              name: 'निर्भीड विचार',
-              url: 'https://nirbhidvichar.com',
-            },
-          });
+        setCategory(catData);
 
-          // Inject Breadcrumb Schema
-          injectJsonLd(
-            'breadcrumb-jsonld',
-            generateBreadcrumbSchema([
-              { name: 'Home', url: '/' },
-              { name: `${getCategoryDisplayName(data.name)} News`, url: `/#/category/${slug}` },
-            ])
-          );
-        }
+        // Inject CollectionPage Schema
+        injectJsonLd('category-jsonld', {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: `${catData.name} News`,
+          description: `${catData.name} बातम्या | निर्भीड विचार`,
+          url: `https://nirbhidvichar.com/#/category/${slug}`,
+          isPartOf: {
+            '@type': 'WebSite',
+            name: 'निर्भीड विचार',
+            url: 'https://nirbhidvichar.com',
+          },
+        });
+
+        // Inject Breadcrumb Schema
+        injectJsonLd(
+          'breadcrumb-jsonld',
+          generateBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: `${getCategoryDisplayName(catData.name)} News`, url: `/#/category/${slug}` },
+          ])
+        );
       });
 
     loadArticles(slug, 0);
@@ -82,7 +88,21 @@ export function CategoryPage({ slug }: CategoryPageProps) {
       .eq('slug', catSlug)
       .maybeSingle();
 
-    if (!catRes.data) {
+    const catId = catRes.data?.id;
+
+    if (!catId) {
+      // Fallback search by tag or title if category row isn't in DB yet
+      const { data } = await supabase
+        .from('articles')
+        .select('*, categories(*)')
+        .or(`tags.cs.{"cat:cat-${catSlug}-id"},tags.ilike.%${catSlug}%,title.ilike.%${catSlug}%`)
+        .order('published_at', { ascending: false })
+        .range(pageNum * PAGE_SIZE, (pageNum + 1) * PAGE_SIZE - 1);
+
+      if (data) {
+        setArticles(prev => (pageNum === 0 ? (data as ArticleWithCategory[]) : [...prev, ...(data as ArticleWithCategory[])]));
+        if (data.length < PAGE_SIZE) setHasMore(false);
+      }
       setLoading(false);
       return;
     }
@@ -90,7 +110,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
     const { data } = await supabase
       .from('articles')
       .select('*, categories(*)')
-      .or(`category_id.eq.${catRes.data.id},tags.cs.{"cat:${catRes.data.id}"}`)
+      .or(`category_id.eq.${catId},tags.cs.{"cat:${catId}"}`)
       .order('published_at', { ascending: false })
       .range(pageNum * PAGE_SIZE, (pageNum + 1) * PAGE_SIZE - 1);
 
