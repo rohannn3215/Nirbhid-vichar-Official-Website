@@ -236,7 +236,7 @@ export function Header({ currentSlug }: HeaderProps) {
         >
           <img
             loading="lazy"
-            src="/images/banner1.png"
+            src="/images/banner2.png"
             alt="निर्भीड विचार न्यूज"
             className="w-full object-cover object-center"
             style={{ maxHeight: 240 }}
