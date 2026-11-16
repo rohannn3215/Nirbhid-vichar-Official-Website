@@ -8,6 +8,7 @@ import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
 import { sendPushNotification } from '../../lib/pushNotifications';
 import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
 import { loadArticleDraft, saveArticleDraft, clearArticleDraft, hasMeaningfulContent, formatDraftTime } from '../../lib/articleDraft';
+import { processAndCompressImage } from '../../lib/imageOptimization';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -61,6 +62,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState('');
   const [sendPush, setSendPush] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -209,7 +211,6 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
       setDeleting(false);
     }
   };
-  const imageInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     supabase.from('categories').select('*').order('display_order').then(({ data }) => {
@@ -269,22 +270,41 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
   const handleImageUpload = async (file: File) => {
     if (!file) return;
-    setUploading(true); setError('');
+    setUploading(true);
+    setError('');
+    setUploadStatus('Optimizing image...');
     try {
-      const ext = file.name.split('.').pop();
-      const filename = `${Date.now()}.${ext}`;
-      const { error: uploadError } = await supabase.storage.from('news-images').upload(filename, file, { upsert: true });
+      // Automatically compress and resize client-side for mobile compatibility and fast upload
+      const processed = await processAndCompressImage(file, 1920, 0.85);
+      setUploadStatus('Uploading...');
+
+      const { error: uploadError } = await supabase.storage
+        .from('news-images')
+        .upload(processed.filename, processed.blob, {
+          contentType: processed.contentType,
+          upsert: true,
+        });
+
       if (uploadError) throw uploadError;
-      const { data: urlData } = supabase.storage.from('news-images').getPublicUrl(filename);
+
+      const { data: urlData } = supabase.storage
+        .from('news-images')
+        .getPublicUrl(processed.filename);
+
       setForm(prev => {
         const updated = { ...prev, image_url: urlData.publicUrl };
         saveArticleDraft(articleId, updated);
         return updated;
       });
       setLastAutoSaved(new Date().toISOString());
+      setSuccess('Image uploaded and optimized successfully!');
+      setTimeout(() => setSuccess(''), 4000);
     } catch (err: unknown) {
       setError('Image upload failed: ' + ((err as any)?.message || 'Unknown error'));
-    } finally { setUploading(false); }
+    } finally {
+      setUploading(false);
+      setUploadStatus('');
+    }
   };
 
   const handleSave = async () => {
@@ -519,28 +539,109 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
           <div className={cardClass}>
             <label className={labelClass + " mb-3"}>Featured Image</label>
-            {form.image_url && (
-              <div className="relative mb-3 rounded-xl overflow-hidden">
-                <img src={form.image_url} alt="Preview" className="w-full h-36 object-cover" />
-                <button onClick={() => setForm(prev => ({ ...prev, image_url: '' }))}
-                  className="absolute top-2 right-2 w-7 h-7 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-black/80 transition-colors">
+            {form.image_url ? (
+              <div className="relative mb-3 rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 group">
+                <img src={form.image_url} alt="Preview" className="w-full h-44 object-cover" />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <label
+                    htmlFor="featured-image-file-input"
+                    className="px-3 py-1.5 bg-white text-gray-900 rounded-lg text-xs font-bold cursor-pointer hover:bg-gray-100 transition-colors shadow"
+                  >
+                    Change Image
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm(prev => {
+                      const updated = { ...prev, image_url: '' };
+                      saveArticleDraft(articleId, updated);
+                      return updated;
+                    });
+                  }}
+                  title="Remove Image"
+                  className="absolute top-2 right-2 w-8 h-8 bg-black/70 hover:bg-black/90 rounded-full flex items-center justify-center text-white transition-colors shadow-md"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-            )}
-            <input ref={imageInputRef} type="file" accept="image/*" className="hidden"
-              onChange={e => { if (e.target.files?.[0]) handleImageUpload(e.target.files[0]); }} />
-            <button onClick={() => imageInputRef.current?.click()} disabled={uploading}
-              className="w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed border-gray-300 dark:border-white/10 rounded-xl text-gray-500 dark:text-gray-400 hover:border-brand-red hover:text-brand-red transition-colors text-sm font-medium disabled:opacity-60">
-              {uploading ? <span className="w-4 h-4 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span> : <Upload className="w-4 h-4" />}
-              {uploading ? 'Uploading...' : 'Upload Image'}
-            </button>
+            ) : null}
+
+            {/* Mobile-friendly native file input trigger */}
+            <div className="relative">
+              <input
+                id="featured-image-file-input"
+                type="file"
+                accept="image/*"
+                disabled={uploading}
+                className="sr-only"
+                onClick={e => {
+                  (e.currentTarget as HTMLInputElement).value = '';
+                }}
+                onChange={e => {
+                  if (e.target.files?.[0]) {
+                    handleImageUpload(e.target.files[0]);
+                  }
+                }}
+              />
+              <label
+                htmlFor="featured-image-file-input"
+                className={`w-full flex flex-col items-center justify-center gap-2 py-5 px-4 border-2 border-dashed rounded-xl transition-all cursor-pointer text-center select-none active:scale-[0.99] ${
+                  uploading
+                    ? 'border-brand-red bg-brand-red/5 opacity-80 pointer-events-none'
+                    : 'border-gray-300 dark:border-white/10 hover:border-brand-red hover:bg-brand-red/5 bg-gray-50/50 dark:bg-white/[0.02]'
+                }`}
+              >
+                {uploading ? (
+                  <div className="flex flex-col items-center gap-2">
+                    <span className="w-6 h-6 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span>
+                    <span className="text-xs font-semibold text-brand-red animate-pulse">
+                      {uploadStatus || 'Uploading Image...'}
+                    </span>
+                  </div>
+                ) : (
+                  <>
+                    <div className="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red">
+                      <Upload className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-sm font-bold text-gray-900 dark:text-white block">
+                        {form.image_url ? 'Replace Image' : 'Tap to Upload Image'}
+                      </span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 block">
+                        Camera or Gallery (JPG, PNG, WebP, HEIC)
+                      </span>
+                      <span className="text-[10px] text-green-600 dark:text-green-400 font-semibold mt-1 block">
+                        Auto-compressed for mobile
+                      </span>
+                    </div>
+                  </>
+                )}
+              </label>
+            </div>
+
             <div className="mt-3">
-              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Or Enter URL</label>
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Or Enter Image URL</label>
               <div className="flex gap-2">
-                <input type="url" value={form.image_url} onChange={e => setForm(prev => ({ ...prev, image_url: e.target.value }))}
-                  placeholder="https://..." className={inputClass + " text-xs"} />
-                <button type="button" className="p-2 bg-gray-100 dark:bg-white/10 rounded-xl hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
+                <input
+                  type="url"
+                  value={form.image_url}
+                  onChange={e => {
+                    const val = e.target.value;
+                    setForm(prev => {
+                      const updated = { ...prev, image_url: val };
+                      saveArticleDraft(articleId, updated);
+                      return updated;
+                    });
+                  }}
+                  placeholder="https://..."
+                  className={inputClass + " text-xs"}
+                />
+                <button
+                  type="button"
+                  title="Image URL"
+                  className="p-2 bg-gray-100 dark:bg-white/10 rounded-xl hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
+                >
                   <Image className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                 </button>
               </div>

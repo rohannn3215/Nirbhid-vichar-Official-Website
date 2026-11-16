@@ -3,6 +3,7 @@ import { Plus, Trash2, Zap, Eye, X, Upload, LayoutDashboard } from 'lucide-react
 import { supabase } from '../../lib/supabase';
 import { navigate } from '../../lib/router';
 import { UnsavedChangesModal } from '../../components/UnsavedChangesModal';
+import { processAndCompressImage } from '../../lib/imageOptimization';
 
 interface ShortNewsItem {
   id: string;
@@ -25,6 +26,7 @@ export function ShortNewsManager() {
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [showExitModal, setShowExitModal] = useState(false);
@@ -66,17 +68,30 @@ export function ShortNewsManager() {
   useEffect(() => { load(); }, []);
 
   const handleImageUpload = async (file: File) => {
+    if (!file) return;
     setUploading(true);
+    setError('');
+    setUploadStatus('Optimizing image...');
     try {
-      const ext = file.name.split('.').pop();
-      const filename = `${Date.now()}.${ext}`;
-      const { error: uploadErr } = await supabase.storage.from('news-images').upload(filename, file, { upsert: true });
+      const processed = await processAndCompressImage(file, 1920, 0.85);
+      setUploadStatus('Uploading...');
+      const { error: uploadErr } = await supabase.storage
+        .from('news-images')
+        .upload(processed.filename, processed.blob, {
+          contentType: processed.contentType,
+          upsert: true,
+        });
       if (uploadErr) throw uploadErr;
-      const url = supabase.storage.from('news-images').getPublicUrl(filename).data.publicUrl;
+      const url = supabase.storage.from('news-images').getPublicUrl(processed.filename).data.publicUrl;
       setForm(prev => ({ ...prev, image_url: url }));
+      setMessage('Image uploaded successfully');
+      setTimeout(() => setMessage(''), 3000);
     } catch (err: any) {
       setError('Image upload failed: ' + (err?.message || err));
-    } finally { setUploading(false); }
+    } finally {
+      setUploading(false);
+      setUploadStatus('');
+    }
   };
 
   const handleSubmit = async () => {
@@ -158,13 +173,37 @@ export function ShortNewsManager() {
             </div>
           </div>
           <div>
-            <input ref={imgInputRef} type="file" accept="image/*" className="hidden"
-              onChange={e => e.target.files?.[0] && handleImageUpload(e.target.files[0])} />
-            <button type="button" onClick={() => imgInputRef.current?.click()} disabled={uploading}
-              className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors disabled:opacity-60">
-              {uploading ? <span className="w-4 h-4 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span> : <Upload className="w-4 h-4" />}
-              Upload Image
-            </button>
+            <input
+              id="short-news-image-input"
+              type="file"
+              accept="image/*"
+              disabled={uploading}
+              className="sr-only"
+              onClick={e => {
+                (e.currentTarget as HTMLInputElement).value = '';
+              }}
+              onChange={e => e.target.files?.[0] && handleImageUpload(e.target.files[0])}
+            />
+            <label
+              htmlFor="short-news-image-input"
+              className={`inline-flex items-center gap-2 px-4 py-2 border rounded-xl text-sm font-semibold transition-colors cursor-pointer select-none ${
+                uploading
+                  ? 'border-brand-red bg-brand-red/5 text-brand-red opacity-80 pointer-events-none'
+                  : 'border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-brand-red hover:text-brand-red bg-gray-50/50 dark:bg-white/5'
+              }`}
+            >
+              {uploading ? (
+                <>
+                  <span className="w-4 h-4 border-2 border-gray-300 dark:border-gray-700 border-t-brand-red rounded-full animate-spin"></span>
+                  <span>{uploadStatus || 'Uploading...'}</span>
+                </>
+              ) : (
+                <>
+                  <Upload className="w-4 h-4" />
+                  <span>Upload Image</span>
+                </>
+              )}
+            </label>
           </div>
           <button onClick={handleSubmit}
             className="px-6 py-2.5 bg-brand-red text-white rounded-xl font-bold text-sm hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">

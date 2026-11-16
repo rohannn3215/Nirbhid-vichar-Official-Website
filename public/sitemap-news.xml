@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://nirbhidvichar.com/article/cc407af4-fd96-4af9-9774-afc57621241f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Nirbhid Vichar</news:name>
+        <news:language>mr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-15T23:55:00.000Z</news:publication_date>
+      <news:title>तब्बल १६ वर्षांचा वनवास संपला! शिरपूरच्या साखर कारखान्याची चाके पुन्हा फिरली; सहकार चळवळीला नवी उभारी!</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/54c13198-71f1-4afe-8ba1-06cc9133128d</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Nirbhid Vichar</news:name>
+        <news:language>mr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-15T19:14:00.000Z</news:publication_date>
+      <news:title>माँ रेवा शुगर्स संचलित शिरपूर साखर कारखान्याच्या मोळीपूजनाने गळीत हंगाम २०२६-२७ चा शुभारंभ!</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://nirbhidvichar.com/article/165c3455-bf04-4166-b3cb-236b99e7f4ee</loc>
     <news:news>
       <news:publication>
@@ -43,17 +65,6 @@
       </news:publication>
       <news:publication_date>2026-11-15T05:48:00.000Z</news:publication_date>
       <news:title>दोडाईचा मंन्सुरी पिंजारी समाजातर्फे सात जोफ्याचे सामुहिक विवाह संपन्न** दोंडाईचा अख्तर शाह</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://nirbhidvichar.com/article/cd3f85f4-19ad-4b5d-bc11-0d50a27bfc8e</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Nirbhid Vichar</news:name>
-        <news:language>mr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-14T09:33:00.000Z</news:publication_date>
-      <news:title>अस्तित्व सोशल वेल्फेअर फाऊंडेशनच्या संचालिका सौ. द्वेता पटेल नथवानी यांच्या मार्गदर्शनाखाली,सुळे येथे ४० महिलांना शिवणकाम प्रशिक्षण प्रमाणपत्र वाटप</news:title>
     </news:news>
   </url>
 </urlset>
