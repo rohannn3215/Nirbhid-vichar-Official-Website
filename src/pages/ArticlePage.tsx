@@ -9,6 +9,7 @@ import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { TrustedPartners } from '../components/TrustedPartners';
 import { injectJsonLd, generateNewsArticleSchema, generateBreadcrumbSchema } from '../lib/seo';
 import { registerArticleView } from '../lib/analytics';
+import { getCategoryDisplayName } from '../lib/categories';
 
 const MONTHS_MR = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
 const DAYS_MR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -139,9 +140,9 @@ export function ArticlePage({ id }: { id: string }) {
         injectJsonLd(
           'breadcrumb-jsonld',
           generateBreadcrumbSchema([
-            { name: 'मुख्यपृष्ठ', url: '/' },
+            { name: 'Home', url: '/' },
             {
-              name: art.categories?.name || 'बातम्या',
+              name: getCategoryDisplayName(art.categories?.name) || 'News',
               url: art.categories ? `/category/${art.categories.slug}` : '/category/all',
             },
             { name: art.title, url: `/article/${art.id}` },
@@ -392,7 +393,7 @@ export function ArticlePage({ id }: { id: string }) {
               onClick={() => navigate(`#/category/${article.categories!.slug}`)}
               className="inline-block px-3 py-1 bg-brand-red text-white text-xs font-bold rounded mb-3 hover:bg-brand-red-dark transition-colors"
             >
-              {article.categories.name}
+              {getCategoryDisplayName(article.categories.name)}
             </button>
           )}
 

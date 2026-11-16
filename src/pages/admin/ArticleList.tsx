@@ -6,6 +6,7 @@ import type { ArticleWithCategory } from '../../types/database';
 import { sendPushNotification } from '../../lib/pushNotifications';
 import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
 import { loadArticleDraft, clearArticleDraft, formatDraftTime, type ArticleDraft } from '../../lib/articleDraft';
+import { getCategoryDisplayName } from '../../lib/categories';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -79,10 +80,13 @@ export function ArticleList() {
     setArticles(prev => prev.map(a => a.id === id ? { ...a, is_breaking: !current } : a));
   };
 
-  const filtered = articles.filter(a =>
-    a.title.toLowerCase().includes(search.toLowerCase()) ||
-    a.categories?.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const filtered = articles.filter(a => {
+    const catName = getCategoryDisplayName(a.categories?.name);
+    return (
+      a.title.toLowerCase().includes(search.toLowerCase()) ||
+      catName.toLowerCase().includes(search.toLowerCase())
+    );
+  });
 
   // Progressive Limit Logic:
   // Step 0: 10 articles
@@ -232,7 +236,9 @@ export function ArticleList() {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="px-2 py-1 bg-brand-red/10 text-brand-red text-xs font-semibold rounded">{article.categories?.name || '-'}</span>
+                      <span className="px-2 py-1 bg-brand-red/10 text-brand-red text-xs font-semibold rounded">
+                        {getCategoryDisplayName(article.categories?.name) || '-'}
+                      </span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       <span className="flex items-center justify-center gap-1 text-gray-700 dark:text-gray-300 text-sm">

@@ -1,6 +1,7 @@
 import { Clock } from 'lucide-react';
 import { navigate } from '../lib/router';
 import type { ArticleWithCategory } from '../types/database';
+import { getCategoryDisplayName } from '../lib/categories';
 
 const MONTHS_MR = ['जाने', 'फेब्रु', 'मार्च', 'एप्रि', 'मे', 'जून', 'जुलै', 'ऑग', 'सप्टे', 'ऑक्टो', 'नोव्हे', 'डिसे'];
 
@@ -34,7 +35,7 @@ export function NewsCard({ article, variant = 'vertical' }: NewsCardProps) {
         <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-6">
           {article.categories && (
             <span className="inline-block px-3 py-1 bg-brand-red text-white text-xs font-bold rounded mb-3 self-start backdrop-blur-md">
-              {article.categories.name}
+              {getCategoryDisplayName(article.categories.name)}
             </span>
           )}
           <h2 className="text-white text-xl sm:text-2xl md:text-3xl font-black leading-tight mb-3 drop-shadow-lg">
@@ -126,7 +127,7 @@ export function NewsCard({ article, variant = 'vertical' }: NewsCardProps) {
         )}
         {article.categories && (
           <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/70 text-white text-xs font-medium rounded backdrop-blur-md">
-            {article.categories.name}
+            {getCategoryDisplayName(article.categories.name)}
           </span>
         )}
       </div>

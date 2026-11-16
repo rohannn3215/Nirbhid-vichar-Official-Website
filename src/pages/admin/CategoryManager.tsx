@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Trash2, Save } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import type { Category } from '../../types/database';
+import { normalizeCategories, syncCategoriesToSupabase } from '../../lib/categories';
 
 const cardClass = "rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10";
 const inputClass = "w-full px-3 py-2.5 rounded-xl bg-white/60 dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-red text-sm transition-all";
@@ -15,8 +16,9 @@ export function CategoryManager() {
   const [message, setMessage] = useState('');
 
   const load = async () => {
+    await syncCategoriesToSupabase();
     const { data } = await supabase.from('categories').select('*').order('display_order');
-    if (data) setCategories(data);
+    if (data) setCategories(normalizeCategories(data));
     setLoading(false);
   };
 
@@ -57,8 +59,8 @@ export function CategoryManager() {
     <div className="max-w-2xl space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-black text-gray-900 dark:text-white">विभाग</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">बातम्यांचे विभाग व्यवस्थापित करा</p>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-white">Categories</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Manage news categories and navigation tabs</p>
         </div>
         <button onClick={handleSaveAll}
           className="flex items-center gap-2 px-4 py-2 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors shadow-lg shadow-brand-red/20">
@@ -69,22 +71,22 @@ export function CategoryManager() {
       {message && <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl px-4 py-3 text-sm">{message}</div>}
 
       <div className={`${cardClass} p-5`}>
-        <h3 className="font-bold text-gray-900 dark:text-white mb-3">नवीन विभाग जोडा</h3>
+        <h3 className="font-bold text-gray-900 dark:text-white mb-3">Add New Category</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           <div>
-            <label className={labelClass}>मराठी नाव</label>
+            <label className={labelClass}>Category Name</label>
             <input type="text" value={newName} onChange={e => { setNewName(e.target.value); setNewSlug(autoSlug(e.target.value)); }}
-              placeholder="उदा. आरोग्य" className={inputClass} />
+              placeholder="e.g. Education" className={inputClass} />
           </div>
           <div>
             <label className={labelClass}>URL Slug</label>
             <input type="text" value={newSlug} onChange={e => setNewSlug(e.target.value)}
-              placeholder="उदा. arogya" className={inputClass} />
+              placeholder="e.g. education" className={inputClass} />
           </div>
         </div>
         <button onClick={handleAdd} disabled={!newName.trim() || !newSlug.trim()}
           className="flex items-center gap-2 px-4 py-2 bg-brand-red text-white rounded-xl text-sm font-semibold hover:bg-brand-red-dark transition-colors disabled:opacity-60">
-          <Plus className="w-4 h-4" /> जोडा
+          <Plus className="w-4 h-4" /> Add Category
         </button>
       </div>
 

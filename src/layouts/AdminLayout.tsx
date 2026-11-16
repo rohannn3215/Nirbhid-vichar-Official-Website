@@ -9,6 +9,7 @@ import { Logo } from '../components/Logo';
 import { useTheme } from '../context/ThemeContext';
 import type { Route } from '../lib/router';
 import { loadArticleDraft } from '../lib/articleDraft';
+import { syncCategoriesToSupabase } from '../lib/categories';
 
 function PdfIcon({ className }: { className?: string }) {
   return (
@@ -50,6 +51,10 @@ export function AdminLayout({ children, route }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const [hasDraft, setHasDraft] = useState(() => !!loadArticleDraft());
+
+  useEffect(() => {
+    syncCategoriesToSupabase();
+  }, []);
 
   useEffect(() => {
     const checkDraft = () => setHasDraft(!!loadArticleDraft());

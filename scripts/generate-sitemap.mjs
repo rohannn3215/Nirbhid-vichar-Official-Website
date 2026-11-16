@@ -62,7 +62,11 @@ async function generate() {
 
   // Fetch data
   const articles = await fetchSupabaseTable('articles', 'select=id,title,excerpt,content,image_url,published_at,created_at,updated_at&order=published_at.desc');
-  const categories = await fetchSupabaseTable('categories', 'select=id,name,slug&order=display_order.asc');
+  const rawCategories = await fetchSupabaseTable('categories', 'select=id,name,slug&order=display_order.asc');
+  const categories = rawCategories.filter(c => c.slug !== 'vyavsay' && c.name !== 'व्यवसाय');
+  if (!categories.some(c => c.slug === 'education')) {
+    categories.push({ id: 'education', name: 'Education', slug: 'education' });
+  }
 
   const now = new Date();
   const fortyEightHoursAgo = new Date(now.getTime() - (48 * 60 * 60 * 1000));

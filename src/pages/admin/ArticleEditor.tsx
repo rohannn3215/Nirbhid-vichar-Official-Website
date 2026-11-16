@@ -9,6 +9,7 @@ import { sendPushNotification } from '../../lib/pushNotifications';
 import { WhatsAppIcon, shareArticleToWhatsApp } from '../../lib/whatsapp';
 import { loadArticleDraft, saveArticleDraft, clearArticleDraft, hasMeaningfulContent, formatDraftTime } from '../../lib/articleDraft';
 import { processAndCompressImage } from '../../lib/imageOptimization';
+import { normalizeCategories } from '../../lib/categories';
 
 interface ArticleEditorProps { articleId?: string; }
 
@@ -214,7 +215,7 @@ export function ArticleEditor({ articleId }: ArticleEditorProps) {
 
   useEffect(() => {
     supabase.from('categories').select('*').order('display_order').then(({ data }) => {
-      if (data) setCategories(data);
+      if (data) setCategories(normalizeCategories(data));
     });
   }, []);
 

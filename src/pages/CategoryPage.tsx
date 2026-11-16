@@ -6,6 +6,7 @@ import { navigate } from '../lib/router';
 import type { ArticleWithCategory, Category } from '../types/database';
 import { useDocumentMetadata } from '../hooks/useDocumentMetadata';
 import { injectJsonLd, generateBreadcrumbSchema } from '../lib/seo';
+import { getCategoryDisplayName } from '../lib/categories';
 
 interface CategoryPageProps {
   slug: string;
@@ -16,9 +17,11 @@ export function CategoryPage({ slug }: CategoryPageProps) {
   const [articles, setArticles] = useState<ArticleWithCategory[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const displayName = getCategoryDisplayName(category?.name || slug);
+
   useDocumentMetadata({
-    title: category?.name || slug,
-    description: `${category?.name || slug} विभागात ताज्या व महत्त्वाच्या मराठी बातम्या. निर्भीड विचार वरील राजकारण, समाजकारण व खान्देशच्या अपडेट्स.`,
+    title: `${displayName} News`,
+    description: `${displayName} विभागात ताज्या व महत्त्वाच्या मराठी बातम्या. निर्भीड विचार वरील राजकारण, समाजकारण व खान्देशच्या अपडेट्स.`,
     canonicalPath: `#/category/${slug}`,
     pageType: 'category',
   });
@@ -61,8 +64,8 @@ export function CategoryPage({ slug }: CategoryPageProps) {
           injectJsonLd(
             'breadcrumb-jsonld',
             generateBreadcrumbSchema([
-              { name: 'मुख्यपृष्ठ', url: '/' },
-              { name: `${data.name} बातम्या`, url: `/#/category/${slug}` },
+              { name: 'Home', url: '/' },
+              { name: `${getCategoryDisplayName(data.name)} News`, url: `/#/category/${slug}` },
             ])
           );
         }
@@ -111,12 +114,12 @@ export function CategoryPage({ slug }: CategoryPageProps) {
         <ol className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
           <li>
             <button onClick={() => navigate('#/')} className="hover:text-brand-red transition-colors">
-              मुख्यपृष्ठ
+              Home
             </button>
           </li>
           <li>/</li>
           <li className="font-semibold text-gray-800 dark:text-gray-200">
-            {category?.name || slug} बातम्या
+            {displayName} News
           </li>
         </ol>
       </nav>
@@ -126,7 +129,7 @@ export function CategoryPage({ slug }: CategoryPageProps) {
         onClick={() => navigate('#/')}
         className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium mb-4 transition-colors"
       >
-        <ChevronLeft className="w-4 h-4" />मुख्यपृष्ठावर जा
+        <ChevronLeft className="w-4 h-4" />Back to Home
       </button>
 
       {/* Category header */}
@@ -135,10 +138,10 @@ export function CategoryPage({ slug }: CategoryPageProps) {
           <span className="w-1 h-8 bg-brand-red rounded-full"></span>
           <div>
             <h1 className="text-3xl font-black text-gray-900 dark:text-white">
-              {category?.name || slug} बातम्या
+              {displayName} News
             </h1>
             <p className="text-gray-500 dark:text-gray-400 text-sm mt-0.5">
-              {articles.length} बातम्या उपलब्ध
+              {articles.length} news available
             </p>
           </div>
         </div>

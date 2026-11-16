@@ -3,6 +3,7 @@ import { Search, Bell, X, Sun, Moon, Phone, ChevronRight, Clock } from 'lucide-r
 import { navigate } from '../lib/router';
 import { useTheme } from '../context/ThemeContext';
 import type { Category } from '../types/database';
+import { normalizeCategories } from '../lib/categories';
 import { supabase } from '../lib/supabase';
 
 const DAYS_MR = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -38,7 +39,7 @@ export function Header({ currentSlug }: HeaderProps) {
 
   useEffect(() => {
     supabase.from('categories').select('*').order('display_order').then(({ data }) => {
-      if (data) setCategories(data);
+      if (data) setCategories(normalizeCategories(data));
     });
   }, []);
 
@@ -82,7 +83,11 @@ export function Header({ currentSlug }: HeaderProps) {
   }
 
   const navItems = [
-    ...categories.map(c => ({ label: c.name, slug: c.slug, action: () => c.slug === 'mukhyaprastha' ? navigate('#/') : navigate(`#/category/${c.slug}`) })),
+    ...categories.map(c => ({
+      label: c.name,
+      slug: c.slug,
+      action: () => (c.slug === 'mukhyaprastha' || c.slug === 'home') ? navigate('#/') : navigate(`#/category/${c.slug}`)
+    })),
     { label: 'E-Paper', slug: 'epaper', action: () => navigate('#/epaper') },
     { label: 'Short News', slug: 'short-news', action: () => navigate('#/short-news') },
     { label: 'Poster News', slug: 'poster-news', action: () => navigate('#/poster-news') },
@@ -246,7 +251,8 @@ export function Header({ currentSlug }: HeaderProps) {
           <div className="max-w-7xl mx-auto px-4">
             <nav className="hidden md:flex items-center gap-0.5 overflow-x-auto no-scrollbar">
               {navItems.map((item) => {
-                const isActive = (item.slug === 'mukhyaprastha' && !currentSlug) || item.slug === currentSlug;
+                const isHome = item.slug === 'mukhyaprastha' || item.slug === 'home';
+                const isActive = (isHome && !currentSlug) || item.slug === currentSlug;
                 return (
                   <button key={item.slug}
                     onClick={item.action}
@@ -310,9 +316,10 @@ export function Header({ currentSlug }: HeaderProps) {
 
         {/* Nav items */}
         <nav className="flex-1 overflow-y-auto px-3 py-2">
-          <p className="text-xs font-bold text-gray-400 uppercase tracking-wider px-3 mb-2">विभाग</p>
+          <p className="text-xs font-bold text-gray-400 uppercase tracking-wider px-3 mb-2">Categories / विभाग</p>
           {navItems.map((item, i) => {
-            const isActive = (item.slug === 'mukhyaprastha' && !currentSlug) || item.slug === currentSlug;
+            const isHome = item.slug === 'mukhyaprastha' || item.slug === 'home';
+            const isActive = (isHome && !currentSlug) || item.slug === currentSlug;
             return (
               <button
                 key={item.slug}
