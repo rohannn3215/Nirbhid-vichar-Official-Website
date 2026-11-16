@@ -236,7 +236,7 @@ export function Header({ currentSlug }: HeaderProps) {
         >
           <img
             loading="lazy"
-            src="/images/ChatGPT_Image_Jul_13,_2026,_10_52_53_PM.png"
+            src="/images/banner1.png"
             alt="निर्भीड विचार न्यूज"
             className="w-full object-cover object-center"
             style={{ maxHeight: 240 }}
