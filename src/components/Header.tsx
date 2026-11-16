@@ -235,7 +235,7 @@ export function Header({ currentSlug }: HeaderProps) {
           onClick={() => navigate('#/')}
         >
           <img
-            src="/images/banner 3.png"
+            src="/images/desktop bg.png"
             alt="निर्भीड विचार न्यूज"
             className="w-full h-auto block object-contain"
           />

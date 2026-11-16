@@ -2,17 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://nirbhidvichar.com/article/cc407af4-fd96-4af9-9774-afc57621241f</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Nirbhid Vichar</news:name>
-        <news:language>mr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-15T23:55:00.000Z</news:publication_date>
-      <news:title>तब्बल १६ वर्षांचा वनवास संपला! शिरपूरच्या साखर कारखान्याची चाके पुन्हा फिरली; सहकार चळवळीला नवी उभारी!</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://nirbhidvichar.com/article/54c13198-71f1-4afe-8ba1-06cc9133128d</loc>
     <news:news>
       <news:publication>
@@ -21,6 +10,17 @@
       </news:publication>
       <news:publication_date>2026-11-15T19:14:00.000Z</news:publication_date>
       <news:title>माँ रेवा शुगर्स संचलित शिरपूर साखर कारखान्याच्या मोळीपूजनाने गळीत हंगाम २०२६-२७ चा शुभारंभ!</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://nirbhidvichar.com/article/cc407af4-fd96-4af9-9774-afc57621241f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Nirbhid Vichar</news:name>
+        <news:language>mr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-15T18:25:00.000Z</news:publication_date>
+      <news:title>तब्बल १६ वर्षांचा वनवास संपला! शिरपूरच्या साखर कारखान्याची चाके पुन्हा फिरली; सहकार चळवळीला नवी उभारी!</news:title>
     </news:news>
   </url>
   <url>
