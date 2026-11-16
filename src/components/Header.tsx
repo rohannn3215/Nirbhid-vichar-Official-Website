@@ -235,11 +235,9 @@ export function Header({ currentSlug }: HeaderProps) {
           onClick={() => navigate('#/')}
         >
           <img
-            loading="lazy"
-            src="/images/banner2.png"
+            src="/images/banner 3.png"
             alt="निर्भीड विचार न्यूज"
-            className="w-full object-cover object-center"
-            style={{ maxHeight: 240 }}
+            className="w-full h-auto block object-contain"
           />
         </div>
 
